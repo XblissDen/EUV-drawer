@@ -4,7 +4,8 @@ Press **B** for one menu with buildings, armies, ships, diplomacy and more, like
 
 Works with any set of mods and in any playset position: it only adds its own files and replaces none of the game's.
 Buildings, land units and ships are picked right in the menu; the other tabs open the game's own panels.
-Units added by DLC or other mods are not listed yet: use the "Templates and all units" button for them.
+Buildings and units from DLC are listed if you own it, but the mod needs no DLC. Units from other mods are not listed (use the "Templates and all units"
+button for them); their buildings are under "Other buildings".
 
 With units selected, B still reorganizes them. The key follows the game's "Reorganize units" binding.
 

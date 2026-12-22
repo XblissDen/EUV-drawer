@@ -38,17 +38,24 @@ const CATEGORIES = [
   'religious', 'cultural', 'colonial', 'estate',
 ].map(c => `${c}_category`);
 
+// Folders with game content: the base game, then every DLC. `dlc` is the name the has_dlc trigger knows it by.
+const CONTENT = [{ root: GAME, dlc: null }, ...fs.readdirSync(`${GAME}/dlc`).sort().flatMap(d => {
+  const info = fs.readdirSync(`${GAME}/dlc/${d}`).find(f => f.endsWith('.dlc.json'));
+  return info ? [{ root: `${GAME}/dlc/${d}`, dlc: JSON.parse(read(`${GAME}/dlc/${d}/${info}`)).name }] : [];
+})];
+
 // Top-level entries of a script folder with their simple "key = value" fields. The blocks named in `blocks` are
 // kept too, as one line of script.
 function readDatabase(folder, blocks = []) {
-  const dir = `${GAME}/in_game/common/${folder}`;
   const entries = [];
+  for (const { dir, dlc } of CONTENT.map(c => ({ dir: `${c.root}/in_game/common/${folder}`, dlc: c.dlc })).filter(c => fs.existsSync(c.dir)))
   for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.txt') && f !== 'readme.txt').sort()) {
     let depth = 0, entry = null, block = null;
     for (const line of stripComments(read(`${dir}/${file}`)).split('\n')) {
       if (depth === 0) {
         const m = line.match(/^\s*(\w+)\s*=\s*\{/);
-        if (m) entries.push(entry = { name: m[1] });
+        if (m) entries.push(entry = { name: m[1], dlc });
+        else if (line.includes('{')) entry = {}; // INJECT:x and the like: read, but not an entry of its own
       } else if (depth === 1) {
         const m = line.match(/^\s*(\w+)\s*=\s*"?([\w.:-]+)/);
         if (m) entry[m[1]] = m[2];
@@ -71,9 +78,10 @@ function readBuildings() {
   const byCat = Object.fromEntries(CATEGORIES.map(c => [c, []]));
   const estateOnly = [];
   const all = readDatabase('building_types');
-  for (const { name, category, estate } of all) {
-    if (estate) estateOnly.push(name);
-    else if (byCat[category]) byCat[category].push(name);
+  for (const building of all) {
+    const { name, category, estate } = building;
+    if (estate) estateOnly.push(building);
+    else if (byCat[category]) byCat[category].push(building);
     else console.warn(`  note: ${name} has category "${category}", it will appear under "Other"`);
   }
   return { byCat, estateOnly, total: all.length, used: CATEGORIES.filter(c => byCat[c].length) };
@@ -104,13 +112,15 @@ function readUnits() {
       if (!next || next === u || seen.has(next)) continue;
       seen.add(next); queue.push(next.upgrades_to, next.upgrades_to_only);
     }
-    return [...seen].filter(recruitable).map(n => n.name);
+    return [...seen].filter(recruitable);
   };
   const pick = categories => categories.flatMap(c => {
     const units = all.filter(u => recruitable(u) && categoryOf(u) === c);
     return [...units.filter(u => u.is_special !== 'yes'), ...units.filter(u => u.is_special === 'yes')];
   }).map(u => ({
-    name: u.name, newer: successors(u), rules: locationRules(u), category: categoryOf(u),
+    name: u.name, dlc: u.dlc,
+    // A base game unit does not wait for a DLC one: that name may not exist
+    newer: successors(u).filter(n => !n.dlc || n.dlc === u.dlc).map(n => n.name), rules: locationRules(u), category: categoryOf(u),
     demand: field(u, 'construction_demand') ?? categoryDemand.get(categoryOf(u)),
   }));
   const lost = all.filter(u => recruitable(u) && !Object.values(UNIT_CATEGORIES).flat().includes(categoryOf(u)));
@@ -128,7 +138,7 @@ function readPrices(units) {
     .map(f => stripComments(read(`${GAME}/loading_screen/common/defines/${f}`))).join('\n');
   const define = name => defines.match(new RegExp(`\\b${name}\\s*=\\s*(-?[\\d.]+)`))?.[1] ?? (() => { throw new Error(`Define not found: ${name}`); })();
   const defaults = new Map(readDatabase('goods').map(g => [g.name, g.default_market_price]));
-  const all = new Map(readDatabase('goods_demand').map(({ name, category, ...goods }) => [name, goods]));
+  const all = new Map(readDatabase('goods_demand').map(({ name, dlc, category, ...goods }) => [name, goods]));
 
   const demands = {}; // demand -> [[good, amount], ...]
   for (const { name, demand } of [...units.army, ...units.navy]) {
@@ -145,24 +155,71 @@ function readPrices(units) {
 // ---------- 2. Script ----------
 const listName = c => `edm_${c}`;
 
-function buildScript({ byCat, estateOnly, used }, units, prices) {
-  const move = (type, target) =>
-    `\tif = {\n\t\tlimit = { is_target_in_variable_list = { name = edm_other target = building_type:${type} } }\n` +
-    `\t\tremove_list_variable = { name = edm_other target = building_type:${type} }\n` +
-    (target ? `\t\tadd_to_variable_list = { name = ${target} target = building_type:${type} }\n` : '') + '\t}\n';
+// One list of buildings, one "if" each
+const moveBuildings = (names, target) => names.map(type =>
+  `\tif = {\n\t\tlimit = { is_target_in_variable_list = { name = edm_other target = building_type:${type} } }\n`
+  + `\t\tremove_list_variable = { name = edm_other target = building_type:${type} }\n`
+  + (target ? `\t\tadd_to_variable_list = { name = ${target} target = building_type:${type} }\n` : '') + '\t}\n').join('');
 
-  let s = '# Generated by tools/build.mjs from the game\'s building files. Do not edit by hand.\n\n';
-  s += '# Scope: country\nedm_clear_lists = {\n\tremove_variable = edm_ready\n\tremove_variable = edm_army_unit\n\tclear_variable_list = edm_army\n\tclear_variable_list = edm_navy\n\tclear_variable_map = edm_price_factor\n\tclear_variable_list = edm_other\n';
-  for (const c of used) s += `\tclear_variable_list = ${listName(c)}\n`;
-  s += '}\n\n';
-  s += '# Scope: country. Everything buildable starts in edm_other, then known types move to their category.\n';
-  s += '# Buildings from DLC or other mods stay in edm_other, so they are never lost.\n';
-  s += 'edm_fill_lists = {\n\tsave_scope_as = edm_country\n\tevery_buildable_building_type = {\n\t\tsave_scope_as = edm_type\n';
-  s += '\t\tscope:edm_country = {\n\t\t\tif = {\n\t\t\t\tlimit = { NOT = { building_type_is_obsolete = scope:edm_type } }\n';
-  s += '\t\t\t\tadd_to_variable_list = { name = edm_other target = scope:edm_type }\n\t\t\t}\n\t\t}\n\t}\n';
-  for (const c of used) s += `\n\t# ${c}\n` + byCat[c].map(t => move(t, listName(c))).join('');
-  s += '\n\t# Only estates can build these\n' + estateOnly.map(t => move(t, null)).join('');
-  s += `
+const addUnits = (kind, units) => units.map(({ name, rules }) => {
+  const place = [...(kind === 'navy' ? ['is_port = yes'] : []), ...rules];
+  if (rules.some(r => r.includes('scope:edm_location'))) place.unshift('save_temporary_scope_as = edm_location');
+  return `\tif = {\n\t\tlimit = {\n\t\t\tcan_build_unit_type = unit_type:${name}\n`
+    + (place.length ? '\t\t\tany_owned_location = {\n' + place.map(r => `\t\t\t\t${r}\n`).join('') + '\t\t\t}\n' : '')
+    + `\t\t}\n\t\tadd_to_variable_list = { name = edm_${kind} target = unit_type:${name} }\n\t}\n`;
+}).join('');
+
+const dropOldUnits = (kind, units) => units.filter(u => u.newer.length).map(({ name, newer }) =>
+  `\tif = {\n\t\tlimit = {\n\t\t\tis_target_in_variable_list = { name = edm_${kind} target = unit_type:${name} }\n\t\t\tOR = {\n`
+  + newer.map(n => `\t\t\t\tis_target_in_variable_list = { name = edm_${kind} target = unit_type:${n} }\n`).join('')
+  + `\t\t\t}\n\t\t}\n\t\tremove_list_variable = { name = edm_${kind} target = unit_type:${name} }\n\t}\n`).join('');
+
+const priceUnits = (kind, units) => units.map(({ name, category, demand }) =>
+  `\tif = {\n\t\tlimit = { is_target_in_variable_list = { name = edm_${kind} target = unit_type:${name} } }\n`
+  + `\t\tset_variable = {\n\t\t\tname = edm_factor\n\t\t\tvalue = {\n\t\t\t\tvalue = modifier:${category}_build_cost_modifier\n\t\t\t\tadd = 1\n`
+  + `\t\t\t\tmultiply = var:edm_demand_${demand}\n\t\t\t}\n\t\t}\n`
+  + `\t\tadd_to_variable_map = { name = edm_price_factor key = unit_type:${name} value = var:edm_factor }\n\t}\n`).join('');
+
+const KINDS = ['army', 'navy'];
+
+function buildScript({ byCat, estateOnly, used }, units, prices) {
+  const from = (dlc, entries) => entries.filter(e => e.dlc === dlc);
+  const names = entries => entries.map(e => e.name);
+  const buildings = dlc => used.filter(c => from(dlc, byCat[c]).length).map(c => `\n\t# ${c}\n` + moveBuildings(names(from(dlc, byCat[c])), listName(c))).join('')
+    + (from(dlc, estateOnly).length ? '\n\t# Only estates can build these\n' + moveBuildings(names(from(dlc, estateOnly)), null) : '');
+  const perKind = (dlc, text, make) => KINDS.filter(k => from(dlc, units[k]).length).map(k => `\n\t# ${k}: ${text}\n` + make(k, from(dlc, units[k]))).join('');
+  const add = dlc => perKind(dlc, 'units the country can recruit in at least one of its locations', addUnits);
+  const drop = dlc => perKind(dlc, 'drop units that have a newer version in the list', dropOldUnits);
+  const price = dlc => '\n\t# What to multiply the base price of a unit by\n' + KINDS.map(k => priceUnits(k, from(dlc, units[k]))).join('');
+  const dlcs = CONTENT.map(c => c.dlc).filter(d => d && [...Object.values(byCat).flat(), ...estateOnly, ...units.army, ...units.navy].some(e => e.dlc === d));
+  const eachDlc = step => dlcs.map(d => `\tif = {\n\t\tlimit = { has_dlc = "${d}" }\n\t\tedm_${step}_${d} = yes\n\t}\n`).join('');
+
+  return `# Generated by tools/build.mjs from the game's files. Do not edit by hand.
+
+# Scope: country
+edm_clear_lists = {
+	remove_variable = edm_ready
+	remove_variable = edm_army_unit
+	clear_variable_list = edm_army
+	clear_variable_list = edm_navy
+	clear_variable_map = edm_price_factor
+	clear_variable_list = edm_other
+${used.map(c => `\tclear_variable_list = ${listName(c)}\n`).join('')}}
+
+# Scope: country. Everything buildable starts in edm_other, then known types move to their category.
+# Buildings from other mods stay in edm_other, so they are never lost.
+edm_fill_lists = {
+	save_scope_as = edm_country
+	every_buildable_building_type = {
+		save_scope_as = edm_type
+		scope:edm_country = {
+			if = {
+				limit = { NOT = { building_type_is_obsolete = scope:edm_type } }
+				add_to_variable_list = { name = edm_other target = scope:edm_type }
+			}
+		}
+	}
+${buildings(null)}
 	# Any army, see edm_unit_row in edm_drawer.gui. A foreign one does the job if the country has none.
 	random_unit = {
 		limit = { is_army = yes }
@@ -182,48 +239,41 @@ function buildScript({ byCat, estateOnly, used }, units, prices) {
 		limit = { exists = scope:edm_any_army }
 		set_variable = { name = edm_army_unit value = scope:edm_any_army }
 	}
-`;
-  for (const kind of ['army', 'navy']) {
-    s += `\n\t# ${kind}: units the country can recruit in at least one of its locations\n`;
-    for (const { name, rules } of units[kind]) {
-      const place = [...(kind === 'navy' ? ['is_port = yes'] : []), ...rules];
-      s += `\tif = {\n\t\tlimit = {\n\t\t\tcan_build_unit_type = unit_type:${name}\n`;
-      if (place.length) {
-        const scope = rules.some(r => r.includes('scope:edm_location')) ? ['save_temporary_scope_as = edm_location'] : [];
-        s += '\t\t\tany_owned_location = {\n' + [...scope, ...place].map(r => `\t\t\t\t${r}\n`).join('') + '\t\t\t}\n';
-      }
-      s += `\t\t}\n\t\tadd_to_variable_list = { name = edm_${kind} target = unit_type:${name} }\n\t}\n`;
-    }
-    s += `\n\t# ${kind}: drop units that have a newer version in the list\n`;
-    for (const { name, newer } of units[kind].filter(u => u.newer.length)) {
-      s += `\tif = {\n\t\tlimit = {\n\t\t\tis_target_in_variable_list = { name = edm_${kind} target = unit_type:${name} }\n\t\t\tOR = {\n`
-        + newer.map(n => `\t\t\t\tis_target_in_variable_list = { name = edm_${kind} target = unit_type:${n} }\n`).join('')
-        + `\t\t\t}\n\t\t}\n\t\tremove_list_variable = { name = edm_${kind} target = unit_type:${name} }\n\t}\n`;
-    }
-  }
+${add(null)}
+	# Buildings and units from DLC, see the end of this file
+${eachDlc('add')}${drop(null)}
+	# Market impact on prices in the capital's market: every good, then every set of goods units are made of
+${prices.goods.map(([good, normal]) => `\tset_variable = {
+		name = edm_good_${good}
+		value = {
+			value = "goods:${good}.price_in_market(scope:edm_country.capital.market)"
+			divide = ${normal}
+			subtract = 1
+			min = ${prices.min}
+			max = ${prices.max}
+		}
+	}
+`).join('')}${Object.entries(prices.demands).map(([demand, goods]) => `\tset_variable = {
+		name = edm_demand_${demand}
+		value = {
+			value = 0
+${goods.map(([good, amount]) => `\t\t\tadd = { value = var:edm_good_${good} multiply = ${amount} }\n`).join('')}			divide = ${Number(goods.reduce((sum, [, amount]) => sum + Number(amount), 0).toFixed(4))}
+			add = 1
+		}
+	}
+`).join('')}${price(null)}${eachDlc('price')}
+	# Not needed any more, keep saves clean
+	remove_variable = edm_factor
+${[...prices.goods.map(([g]) => `good_${g}`), ...Object.keys(prices.demands).map(d => `demand_${d}`)].map(v => `\tremove_variable = edm_${v}\n`).join('')}
+	set_variable = { name = edm_ready value = yes }
+}
+${dlcs.map(d => `
+# ${d}: runs only with this DLC. Without it the game notes unknown names in error.log when it loads this file, which
+# is harmless. Kept in effects of its own so that nothing else can be affected.
+edm_add_${d} = {${buildings(d)}${add(d)}${drop(d)}}
 
-  s += '\n\t# Market impact on prices in the capital\'s market: every good, then every set of goods units are made of\n';
-  for (const [good, normal] of prices.goods) {
-    s += `\tset_variable = {\n\t\tname = edm_good_${good}\n\t\tvalue = {\n\t\t\tvalue = "goods:${good}.price_in_market(scope:edm_country.capital.market)"\n`
-      + `\t\t\tdivide = ${normal}\n\t\t\tsubtract = 1\n\t\t\tmin = ${prices.min}\n\t\t\tmax = ${prices.max}\n\t\t}\n\t}\n`;
-  }
-  for (const [demand, goods] of Object.entries(prices.demands)) {
-    const total = Number(goods.reduce((sum, [, amount]) => sum + Number(amount), 0).toFixed(4));
-    s += `\tset_variable = {\n\t\tname = edm_demand_${demand}\n\t\tvalue = {\n\t\t\tvalue = 0\n`
-      + goods.map(([good, amount]) => `\t\t\tadd = { value = var:edm_good_${good} multiply = ${amount} }\n`).join('')
-      + `\t\t\tdivide = ${total}\n\t\t\tadd = 1\n\t\t}\n\t}\n`;
-  }
-  s += '\n\t# What to multiply the base price of a unit by\n';
-  for (const kind of ['army', 'navy']) for (const { name, category, demand } of units[kind]) {
-    s += `\tif = {\n\t\tlimit = { is_target_in_variable_list = { name = edm_${kind} target = unit_type:${name} } }\n`
-      + `\t\tset_variable = {\n\t\t\tname = edm_factor\n\t\t\tvalue = {\n\t\t\t\tvalue = modifier:${category}_build_cost_modifier\n\t\t\t\tadd = 1\n`
-      + `\t\t\t\tmultiply = var:edm_demand_${demand}\n\t\t\t}\n\t\t}\n`
-      + `\t\tadd_to_variable_map = { name = edm_price_factor key = unit_type:${name} value = var:edm_factor }\n\t}\n`;
-  }
-  s += '\n\t# Not needed any more, keep saves clean\n\tremove_variable = edm_factor\n';
-  s += [...prices.goods.map(([g]) => `good_${g}`), ...Object.keys(prices.demands).map(d => `demand_${d}`)].map(v => `\tremove_variable = edm_${v}\n`).join('');
-  s += '\n\tset_variable = { name = edm_ready value = yes }\n}\n';
-  return s;
+edm_price_${d} = {${price(d)}}
+`).join('')}`;
 }
 
 // ---------- 3. Interface ----------
@@ -396,7 +446,7 @@ const prices = readPrices(units);
 write('in_game/common/scripted_effects/edm_generated_effects.txt', buildScript(buildings, units, prices));
 write('in_game/gui/edm_generated_categories.gui', buildGui(buildings));
 const languages = buildLocalization();
-console.log(`Buildings: ${buildings.total} (${buildings.estateOnly.length} estate-only, hidden). Units: ${units.army.length} land, ${units.navy.length} naval. Languages: ${languages.length}.`);
+console.log(`Buildings: ${buildings.total} (${buildings.estateOnly.length} estate-only, hidden). Units: ${units.army.length} land, ${units.navy.length} naval. From DLC: ${[...Object.values(buildings.byCat).flat(), ...buildings.estateOnly].filter(e => e.dlc).length} buildings, ${[...units.army, ...units.navy].filter(e => e.dlc).length} units. Languages: ${languages.length}.`);
 
 const { errors, functions } = check(languages);
 if (errors.length) { console.error('CHECK FAILED\n  ' + errors.join('\n  ')); process.exit(1); }
