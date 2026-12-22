@@ -1,8 +1,9 @@
-﻿# Rebuilds the building lists when the menu opens, clears them when it closes (nothing is left in saves).
+﻿# Rebuilds the lists when the menu opens, clears them when it closes. Only the chosen market is left in saves.
 edm_refresh = {
 	scope = country
 	effect = {
 		edm_clear_lists = yes
+		edm_update_markets = yes
 		edm_fill_lists = yes
 	}
 }
@@ -11,5 +12,64 @@ edm_clear = {
 	scope = country
 	effect = {
 		edm_clear_lists = yes
+		clear_variable_list = edm_markets
+		edm_clear_places = yes
+	}
+}
+
+# Market filter of the buildings tab
+edm_choose_market = {
+	scope = country
+	saved_scopes = { edm_new_market }
+	effect = {
+		set_variable = { name = edm_market value = scope:edm_new_market }
+		edm_update_places = yes
+	}
+}
+
+edm_choose_next_market = {
+	scope = country
+	effect = {
+		edm_choose_neighbour_market = { neighbour = next end = first }
+	}
+}
+
+edm_choose_previous_market = {
+	scope = country
+	effect = {
+		edm_choose_neighbour_market = { neighbour = previous end = last }
+	}
+}
+
+edm_choose_all_markets = {
+	scope = country
+	effect = {
+		remove_variable = edm_market
+		edm_update_places = yes
+	}
+}
+
+# Answers of edm_measurer: monthly income of the treasury and profit of one more level in a location, see edm_market_effects.txt
+edm_offer_place = {
+	scope = country
+	saved_scopes = { edm_type edm_spot edm_income edm_profit }
+	effect = {
+		edm_compare_income = yes
+	}
+}
+
+edm_offer_building = {
+	scope = country
+	saved_scopes = { edm_type edm_spot edm_spot_building edm_income edm_profit }
+	effect = {
+		edm_compare_income = yes
+	}
+}
+
+edm_measured = {
+	scope = country
+	effect = {
+		remove_variable = edm_measuring
+		clear_variable_list = edm_to_measure
 	}
 }

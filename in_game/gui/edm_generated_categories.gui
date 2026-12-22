@@ -55,7 +55,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_trade_category')]"
 
 						item = {
@@ -107,7 +107,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_government_category')]"
 
 						item = {
@@ -159,7 +159,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_infrastructure_category')]"
 
 						item = {
@@ -211,7 +211,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_military_category')]"
 
 						item = {
@@ -263,7 +263,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_naval_category')]"
 
 						item = {
@@ -315,7 +315,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_defense_category')]"
 
 						item = {
@@ -367,7 +367,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_weapons_industry_category')]"
 
 						item = {
@@ -419,7 +419,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_basic_industry_category')]"
 
 						item = {
@@ -481,7 +481,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_village_category')]"
 
 						item = {
@@ -533,7 +533,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_rgo_building_category')]"
 
 						item = {
@@ -585,7 +585,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_rgo_enhancement_category')]"
 
 						item = {
@@ -637,7 +637,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_consumer_goods_category')]"
 
 						item = {
@@ -689,7 +689,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_religious_category')]"
 
 						item = {
@@ -741,7 +741,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_cultural_category')]"
 
 						item = {
@@ -793,7 +793,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_colonial_category')]"
 
 						item = {
@@ -845,7 +845,7 @@ types edm_generated_types
 						flipdirection = yes
 						datamodel_wrap = 5
 						addcolumn = 51
-						addrow = 63
+						addrow = 77
 						datamodel = "[GetPlayer.MakeScope.GetList('edm_other')]"
 
 						item = {
@@ -859,5 +859,218 @@ types edm_generated_types
 		}
 
 		expand = {}
+	}
+
+	type edm_measured_spots = widget {
+		widget = {
+			visible = "[And(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_1', BuildingType.MakeScope).IsSet, Not(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_1', BuildingType.MakeScope).IsSet))]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_1', BuildingType.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self))).AddScope('edm_profit', MakeScopeValue(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self))).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_1', BuildingType.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_1', BuildingType.MakeScope).GetLocation]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_1', BuildingType.MakeScope).GetBuilding]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_building').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_spot_building', Building.MakeScope).AddScope('edm_income', MakeScopeValue(Building.GetIncomeToOwnerPerLevel)).AddScope('edm_profit', MakeScopeValue(Building.GetProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[And(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_2', BuildingType.MakeScope).IsSet, Not(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_2', BuildingType.MakeScope).IsSet))]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_2', BuildingType.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self))).AddScope('edm_profit', MakeScopeValue(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self))).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_2', BuildingType.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_2', BuildingType.MakeScope).GetLocation]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_2', BuildingType.MakeScope).GetBuilding]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_building').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_spot_building', Building.MakeScope).AddScope('edm_income', MakeScopeValue(Building.GetIncomeToOwnerPerLevel)).AddScope('edm_profit', MakeScopeValue(Building.GetProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[And(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_3', BuildingType.MakeScope).IsSet, Not(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_3', BuildingType.MakeScope).IsSet))]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_3', BuildingType.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self))).AddScope('edm_profit', MakeScopeValue(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self))).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_3', BuildingType.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_3', BuildingType.MakeScope).GetLocation]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_3', BuildingType.MakeScope).GetBuilding]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_building').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_spot_building', Building.MakeScope).AddScope('edm_income', MakeScopeValue(Building.GetIncomeToOwnerPerLevel)).AddScope('edm_profit', MakeScopeValue(Building.GetProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[And(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_4', BuildingType.MakeScope).IsSet, Not(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_4', BuildingType.MakeScope).IsSet))]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_4', BuildingType.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self))).AddScope('edm_profit', MakeScopeValue(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self))).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_4', BuildingType.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_4', BuildingType.MakeScope).GetLocation]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_4', BuildingType.MakeScope).GetBuilding]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_building').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_spot_building', Building.MakeScope).AddScope('edm_income', MakeScopeValue(Building.GetIncomeToOwnerPerLevel)).AddScope('edm_profit', MakeScopeValue(Building.GetProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[And(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_5', BuildingType.MakeScope).IsSet, Not(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_5', BuildingType.MakeScope).IsSet))]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_5', BuildingType.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self))).AddScope('edm_profit', MakeScopeValue(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self))).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_5', BuildingType.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_5', BuildingType.MakeScope).GetLocation]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_5', BuildingType.MakeScope).GetBuilding]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_building').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_spot_building', Building.MakeScope).AddScope('edm_income', MakeScopeValue(Building.GetIncomeToOwnerPerLevel)).AddScope('edm_profit', MakeScopeValue(Building.GetProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[And(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_6', BuildingType.MakeScope).IsSet, Not(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_6', BuildingType.MakeScope).IsSet))]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_6', BuildingType.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self))).AddScope('edm_profit', MakeScopeValue(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self))).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_6', BuildingType.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_6', BuildingType.MakeScope).GetLocation]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_6', BuildingType.MakeScope).GetBuilding]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_building').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_spot_building', Building.MakeScope).AddScope('edm_income', MakeScopeValue(Building.GetIncomeToOwnerPerLevel)).AddScope('edm_profit', MakeScopeValue(Building.GetProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[And(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_7', BuildingType.MakeScope).IsSet, Not(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_7', BuildingType.MakeScope).IsSet))]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_7', BuildingType.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self))).AddScope('edm_profit', MakeScopeValue(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self))).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_7', BuildingType.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_7', BuildingType.MakeScope).GetLocation]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_7', BuildingType.MakeScope).GetBuilding]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_building').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_spot_building', Building.MakeScope).AddScope('edm_income', MakeScopeValue(Building.GetIncomeToOwnerPerLevel)).AddScope('edm_profit', MakeScopeValue(Building.GetProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[And(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_8', BuildingType.MakeScope).IsSet, Not(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_8', BuildingType.MakeScope).IsSet))]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_8', BuildingType.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self))).AddScope('edm_profit', MakeScopeValue(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self))).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_8', BuildingType.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_8', BuildingType.MakeScope).GetLocation]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_8', BuildingType.MakeScope).GetBuilding]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_building').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_spot_building', Building.MakeScope).AddScope('edm_income', MakeScopeValue(Building.GetIncomeToOwnerPerLevel)).AddScope('edm_profit', MakeScopeValue(Building.GetProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[And(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_9', BuildingType.MakeScope).IsSet, Not(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_9', BuildingType.MakeScope).IsSet))]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_9', BuildingType.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self))).AddScope('edm_profit', MakeScopeValue(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self))).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_9', BuildingType.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_9', BuildingType.MakeScope).GetLocation]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_9', BuildingType.MakeScope).GetBuilding]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_building').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_spot_building', Building.MakeScope).AddScope('edm_income', MakeScopeValue(Building.GetIncomeToOwnerPerLevel)).AddScope('edm_profit', MakeScopeValue(Building.GetProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[And(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_10', BuildingType.MakeScope).IsSet, Not(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_10', BuildingType.MakeScope).IsSet))]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_10', BuildingType.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self))).AddScope('edm_profit', MakeScopeValue(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self))).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_10', BuildingType.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_10', BuildingType.MakeScope).GetLocation]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_10', BuildingType.MakeScope).GetBuilding]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_building').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_spot_building', Building.MakeScope).AddScope('edm_income', MakeScopeValue(Building.GetIncomeToOwnerPerLevel)).AddScope('edm_profit', MakeScopeValue(Building.GetProfitPerLevel)).End)]"
+			}
+		}
 	}
 }

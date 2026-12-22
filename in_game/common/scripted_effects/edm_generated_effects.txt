@@ -10873,3 +10873,113 @@ edm_price_d009_across_the_pillars = {
 		add_to_variable_map = { name = edm_price_factor key = unit_type:n_carraca_portuguesa value = var:edm_factor }
 	}
 }
+
+# Numbered maps for edm_market_effects.txt. Scope: country, var:edm_spots is the number to save to
+edm_clear_spots = {
+	clear_variable_map = edm_spot_1
+	clear_variable_map = edm_spot_building_1
+	clear_variable_map = edm_spot_2
+	clear_variable_map = edm_spot_building_2
+	clear_variable_map = edm_spot_3
+	clear_variable_map = edm_spot_building_3
+	clear_variable_map = edm_spot_4
+	clear_variable_map = edm_spot_building_4
+	clear_variable_map = edm_spot_5
+	clear_variable_map = edm_spot_building_5
+	clear_variable_map = edm_spot_6
+	clear_variable_map = edm_spot_building_6
+	clear_variable_map = edm_spot_7
+	clear_variable_map = edm_spot_building_7
+	clear_variable_map = edm_spot_8
+	clear_variable_map = edm_spot_building_8
+	clear_variable_map = edm_spot_9
+	clear_variable_map = edm_spot_building_9
+	clear_variable_map = edm_spot_10
+	clear_variable_map = edm_spot_building_10
+}
+
+edm_save_spot = {
+	if = {
+		limit = { var:edm_spots = 1 }
+		add_to_variable_map = { name = edm_spot_1 key = scope:edm_type value = scope:edm_spot }
+	}
+	else_if = {
+		limit = { var:edm_spots = 2 }
+		add_to_variable_map = { name = edm_spot_2 key = scope:edm_type value = scope:edm_spot }
+	}
+	else_if = {
+		limit = { var:edm_spots = 3 }
+		add_to_variable_map = { name = edm_spot_3 key = scope:edm_type value = scope:edm_spot }
+	}
+	else_if = {
+		limit = { var:edm_spots = 4 }
+		add_to_variable_map = { name = edm_spot_4 key = scope:edm_type value = scope:edm_spot }
+	}
+	else_if = {
+		limit = { var:edm_spots = 5 }
+		add_to_variable_map = { name = edm_spot_5 key = scope:edm_type value = scope:edm_spot }
+	}
+	else_if = {
+		limit = { var:edm_spots = 6 }
+		add_to_variable_map = { name = edm_spot_6 key = scope:edm_type value = scope:edm_spot }
+	}
+	else_if = {
+		limit = { var:edm_spots = 7 }
+		add_to_variable_map = { name = edm_spot_7 key = scope:edm_type value = scope:edm_spot }
+	}
+	else_if = {
+		limit = { var:edm_spots = 8 }
+		add_to_variable_map = { name = edm_spot_8 key = scope:edm_type value = scope:edm_spot }
+	}
+	else_if = {
+		limit = { var:edm_spots = 9 }
+		add_to_variable_map = { name = edm_spot_9 key = scope:edm_type value = scope:edm_spot }
+	}
+	else_if = {
+		limit = { var:edm_spots = 10 }
+		add_to_variable_map = { name = edm_spot_10 key = scope:edm_type value = scope:edm_spot }
+	}
+}
+
+edm_save_spot_building = {
+	if = {
+		limit = { var:edm_spots = 1 }
+		add_to_variable_map = { name = edm_spot_building_1 key = scope:edm_type value = scope:edm_spot_building }
+	}
+	else_if = {
+		limit = { var:edm_spots = 2 }
+		add_to_variable_map = { name = edm_spot_building_2 key = scope:edm_type value = scope:edm_spot_building }
+	}
+	else_if = {
+		limit = { var:edm_spots = 3 }
+		add_to_variable_map = { name = edm_spot_building_3 key = scope:edm_type value = scope:edm_spot_building }
+	}
+	else_if = {
+		limit = { var:edm_spots = 4 }
+		add_to_variable_map = { name = edm_spot_building_4 key = scope:edm_type value = scope:edm_spot_building }
+	}
+	else_if = {
+		limit = { var:edm_spots = 5 }
+		add_to_variable_map = { name = edm_spot_building_5 key = scope:edm_type value = scope:edm_spot_building }
+	}
+	else_if = {
+		limit = { var:edm_spots = 6 }
+		add_to_variable_map = { name = edm_spot_building_6 key = scope:edm_type value = scope:edm_spot_building }
+	}
+	else_if = {
+		limit = { var:edm_spots = 7 }
+		add_to_variable_map = { name = edm_spot_building_7 key = scope:edm_type value = scope:edm_spot_building }
+	}
+	else_if = {
+		limit = { var:edm_spots = 8 }
+		add_to_variable_map = { name = edm_spot_building_8 key = scope:edm_type value = scope:edm_spot_building }
+	}
+	else_if = {
+		limit = { var:edm_spots = 9 }
+		add_to_variable_map = { name = edm_spot_building_9 key = scope:edm_type value = scope:edm_spot_building }
+	}
+	else_if = {
+		limit = { var:edm_spots = 10 }
+		add_to_variable_map = { name = edm_spot_building_10 key = scope:edm_type value = scope:edm_spot_building }
+	}
+}

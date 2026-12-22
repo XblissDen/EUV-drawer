@@ -4,6 +4,8 @@ Press **B** for one menu with buildings, armies, ships, diplomacy and more, like
 
 Works with any set of mods and in any playset position: it only adds its own files and replaces none of the game's.
 Buildings, land units and ships are picked right in the menu; the other tabs open the game's own panels.
+Buildings show their price and the monthly income of one more level in your best location for them. The market filter
+at the top limits this, and the places offered for building, to one market.
 Buildings and units from DLC are listed if you own it, but the mod needs no DLC. Units from other mods are not listed (use the "Templates and all units"
 button for them); their buildings are under "Other buildings".
 

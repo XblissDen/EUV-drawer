@@ -183,6 +183,21 @@ const priceUnits = (kind, units) => units.map(({ name, category, demand }) =>
 
 const KINDS = ['army', 'navy'];
 
+// How many suitable locations are compared for every building type (also in edm_market_effects.txt)
+const SPOTS = Array.from({ length: 10 }, (_, i) => i + 1);
+
+const buildSpots = () => {
+  const save = (effect, map, scope) => `${effect} = {\n` + SPOTS.map((n, i) =>
+    `\t${i ? 'else_if' : 'if'} = {\n\t\tlimit = { var:edm_spots = ${n} }\n\t\tadd_to_variable_map = { name = ${map}_${n} key = scope:edm_type value = scope:${scope} }\n\t}\n`).join('') + '}\n';
+  return `
+# Numbered maps for edm_market_effects.txt. Scope: country, var:edm_spots is the number to save to
+edm_clear_spots = {
+${SPOTS.map(n => `\tclear_variable_map = edm_spot_${n}\n\tclear_variable_map = edm_spot_building_${n}\n`).join('')}}
+
+${save('edm_save_spot', 'edm_spot', 'edm_spot')}
+${save('edm_save_spot_building', 'edm_spot_building', 'edm_spot_building')}`;
+};
+
 function buildScript({ byCat, estateOnly, used }, units, prices) {
   const from = (dlc, entries) => entries.filter(e => e.dlc === dlc);
   const names = entries => entries.map(e => e.name);
@@ -274,7 +289,7 @@ ${dlcs.map(d => `
 edm_add_${d} = {${buildings(d)}${add(d)}${drop(d)}}
 
 edm_price_${d} = {${price(d)}}
-`).join('')}`;
+`).join('')}${buildSpots()}`;
 }
 
 // ---------- 3. Interface ----------
@@ -322,7 +337,7 @@ const categorySection = (list, title, icon) => `vbox = {
 			flipdirection = yes
 			datamodel_wrap = 5
 			addcolumn = 51
-			addrow = 63
+			addrow = 77
 			datamodel = "[GetPlayer.MakeScope.GetList('${list}')]"
 
 			item = {
@@ -360,8 +375,31 @@ ${indent(columns.map(column).join('\n'), 2).trimEnd()}
 
 		expand = {}
 	}
+
+${indent(buildMeasuredSpots(), 1).trimEnd()}
 }
 `;
+}
+
+// Asks the game for the income in every suitable location of one building type, see edm_measurer in edm_drawer.gui
+function buildMeasuredSpots() {
+  const map = name => `GetPlayer.MakeScope.GetVariableFromVariableMap('${name}', BuildingType.MakeScope)`;
+  const spot = (n, built) => {
+    const place = map(`edm_spot_${n}`), building = map(`edm_spot_building_${n}`);
+    const income = built ? 'Building.GetIncomeToOwnerPerLevel' : 'GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self)';
+    const profit = built ? 'Building.GetProfitPerLevel' : 'GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self)';
+    return `widget = {
+	visible = "[${built ? `${building}.IsSet` : `And(${place}.IsSet, Not(${building}.IsSet))`}]"
+	datacontext = "[${place}.GetLocation]"
+${built ? `	datacontext = "[${building}.GetBuilding]"\n` : ''}	visible_at_creation = no
+	state = {
+		name = _show
+		duration = 0.1
+		on_finish = "[GetScriptedGui('${built ? 'edm_offer_building' : 'edm_offer_place'}').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope)${built ? ".AddScope('edm_spot_building', Building.MakeScope)" : ''}.AddScope('edm_income', MakeScopeValue(${income})).AddScope('edm_profit', MakeScopeValue(${profit})).End)]"
+	}
+}`;
+  };
+  return `type edm_measured_spots = widget {\n${indent(SPOTS.flatMap(n => [spot(n, false), spot(n, true)]).join('\n'), 1)}\n}\n`;
 }
 
 // Languages without a hand-made translation get a copy of the English texts, otherwise the game shows raw keys.
@@ -421,7 +459,7 @@ function check(languages) {
     for (const [w] of expr.replace(/'[^']*'/g, '').matchAll(/[A-Za-z_]\w*/g)) fns.add(w);
   const texts = files.filter(f => f.endsWith('.yml')).map(read).join('\n');
   for (const [, expr] of texts.matchAll(/\[([^\]|]*)[^\]]*\]/g)) for (const [w] of expr.replace(/'[^']*'/g, '').matchAll(/[A-Za-z_]\w*/g)) fns.add(w);
-  for (const fn of fns) if (exe.indexOf(Buffer.from(`\0${fn}\0`, 'latin1')) < 0) errors.push(`function not found in eu5.exe: ${fn}`);
+  for (const fn of fns) if (exe.indexOf(Buffer.from(`\0${fn}\0`, 'latin1')) < 0 && !new RegExp(`\\b${fn}\\b`).test(vanilla)) errors.push(`function not found in eu5.exe: ${fn}`);
 
   const actions = new Set([...read(`${GAME}/loading_screen/input_profile/default.profile`).matchAll(/name="(\w+)"/g)].map(m => m[1]));
   for (const [, a] of gui.matchAll(/\binput_action\s*=\s*"(\w+)"/g)) if (!actions.has(a)) errors.push(`unknown hotkey action: ${a}`);

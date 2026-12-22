@@ -4,23 +4,76 @@
 
 types edm_types
 {
+	# Prices and income are for the best location of the building, see edm_market_effects.txt
 	type edm_building_cell = widget {
-		size = { 48 60 }
+		size = { 48 74 }
 		datacontext = "[Scope.GetBuildingType]"
+
+		edm_building_cell_content = {
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_best_place', BuildingType.MakeScope).GetLocation]"
+		}
+	}
+
+	type edm_building_cell_content = widget {
+		size = { 100% 100% }
 
 		card_header_button_04 = {
 			size = { 100% 100% }
 
+			# The list of locations the game opens follows its own "focus market", so point that to the chosen one
 			action_tooltip = {
+				visible = "[GetPlayer.MakeScope.GetVariable('edm_market').IsSet]"
 				click_type = left
 				click_mode = single
 				title = "BUILD_BUILDING_HEADER"
+				on_action = "[SetUIFocusMarket(GetPlayer.MakeScope.GetVariable('edm_market').GetMarket.Self)]"
+				on_action = "[SelectLocationToBuildDefault(BuildingType.Self)]"
+				on_action = "[PlayAudioEffect('UI_action_building_build')]"
+			}
+
+			action_tooltip = {
+				visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_market').IsSet)]"
+				click_type = left
+				click_mode = single
+				title = "BUILD_BUILDING_HEADER"
+				on_action = "[RemoveUIFocusMarket]"
 				on_action = "[SelectLocationToBuildDefault(BuildingType.Self)]"
 				on_action = "[PlayAudioEffect('UI_action_building_build')]"
 			}
 
 			tooltipwidget = {
 				using = BuildingType_tooltip
+				blockoverride "building_type_tooltip_extra" {
+					TooltipTextBlock = {
+						visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_1', BuildingType.MakeScope).IsSet]"
+						blockoverride "text" {
+							text = "EDM_INCOME_PLACE"
+						}
+					}
+					TooltipTextBlock = {
+						visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_no_place', BuildingType.MakeScope).IsSet]"
+						blockoverride "text" {
+							text = "EDM_NO_PLACE"
+						}
+					}
+					TooltipTextBlock = {
+						visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_best_building', BuildingType.MakeScope).IsSet]"
+						datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_best_building', BuildingType.MakeScope).GetBuilding]"
+						blockoverride "text" {
+							text = "BUILDING_PROFIT_TT_TEXT_WITH_BUILDING"
+						}
+					}
+					TooltipTextBlock = {
+						visible = "[And(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_1', BuildingType.MakeScope).IsSet, Not(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_best_building', BuildingType.MakeScope).IsSet))]"
+						blockoverride "text" {
+							text = "BUILDING_PROFIT_TT_TEXT_NO_BUILDING_PREDICTION"
+						}
+					}
+					TooltipStringPairList = {
+						visible = "[And(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_1', BuildingType.MakeScope).IsSet, Not(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_best_building', BuildingType.MakeScope).IsSet))]"
+						textcontext = "[GetBuildingTypeProfitInLocationInfo(BuildingType.Self, Location.Self)]"
+					}
+				}
 			}
 		}
 
@@ -32,25 +85,337 @@ types edm_types
 			texture = "[GetBuildingIcon(BuildingType.Self)]"
 		}
 
-		# Prices depend on the market, so show the one for the capital
+		# Price
 		text_single = {
 			size = { 100% 16 }
 			parentanchor = bottom|hcenter
-			position = { 0 -2 }
+			position = { 0 -16 }
 			alwaystransparent = yes
 			autoresize = no
 			align = center|nobaseline
 			fontsize = 13
-			raw_text = "[GetBuildOrExpandBuildingCost(BuildingType.Self, GetPlayer.GetCapital.Self)|0]@gold!"
+			raw_text = "[GetBuildOrExpandBuildingCost(BuildingType.Self, Location.Self)|0]@gold!"
 		}
 
-		# EU4-style red tint: cannot be built right now
+		# Monthly income of the treasury from one more level: from the building that stands in the location...
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_best_building', BuildingType.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_best_building', BuildingType.MakeScope).GetBuilding]"
+			size = { 100% 16 }
+			parentanchor = bottom|hcenter
+			position = { 0 -2 }
+			alwaystransparent = yes
+
+			text_single = {
+				visible = "[Not(EqualTo_CFixedPoint(Building.GetIncomeToOwnerPerLevel, '(CFixedPoint)0'))]"
+				size = { 100% 100% }
+				alwaystransparent = yes
+				autoresize = no
+				align = center|nobaseline
+				fontsize = 13
+				raw_text = "[Building.GetIncomeToOwnerPerLevel|+=2]"
+			}
+
+			# A loss, or a building that stands idle
+			text_single = {
+				visible = "[And(EqualTo_CFixedPoint(Building.GetIncomeToOwnerPerLevel, '(CFixedPoint)0'), Or(BuildingType.IsProducing, Not(EqualTo_CFixedPoint(Building.GetProfitPerLevel, '(CFixedPoint)0'))))]"
+				size = { 100% 100% }
+				alwaystransparent = yes
+				autoresize = no
+				align = center|nobaseline
+				fontsize = 13
+				raw_text = "[Building.GetProfitPerLevel|+=2]"
+			}
+		}
+
+		# ...or an estimate for a new one
+		widget = {
+			visible = "[And(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_1', BuildingType.MakeScope).IsSet, Not(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_best_building', BuildingType.MakeScope).IsSet))]"
+			size = { 100% 16 }
+			parentanchor = bottom|hcenter
+			position = { 0 -2 }
+			alwaystransparent = yes
+
+			text_single = {
+				visible = "[Not(EqualTo_CFixedPoint(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self), '(CFixedPoint)0'))]"
+				size = { 100% 100% }
+				alwaystransparent = yes
+				autoresize = no
+				align = center|nobaseline
+				fontsize = 13
+				raw_text = "[GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self)|+=2]"
+			}
+
+			# A loss, or a building that stands idle
+			text_single = {
+				visible = "[And(EqualTo_CFixedPoint(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self), '(CFixedPoint)0'), Or(BuildingType.IsProducing, Not(EqualTo_CFixedPoint(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self), '(CFixedPoint)0'))))]"
+				size = { 100% 100% }
+				alwaystransparent = yes
+				autoresize = no
+				align = center|nobaseline
+				fontsize = 13
+				raw_text = "[GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self)|+=2]"
+			}
+		}
+
+		# EU4-style red tint: cannot be built right now or has no suitable location (in the chosen market)
 		icon = {
-			visible = "[Not(BuildingType.CanBuild)]"
+			visible = "[Or(Not(BuildingType.CanBuild), GetPlayer.MakeScope.GetVariableFromVariableMap('edm_no_place', BuildingType.MakeScope).IsSet)]"
 			size = { 100% 100% }
 			alwaystransparent = yes
 			using = color_red_texture
 			alpha = 0.35
+		}
+	}
+
+	# Previous or next market, looks like the arrows of the game's own market filter
+	type edm_market_arrow = button {
+		size = { 23 23 }
+		texture = "gfx/interface/buttons/up_button_alt.dds"
+		texture_density = 2
+		enabled = "[GreaterThan_int32(GetDataModelSize(GetPlayer.MakeScope.GetList('edm_markets')), '(int32)1')]"
+		tooltipwidget = { BasicFunctionalTooltip = {} }
+
+		modify_texture = {
+			using = color_new_gold_texture
+			blend_mode = add
+			alpha = 1
+		}
+		modify_texture = {
+			using = overlay_stone_texture
+			blend_mode = overlay
+			alpha = 1
+		}
+		background = {
+			texture = "gfx/interface/buttons/bg_button_light.dds"
+			texture_density = 2
+			modify_texture = {
+				using = color_intense_brown_texture
+				blend_mode = add
+			}
+			modify_texture = {
+				using = color_dark_brown_texture
+				blend_mode = multiply
+				alpha = 0.8
+			}
+		}
+	}
+
+	# Market filter, made of the same parts as in the game's production panel. The list opens beside the menu, see
+	# edm_market_menu.
+	type edm_market_filter = vbox {
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+
+		# A market is chosen
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariable('edm_market').IsSet]"
+			layoutpolicy_horizontal = expanding
+			size = { -1 70 }
+
+			hbox = {
+				datacontext = "[GetPlayer.MakeScope.GetVariable('edm_market').GetMarket]"
+				using = bg_market_card
+				using = bg_cabinet_card_frame
+
+				market_card = {
+					blockoverride "market_card_margins" {
+						margin = { 5 5 }
+						margin_right = 0
+					}
+					blockoverride "market_card_title_action" {
+						action_tooltip = {
+							click_type = left
+							click_mode = single
+							title = "TOGGLE_MARKET_SELECTION"
+							on_action = "[GetVariableSystem.Toggle('edm_market_list')]"
+						}
+						action_tooltip = {
+							click_type = right
+							click_mode = single
+							cursor = "market_menu"
+							title = "CLICK_ACTION_MARKET_CONTEXT_MENU"
+							on_action = "[PdxGuiWidget.ToggleContextMenu]"
+						}
+						onmousehierarchyenter = "[PdxGuiWidget.SetHighlightMarket(Market.Self)]"
+						ondoubleclick = "[PanToLocation(Market.GetCenterLocation)]"
+					}
+				}
+
+				market_card_right_buttons = {
+					blockoverride "market_scroll_buttons" {
+						vbox = {
+							layoutpolicy_vertical = expanding
+							spacing = 3
+
+							edm_market_arrow = {
+								action_tooltip = {
+									click_type = left
+									click_mode = single
+									title = "SCROLL_UP_MARKET_FILTER"
+									on_action = "[GetScriptedGui('edm_choose_previous_market').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+								}
+							}
+							edm_market_arrow = {
+								mirror = vertical
+								action_tooltip = {
+									click_type = left
+									click_mode = single
+									title = "SCROLL_DOWN_MARKET_FILTER"
+									on_action = "[GetScriptedGui('edm_choose_next_market').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+								}
+							}
+						}
+					}
+
+					blockoverride "market_filter_buttons" {
+						vbox = {
+							layoutpolicy_vertical = expanding
+							spacing = 3
+
+							filter_button_alt = {
+								size = { 23 23 }
+								tooltipwidget = { BasicFunctionalTooltip = {} }
+								blockoverride "filter_button_action" {
+									action_tooltip = {
+										click_type = left
+										click_mode = single
+										title = "TOGGLE_MARKET_SELECTION"
+										on_action = "[GetVariableSystem.Toggle('edm_market_list')]"
+									}
+								}
+							}
+
+							button = {
+								using = market_filter_button
+								blockoverride "functional_tooltip" {
+									tooltipwidget = { BasicFunctionalTooltip = {} }
+									action_tooltip = {
+										click_type = left
+										click_mode = single
+										title = "REMOVE_MARKET_FILTER"
+										on_action = "[RemoveUIFocusMarket]"
+										on_action = "[GetScriptedGui('edm_choose_all_markets').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		# All markets
+		widget = {
+			visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_market').IsSet)]"
+			layoutpolicy_horizontal = expanding
+			size = { -1 40 }
+
+			button_regular = {
+				size = { 100% 40 }
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+
+				action_tooltip = {
+					click_type = left
+					click_mode = single
+					title = "EDM_MARKET_TT"
+					on_action = "[GetVariableSystem.Toggle('edm_market_list')]"
+				}
+
+				text_single = {
+					parentanchor = center
+					alwaystransparent = yes
+					align = center|nobaseline
+					text = "EDM_MARKET_ALL"
+				}
+
+				filter_button_alt = {
+					size = { 25 25 }
+					parentanchor = right|vcenter
+					position = { -10 0 }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					blockoverride "filter_button_action" {
+						action_tooltip = {
+							click_type = left
+							click_mode = single
+							title = "TOGGLE_MARKET_SELECTION"
+							on_action = "[GetVariableSystem.Toggle('edm_market_list')]"
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# "Select Market" beside the menu, like the game's own
+	type edm_market_menu = widget {
+		alwaystransparent = no
+		filter_mouse = all
+		using = bg_sidemenu
+
+		select_menu_layout = {
+			blockoverride "select_header_text" {
+				text = "SELECT_MARKET_HEADER"
+			}
+			blockoverride "close_on_action" {
+				on_action = "[GetVariableSystem.Clear('edm_market_list')]"
+			}
+
+			blockoverride "select_content" {
+				button_regular = {
+					size = { 485 36 }
+					text = "EDM_MARKET_ALL"
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					action_tooltip = {
+						click_type = left
+						click_mode = single
+						title = "EDM_MARKET_ALL_TT"
+						on_action = "[RemoveUIFocusMarket]"
+						on_action = "[GetScriptedGui('edm_choose_all_markets').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						on_action = "[GetVariableSystem.Clear('edm_market_list')]"
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 10
+					datamodel = "[GetPlayer.MakeScope.GetList('edm_markets')]"
+
+					item = {
+						widget = {
+							size = { 485 70 }
+							datacontext = "[Scope.GetMarket]"
+
+							hbox = {
+								using = bg_market_card
+								using = bg_cabinet_card_frame
+
+								market_card = {
+									blockoverride "market_card_title_action" {
+										action_tooltip = {
+											click_type = left
+											click_mode = single
+											title = "EDM_MARKET_CHOOSE_TT"
+											on_action = "[SetUIFocusMarket(Market.Self)]"
+											on_action = "[GetScriptedGui('edm_choose_market').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_new_market', Market.MakeScope).End)]"
+											on_action = "[GetVariableSystem.Clear('edm_market_list')]"
+										}
+										action_tooltip = {
+											click_type = right
+											click_mode = single
+											cursor = "market_menu"
+											title = "CLICK_ACTION_MARKET_CONTEXT_MENU"
+											on_action = "[PdxGuiWidget.ToggleContextMenu]"
+										}
+										onmousehierarchyenter = "[PdxGuiWidget.SetHighlightMarket(Market.Self)]"
+										ondoubleclick = "[PanToLocation(Market.GetCenterLocation)]"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 
@@ -264,6 +629,7 @@ window = {
 				vbox = {
 					using = layoutpolicy_expanding
 					margin = { 8 6 }
+					spacing = 6
 					ignoreinvisible = yes
 
 					edm_units_page = {
@@ -327,6 +693,10 @@ window = {
 					}
 
 					# Buildings
+					edm_market_filter = {
+						visible = "[And(Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings')), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
+					}
+
 					scrollbox = {
 						visible = "[Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings'))]"
 						layoutpolicy_horizontal = expanding
@@ -339,13 +709,10 @@ window = {
 								spacing = 6
 								visible = "[GetPlayer.MakeScope.GetVariable('edm_ready').IsSet]"
 
-								text_single = {
-									text = "EDM_PRICE_NOTE"
-									default_format = "#low;italic"
-								}
-
 								# Two columns of building categories, see edm_generated_categories.gui
-								edm_category_list = {}
+								edm_category_list = {
+									max_update_rate = 4
+								}
 							}
 						}
 					}
@@ -371,6 +738,12 @@ window = {
 				}
 			}
 		}
+	}
+
+	edm_market_menu = {
+		visible = "[And3(GetVariableSystem.Exists('edm_market_list'), Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings')), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
+		position = { 624 44 }
+		allow_outside = yes
 	}
 
 	# Tabs along the right edge, like in EU4
@@ -534,6 +907,7 @@ window = {
 				click_mode = single
 				title = "EDM_OPEN_TT"
 				on_action = "[GetVariableSystem.Set('edm_open', 'yes')]"
+				on_action = "[GetVariableSystem.Clear('edm_market_list')]"
 				on_action = "[GetScriptedGui('edm_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			}
 		}
@@ -552,12 +926,51 @@ widget = {
 	size = { 0 0 }
 	visible = "[GetPlayer.IsValid]"
 
+	# Finds the best location of every building, see edm_market_effects.txt. The interface has to ask the game for the
+	# income, script cannot. Works out of sight for a moment after the menu opens or another market is chosen.
+	widget = {
+		name = "edm_measurer"
+		size = { 1 1 }
+		position = { -10000 0 }
+		alwaystransparent = yes
+
+		widget = {
+			size = { 0 0 }
+			visible_at_creation = no
+			visible = "[GetPlayer.MakeScope.GetVariable('edm_measuring').IsSet]"
+
+			# By then every location in the list below has sent its answer
+			state = {
+				name = _show
+				duration = 0.5
+				on_finish = "[GetScriptedGui('edm_measured').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+		}
+
+		vbox = {
+			datamodel = "[GetPlayer.MakeScope.GetList('edm_to_measure')]"
+
+			item = {
+				widget = {
+					size = { 1 1 }
+					datacontext = "[Scope.GetBuildingType]"
+
+					edm_measured_spots = {
+						# Some other buildings cost something every month too
+						visible = "[Or(BuildingType.IsProducing, Not(EqualTo_CFixedPoint(GetBuildingTypeProfitInLocation(BuildingType.Self, GetPlayer.MakeScope.GetVariableFromVariableMap('edm_best_place', BuildingType.MakeScope).GetLocation.Self), '(CFixedPoint)0')))]"
+					}
+				}
+			}
+		}
+	}
+
 	# Menu is not on screen: close whatever left panel is open and show the menu
 	button = {
 		visible = "[And(Not(HasAnyUnitsSelected), Or(Not(GetVariableSystem.Exists('edm_open')), LeftView.IsShown))]"
 		input_action = "reorg_units"
 		on_input_action_shortcut = "[LeftView.Close]"
 		on_input_action_shortcut = "[GetVariableSystem.Set('edm_open', 'yes')]"
+		on_input_action_shortcut = "[GetVariableSystem.Clear('edm_market_list')]"
 		on_input_action_shortcut = "[GetScriptedGui('edm_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 		tooltip_enabled = no
 	}

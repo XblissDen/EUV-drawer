@@ -1,0 +1,283 @@
+﻿# The market filter of the buildings tab. Scope of all effects: country
+#   edm_markets  list of markets the country has locations in, the capital's market first
+#   edm_market   the chosen market, not set means "all markets"
+#   edm_place    where prices are shown for a building that has no suitable location
+#
+# Best location of every building type, all of these are maps with the building type as the key:
+#   edm_spot_1..10           suitable locations, the most promising first
+#   edm_spot_building_1..10  own building of this type that stands there already
+#   edm_best_place, edm_best_building, edm_best_score
+#   edm_no_place             set if there is no suitable location
+# Script cannot know the income of a building that is not built yet, only the interface can. So script picks the
+# suitable locations, edm_measurer in edm_drawer.gui sends back their income, and edm_offer_place keeps the best one.
+
+edm_update_markets = {
+	save_scope_as = edm_country
+	clear_variable_list = edm_markets
+	capital.market ?= {
+		save_scope_as = edm_listed_market
+		scope:edm_country = {
+			add_to_variable_list = { name = edm_markets target = scope:edm_listed_market }
+		}
+	}
+	every_market_present_in_country = {
+		save_scope_as = edm_listed_market
+		scope:edm_country = {
+			if = {
+				limit = {
+					any_owned_location = { market = scope:edm_listed_market }
+					NOT = { is_target_in_variable_list = { name = edm_markets target = scope:edm_listed_market } }
+				}
+				add_to_variable_list = { name = edm_markets target = scope:edm_listed_market }
+			}
+		}
+	}
+
+	# The country may have lost its last location in the chosen market
+	if = {
+		limit = {
+			has_variable = edm_market
+			NOT = { is_target_in_variable_list = { name = edm_markets target = var:edm_market } }
+		}
+		remove_variable = edm_market
+	}
+	edm_update_places = yes
+}
+
+# Goes round edm_markets. neighbour = next with end = first, or neighbour = previous with end = last
+edm_choose_neighbour_market = {
+	save_scope_as = edm_country
+	every_in_list = {
+		variable = edm_markets
+		save_scope_as = edm_listed_market
+		scope:edm_country = {
+			if = {
+				limit = { NOT = { has_variable = edm_first_market } }
+				set_variable = { name = edm_first_market value = scope:edm_listed_market }
+			}
+			if = {
+				limit = {
+					has_variable = edm_market_passed
+					NOT = { has_variable = edm_next_market }
+				}
+				set_variable = { name = edm_next_market value = scope:edm_listed_market }
+			}
+			if = {
+				limit = { var:edm_market ?= scope:edm_listed_market }
+				set_variable = { name = edm_market_passed value = yes }
+			}
+			if = {
+				limit = { NOT = { has_variable = edm_market_passed } }
+				set_variable = { name = edm_previous_market value = scope:edm_listed_market }
+			}
+			set_variable = { name = edm_last_market value = scope:edm_listed_market }
+		}
+	}
+	if = {
+		limit = { has_variable = edm_$neighbour$_market }
+		set_variable = { name = edm_market value = var:edm_$neighbour$_market }
+	}
+	else_if = {
+		limit = { has_variable = edm_$end$_market }
+		set_variable = { name = edm_market value = var:edm_$end$_market }
+	}
+	remove_variable = edm_first_market
+	remove_variable = edm_next_market
+	remove_variable = edm_previous_market
+	remove_variable = edm_last_market
+	remove_variable = edm_market_passed
+	edm_update_places = yes
+}
+
+edm_clear_places = {
+	edm_clear_spots = yes
+	clear_variable_map = edm_best_place
+	clear_variable_map = edm_best_building
+	clear_variable_map = edm_best_score
+	clear_variable_map = edm_no_place
+	clear_variable_list = edm_to_measure
+	remove_variable = edm_measuring
+	remove_variable = edm_spots
+	remove_variable = edm_place
+}
+
+edm_update_places = {
+	save_scope_as = edm_country
+	save_scope_as = actor # the game's conditions of buildings call the builder so
+	edm_clear_places = yes
+
+	# The capital, or the own location with the highest control if the capital is not in the chosen market
+	set_variable = { name = edm_place value = capital }
+	if = {
+		limit = { has_variable = edm_market }
+		var:edm_market = { save_scope_as = edm_chosen_market }
+		if = {
+			limit = { NOT = { capital.market = scope:edm_chosen_market } }
+			ordered_owned_location = {
+				limit = { market = scope:edm_chosen_market }
+				order_by = local_control
+				save_scope_as = edm_best_controlled
+			}
+			if = {
+				limit = { exists = scope:edm_best_controlled }
+				set_variable = { name = edm_place value = scope:edm_best_controlled }
+			}
+		}
+	}
+
+	every_buildable_building_type = {
+		save_scope_as = edm_type
+		scope:edm_country = {
+			if = {
+				limit = { NOT = { building_type_is_obsolete = scope:edm_type } }
+				edm_find_spots = yes
+			}
+		}
+	}
+
+	if = {
+		limit = { has_variable_list = edm_to_measure }
+		set_variable = { name = edm_measuring value = yes }
+	}
+}
+
+# Uses scope:edm_type
+edm_find_spots = {
+	set_variable = { name = edm_spots value = 0 }
+	# Some buildings are only built in other countries, there is nothing to look for in own locations
+	if = {
+		limit = { scope:edm_type = { is_foreign = no } }
+		# Same as the game's default filter "Available Peasants": more than 1000 of them, so somebody can work there
+		edm_find_spots_with = { peasants = 1 }
+		if = {
+			limit = { var:edm_spots = 0 }
+			edm_find_spots_with = { peasants = -1000000 }
+		}
+		if = {
+			limit = { var:edm_spots = 0 }
+			add_to_variable_map = { name = edm_no_place key = scope:edm_type value = yes }
+		}
+	}
+
+	if = {
+		limit = { var:edm_spots = 0 }
+		add_to_variable_map = { name = edm_best_place key = scope:edm_type value = var:edm_place }
+	}
+	else_if = {
+		limit = { var:edm_spots > 1 }
+		add_to_variable_list = { name = edm_to_measure target = scope:edm_type }
+	}
+}
+
+edm_find_spots_with = {
+	if = {
+		limit = { has_variable = edm_market }
+		edm_add_spots = { market = scope:edm_chosen_market peasants = $peasants$ count = 10 }
+	}
+	else = {
+		# Prices differ between markets, so take the best of several markets first
+		every_in_list = {
+			variable = edm_markets
+			save_scope_as = edm_spot_market
+			scope:edm_country = {
+				if = {
+					limit = { var:edm_spots < 6 }
+					edm_add_spots = { market = scope:edm_spot_market peasants = $peasants$ count = 1 }
+				}
+			}
+		}
+		# "market" is the location's own market here: any will do
+		edm_add_spots = { market = market peasants = $peasants$ count = 10 }
+	}
+}
+
+# Control decides how much of the income reaches the treasury, so it comes first
+edm_add_spots = {
+	ordered_owned_location = {
+		limit = {
+			market ?= $market$
+			"unemployed_pops_of_pop_type_in_location(pop_type:peasants)" > $peasants$
+			can_build_building = scope:edm_type
+			NOT = {
+				any_buildings_in_location = {
+					building_type = scope:edm_type
+					owner = scope:edm_country
+					is_at_max_level = yes
+				}
+			}
+		}
+		order_by = {
+			value = local_control
+			multiply = market_access
+		}
+		max = $count$
+		check_range_bounds = no
+		save_scope_as = edm_spot
+		scope:edm_country = {
+			if = {
+				limit = { var:edm_spots < 10 }
+				change_variable = { name = edm_spots add = 1 }
+				edm_save_spot = yes
+				if = {
+					limit = { var:edm_spots = 1 }
+					add_to_variable_map = { name = edm_best_place key = scope:edm_type value = scope:edm_spot }
+				}
+				# A building that stands there works with its own production methods, so its real income differs from
+				# the estimate for a new one. The game's list of locations makes the same distinction.
+				scope:edm_spot = {
+					random_buildings_in_location = {
+						limit = {
+							building_type = scope:edm_type
+							owner = scope:edm_country
+							building_level >= 1
+						}
+						save_scope_as = edm_spot_building
+						scope:edm_country = {
+							edm_save_spot_building = yes
+							if = {
+								limit = { var:edm_spots = 1 }
+								add_to_variable_map = { name = edm_best_building key = scope:edm_type value = scope:edm_spot_building }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Uses scope:edm_type, scope:edm_spot, scope:edm_income, scope:edm_profit and, if one stands there,
+# scope:edm_spot_building
+edm_compare_income = {
+	# A building that makes a loss brings the treasury nothing anywhere, then the smallest loss is the best
+	if = {
+		limit = {
+			scope:edm_income <= 0
+			scope:edm_profit < 0
+		}
+		save_scope_value_as = { name = edm_score value = scope:edm_profit }
+	}
+	else = {
+		save_scope_value_as = { name = edm_score value = scope:edm_income }
+	}
+
+	if = {
+		limit = {
+			exists = scope:edm_spot
+			OR = {
+				NOT = { has_variable_map = edm_best_score }
+				NOT = { is_key_in_variable_map = { name = edm_best_score target = scope:edm_type } }
+				scope:edm_score > "variable_map(edm_best_score|scope:edm_type)"
+			}
+		}
+		remove_from_variable_map = { name = edm_best_score key = scope:edm_type }
+		remove_from_variable_map = { name = edm_best_place key = scope:edm_type }
+		remove_from_variable_map = { name = edm_best_building key = scope:edm_type }
+		add_to_variable_map = { name = edm_best_score key = scope:edm_type value = scope:edm_score }
+		add_to_variable_map = { name = edm_best_place key = scope:edm_type value = scope:edm_spot }
+		if = {
+			limit = { exists = scope:edm_spot_building }
+			add_to_variable_map = { name = edm_best_building key = scope:edm_type value = scope:edm_spot_building }
+		}
+	}
+}
