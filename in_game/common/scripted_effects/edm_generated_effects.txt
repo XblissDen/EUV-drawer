@@ -6,6 +6,7 @@ edm_clear_lists = {
 	remove_variable = edm_army_unit
 	clear_variable_list = edm_army
 	clear_variable_list = edm_navy
+	clear_variable_map = edm_price_factor
 	clear_variable_list = edm_other
 	clear_variable_list = edm_trade_category
 	clear_variable_list = edm_government_category
@@ -6379,6 +6380,3660 @@ edm_fill_lists = {
 		}
 		remove_list_variable = { name = edm_navy target = unit_type:n_kilwan_zambuc }
 	}
+
+	# Market impact on prices in the capital's market: every good, then every set of goods units are made of
+	set_variable = {
+		name = edm_good_weaponry
+		value = {
+			value = "goods:weaponry.price_in_market(scope:edm_country.capital.market)"
+			divide = 3
+			subtract = 1
+			min = -0.33
+			max = 3.0
+		}
+	}
+	set_variable = {
+		name = edm_good_leather
+		value = {
+			value = "goods:leather.price_in_market(scope:edm_country.capital.market)"
+			divide = 3
+			subtract = 1
+			min = -0.33
+			max = 3.0
+		}
+	}
+	set_variable = {
+		name = edm_good_lumber
+		value = {
+			value = "goods:lumber.price_in_market(scope:edm_country.capital.market)"
+			divide = 1.5
+			subtract = 1
+			min = -0.33
+			max = 3.0
+		}
+	}
+	set_variable = {
+		name = edm_good_firearms
+		value = {
+			value = "goods:firearms.price_in_market(scope:edm_country.capital.market)"
+			divide = 3
+			subtract = 1
+			min = -0.33
+			max = 3.0
+		}
+	}
+	set_variable = {
+		name = edm_good_tools
+		value = {
+			value = "goods:tools.price_in_market(scope:edm_country.capital.market)"
+			divide = 3
+			subtract = 1
+			min = -0.33
+			max = 3.0
+		}
+	}
+	set_variable = {
+		name = edm_good_cloth
+		value = {
+			value = "goods:cloth.price_in_market(scope:edm_country.capital.market)"
+			divide = 3
+			subtract = 1
+			min = -0.33
+			max = 3.0
+		}
+	}
+	set_variable = {
+		name = edm_good_elephants
+		value = {
+			value = "goods:elephants.price_in_market(scope:edm_country.capital.market)"
+			divide = 5
+			subtract = 1
+			min = -0.33
+			max = 3.0
+		}
+	}
+	set_variable = {
+		name = edm_good_horses
+		value = {
+			value = "goods:horses.price_in_market(scope:edm_country.capital.market)"
+			divide = 3
+			subtract = 1
+			min = -0.33
+			max = 3.0
+		}
+	}
+	set_variable = {
+		name = edm_good_camels
+		value = {
+			value = "goods:camels.price_in_market(scope:edm_country.capital.market)"
+			divide = 3
+			subtract = 1
+			min = -0.33
+			max = 3.0
+		}
+	}
+	set_variable = {
+		name = edm_good_cannons
+		value = {
+			value = "goods:cannons.price_in_market(scope:edm_country.capital.market)"
+			divide = 4
+			subtract = 1
+			min = -0.33
+			max = 3.0
+		}
+	}
+	set_variable = {
+		name = edm_good_copper
+		value = {
+			value = "goods:copper.price_in_market(scope:edm_country.capital.market)"
+			divide = 3
+			subtract = 1
+			min = -0.33
+			max = 3.0
+		}
+	}
+	set_variable = {
+		name = edm_good_tin
+		value = {
+			value = "goods:tin.price_in_market(scope:edm_country.capital.market)"
+			divide = 2
+			subtract = 1
+			min = -0.33
+			max = 3.0
+		}
+	}
+	set_variable = {
+		name = edm_good_naval_supplies
+		value = {
+			value = "goods:naval_supplies.price_in_market(scope:edm_country.capital.market)"
+			divide = 3
+			subtract = 1
+			min = -0.33
+			max = 3.0
+		}
+	}
+	set_variable = {
+		name = edm_demand_archer_infantry_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_weaponry multiply = 0.1 }
+			add = { value = var:edm_good_leather multiply = 0.1 }
+			add = { value = var:edm_good_lumber multiply = 0.1 }
+			divide = 0.3
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_early_infantry_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_weaponry multiply = 0.2 }
+			add = { value = var:edm_good_leather multiply = 0.1 }
+			divide = 0.3
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_infantry_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_firearms multiply = 0.2 }
+			add = { value = var:edm_good_weaponry multiply = 0.2 }
+			add = { value = var:edm_good_leather multiply = 0.1 }
+			divide = 0.5
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_rifle_infantry_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_firearms multiply = 1.2 }
+			add = { value = var:edm_good_weaponry multiply = 0.2 }
+			add = { value = var:edm_good_leather multiply = 0.1 }
+			divide = 1.5
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_a_warriors_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_weaponry multiply = 0.2 }
+			add = { value = var:edm_good_leather multiply = 0.2 }
+			divide = 0.4
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_a_champions_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_weaponry multiply = 0.4 }
+			add = { value = var:edm_good_leather multiply = 0.4 }
+			divide = 0.8
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_early_heavy_infantry_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_weaponry multiply = 0.4 }
+			add = { value = var:edm_good_leather multiply = 0.1 }
+			add = { value = var:edm_good_tools multiply = 0.2 }
+			divide = 0.7
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_pikemen_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_weaponry multiply = 0.2 }
+			add = { value = var:edm_good_lumber multiply = 0.2 }
+			add = { value = var:edm_good_leather multiply = 0.2 }
+			add = { value = var:edm_good_tools multiply = 0.1 }
+			divide = 0.7
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_heavy_infantry_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_firearms multiply = 0.2 }
+			add = { value = var:edm_good_weaponry multiply = 0.2 }
+			add = { value = var:edm_good_leather multiply = 0.1 }
+			add = { value = var:edm_good_tools multiply = 0.1 }
+			divide = 0.6
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_clan_retainers_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_leather multiply = 0.04 }
+			add = { value = var:edm_good_weaponry multiply = 0.02 }
+			divide = 0.06
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_elephant_infantry_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_leather multiply = 0.2 }
+			add = { value = var:edm_good_cloth multiply = 0.4 }
+			add = { value = var:edm_good_elephants multiply = 2.0 }
+			add = { value = var:edm_good_weaponry multiply = 0.4 }
+			divide = 3
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_cavalry_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_leather multiply = 0.2 }
+			add = { value = var:edm_good_cloth multiply = 0.2 }
+			add = { value = var:edm_good_horses multiply = 1.0 }
+			add = { value = var:edm_good_weaponry multiply = 0.2 }
+			divide = 1.6
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_steppe_horse_archers_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_leather multiply = 0.2 }
+			add = { value = var:edm_good_horses multiply = 2.0 }
+			add = { value = var:edm_good_weaponry multiply = 0.2 }
+			divide = 2.4
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_a_tribesmen_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_weaponry multiply = 0.1 }
+			divide = 0.1
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_camel_cavalry_early_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_leather multiply = 0.1 }
+			add = { value = var:edm_good_cloth multiply = 0.1 }
+			add = { value = var:edm_good_camels multiply = 0.5 }
+			add = { value = var:edm_good_weaponry multiply = 0.1 }
+			divide = 0.8
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_camel_cavalry_late_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_leather multiply = 0.1 }
+			add = { value = var:edm_good_cloth multiply = 0.1 }
+			add = { value = var:edm_good_camels multiply = 0.5 }
+			add = { value = var:edm_good_weaponry multiply = 0.1 }
+			add = { value = var:edm_good_firearms multiply = 0.15 }
+			divide = 0.95
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_heavy_cavalry_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_leather multiply = 0.4 }
+			add = { value = var:edm_good_cloth multiply = 0.2 }
+			add = { value = var:edm_good_horses multiply = 2.0 }
+			add = { value = var:edm_good_weaponry multiply = 0.4 }
+			add = { value = var:edm_good_tools multiply = 0.4 }
+			divide = 3.4
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_expensive_heavy_cavalry_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_leather multiply = 0.6 }
+			add = { value = var:edm_good_cloth multiply = 0.4 }
+			add = { value = var:edm_good_horses multiply = 2.4 }
+			add = { value = var:edm_good_weaponry multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 0.8 }
+			divide = 5.2
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_clan_retainer_cavalry_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_leather multiply = 0.04 }
+			add = { value = var:edm_good_weaponry multiply = 0.02 }
+			add = { value = var:edm_good_horses multiply = 0.2 }
+			divide = 0.26
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_camel_heavy_cavalry_early_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_leather multiply = 0.4 }
+			add = { value = var:edm_good_cloth multiply = 0.2 }
+			add = { value = var:edm_good_camels multiply = 1.0 }
+			add = { value = var:edm_good_weaponry multiply = 0.4 }
+			add = { value = var:edm_good_tools multiply = 0.4 }
+			divide = 2.4
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_camel_heavy_cavalry_late_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_leather multiply = 0.4 }
+			add = { value = var:edm_good_cloth multiply = 0.2 }
+			add = { value = var:edm_good_camels multiply = 1.0 }
+			add = { value = var:edm_good_weaponry multiply = 0.4 }
+			add = { value = var:edm_good_firearms multiply = 0.15 }
+			add = { value = var:edm_good_tools multiply = 0.4 }
+			divide = 2.55
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_elephant_cavalry_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_leather multiply = 0.2 }
+			add = { value = var:edm_good_cloth multiply = 0.2 }
+			add = { value = var:edm_good_elephants multiply = 2.0 }
+			add = { value = var:edm_good_weaponry multiply = 0.2 }
+			divide = 2.6
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_artillery_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_cannons multiply = 2.0 }
+			add = { value = var:edm_good_copper multiply = 2.0 }
+			add = { value = var:edm_good_tin multiply = 0.2 }
+			divide = 4.2
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_auxuliary_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_tools multiply = 0.2 }
+			add = { value = var:edm_good_leather multiply = 0.1 }
+			add = { value = var:edm_good_copper multiply = 0.2 }
+			divide = 0.5
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_steppe_auxiliary_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_horses multiply = 2.0 }
+			add = { value = var:edm_good_leather multiply = 0.2 }
+			divide = 2.2
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_camel_auxiliary_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_camels multiply = 0.3 }
+			add = { value = var:edm_good_leather multiply = 0.1 }
+			add = { value = var:edm_good_tools multiply = 0.1 }
+			divide = 0.5
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_elephant_auxiliary_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_tools multiply = 0.3 }
+			add = { value = var:edm_good_leather multiply = 0.3 }
+			add = { value = var:edm_good_copper multiply = 0.5 }
+			add = { value = var:edm_good_tin multiply = 0.3 }
+			add = { value = var:edm_good_elephants multiply = 2.0 }
+			divide = 3.4
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_galley_2_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_weaponry multiply = 1.1 }
+			add = { value = var:edm_good_lumber multiply = 7.0 }
+			add = { value = var:edm_good_cloth multiply = 0.4 }
+			divide = 10.5
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_galley_3_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_cannons multiply = 1.5 }
+			add = { value = var:edm_good_lumber multiply = 8.0 }
+			add = { value = var:edm_good_cloth multiply = 0.4 }
+			divide = 11.9
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_canoe_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_lumber multiply = 1.0 }
+			divide = 1
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_galley_1_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_weaponry multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 6.0 }
+			add = { value = var:edm_good_cloth multiply = 0.3 }
+			divide = 9.3
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_galley_4_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_cannons multiply = 2.0 }
+			add = { value = var:edm_good_lumber multiply = 10.0 }
+			add = { value = var:edm_good_cloth multiply = 0.5 }
+			divide = 14.5
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_galley_5_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_cannons multiply = 3.0 }
+			add = { value = var:edm_good_lumber multiply = 16.0 }
+			add = { value = var:edm_good_cloth multiply = 0.8 }
+			divide = 21.8
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_cakradonya_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 3.0 }
+			add = { value = var:edm_good_tools multiply = 2.0 }
+			add = { value = var:edm_good_cannons multiply = 4.0 }
+			add = { value = var:edm_good_lumber multiply = 12.0 }
+			add = { value = var:edm_good_cloth multiply = 0.6 }
+			divide = 21.6
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_galley_6_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_cannons multiply = 3.7 }
+			add = { value = var:edm_good_lumber multiply = 20.0 }
+			add = { value = var:edm_good_cloth multiply = 1.0 }
+			divide = 26.7
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_light_ship_2_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 6.0 }
+			add = { value = var:edm_good_weaponry multiply = 1.0 }
+			add = { value = var:edm_good_copper multiply = 0.5 }
+			add = { value = var:edm_good_tin multiply = 0.05 }
+			add = { value = var:edm_good_cloth multiply = 0.6 }
+			divide = 10.15
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_light_ship_3_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 8.0 }
+			add = { value = var:edm_good_cannons multiply = 1.3 }
+			add = { value = var:edm_good_copper multiply = 0.5 }
+			add = { value = var:edm_good_tin multiply = 0.05 }
+			add = { value = var:edm_good_cloth multiply = 0.8 }
+			divide = 12.65
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_light_ship_4_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 10.0 }
+			add = { value = var:edm_good_cannons multiply = 1.5 }
+			add = { value = var:edm_good_copper multiply = 0.5 }
+			add = { value = var:edm_good_tin multiply = 0.05 }
+			add = { value = var:edm_good_cloth multiply = 1.0 }
+			divide = 15.05
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_light_ship_5_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 16.0 }
+			add = { value = var:edm_good_cannons multiply = 2.5 }
+			add = { value = var:edm_good_copper multiply = 0.5 }
+			add = { value = var:edm_good_tin multiply = 0.05 }
+			add = { value = var:edm_good_cloth multiply = 1.6 }
+			divide = 22.65
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_light_ship_6_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 20.0 }
+			add = { value = var:edm_good_cannons multiply = 3.0 }
+			add = { value = var:edm_good_copper multiply = 0.5 }
+			add = { value = var:edm_good_tin multiply = 0.05 }
+			add = { value = var:edm_good_cloth multiply = 2.0 }
+			divide = 27.55
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_light_ship_1_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 4.0 }
+			add = { value = var:edm_good_weaponry multiply = 0.5 }
+			add = { value = var:edm_good_copper multiply = 0.5 }
+			add = { value = var:edm_good_tin multiply = 0.05 }
+			add = { value = var:edm_good_cloth multiply = 0.4 }
+			divide = 7.45
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_heavy_ship_2_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 2.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 20.0 }
+			add = { value = var:edm_good_weaponry multiply = 5.0 }
+			add = { value = var:edm_good_copper multiply = 2.5 }
+			add = { value = var:edm_good_tin multiply = 0.2 }
+			add = { value = var:edm_good_cloth multiply = 2.0 }
+			divide = 32.7
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_heavy_ship_3_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 2.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 25.0 }
+			add = { value = var:edm_good_cannons multiply = 6.3 }
+			add = { value = var:edm_good_copper multiply = 2.5 }
+			add = { value = var:edm_good_tin multiply = 0.2 }
+			add = { value = var:edm_good_cloth multiply = 2.5 }
+			divide = 39.5
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_heavy_ship_4_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 2.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 30.0 }
+			add = { value = var:edm_good_cannons multiply = 7.5 }
+			add = { value = var:edm_good_copper multiply = 2.5 }
+			add = { value = var:edm_good_tin multiply = 0.2 }
+			add = { value = var:edm_good_cloth multiply = 3.0 }
+			divide = 46.2
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_heavy_ship_5_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 2.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 50.0 }
+			add = { value = var:edm_good_cannons multiply = 12.5 }
+			add = { value = var:edm_good_copper multiply = 2.5 }
+			add = { value = var:edm_good_tin multiply = 0.2 }
+			add = { value = var:edm_good_cloth multiply = 5.0 }
+			divide = 73.2
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_heavy_ship_6_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 2.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 60.0 }
+			add = { value = var:edm_good_cannons multiply = 15.0 }
+			add = { value = var:edm_good_copper multiply = 2.5 }
+			add = { value = var:edm_good_tin multiply = 0.2 }
+			add = { value = var:edm_good_cloth multiply = 6.0 }
+			divide = 86.7
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_ship_of_the_line_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 4.0 }
+			add = { value = var:edm_good_tools multiply = 2.0 }
+			add = { value = var:edm_good_lumber multiply = 120.0 }
+			add = { value = var:edm_good_cannons multiply = 30.0 }
+			add = { value = var:edm_good_copper multiply = 5.0 }
+			add = { value = var:edm_good_tin multiply = 0.4 }
+			add = { value = var:edm_good_cloth multiply = 12.0 }
+			divide = 173.4
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_transport_1_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 9.0 }
+			add = { value = var:edm_good_weaponry multiply = 0.4 }
+			add = { value = var:edm_good_cloth multiply = 0.9 }
+			divide = 12.3
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_transport_2_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 12.0 }
+			add = { value = var:edm_good_weaponry multiply = 0.5 }
+			add = { value = var:edm_good_cloth multiply = 1.2 }
+			divide = 15.7
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_transport_3_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 15.0 }
+			add = { value = var:edm_good_cannons multiply = 0.6 }
+			add = { value = var:edm_good_cloth multiply = 1.5 }
+			divide = 19.1
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_transport_4_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 18.0 }
+			add = { value = var:edm_good_cannons multiply = 0.8 }
+			add = { value = var:edm_good_cloth multiply = 1.8 }
+			divide = 22.6
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_transport_5_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 30.0 }
+			add = { value = var:edm_good_cannons multiply = 1.3 }
+			add = { value = var:edm_good_cloth multiply = 3.0 }
+			divide = 36.3
+			add = 1
+		}
+	}
+	set_variable = {
+		name = edm_demand_transport_6_construction
+		value = {
+			value = 0
+			add = { value = var:edm_good_naval_supplies multiply = 1.0 }
+			add = { value = var:edm_good_tools multiply = 1.0 }
+			add = { value = var:edm_good_lumber multiply = 36.0 }
+			add = { value = var:edm_good_cannons multiply = 1.5 }
+			add = { value = var:edm_good_cloth multiply = 3.6 }
+			divide = 43.1
+			add = 1
+		}
+	}
+
+	# What to multiply the base price of a unit by
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_archers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_archer_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_archers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_crossbowmen } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_crossbowmen value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_handgonners } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_handgonners value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_early_arquebusiers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_early_arquebusiers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_arquebusiers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_hunters value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_sharpshooters value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_greek_fire_renaissance_infantry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_greek_fire_renaissance_infantry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_greek_fire_discovery_infantry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_greek_fire_discovery_infantry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_catalan_crossbowmen } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_archer_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_catalan_crossbowmen value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_farfanes } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_archer_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_farfanes value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_early_paik_infantry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_early_paik_infantry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_sofa_infantry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_archer_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_sofa_infantry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_mandekalu_infantry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_archer_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_mandekalu_infantry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_genoese_crossbowmen } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_archer_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_genoese_crossbowmen value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_late_karambit_warrior } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_late_karambit_warrior value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_paik_infantry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_paik_infantry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_naft_throwers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_naft_throwers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_andalusi_arquebusiers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_andalusi_arquebusiers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_hesse_jager } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_hesse_jager value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_gebirgsschutzen_infantry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_gebirgsschutzen_infantry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_late_paik_infantry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_late_paik_infantry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_bavarian_jager } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_bavarian_jager value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_hajduk } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_hajduk value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_experimental_riflemen } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_rifle_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_experimental_riflemen value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_cacadores } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_cacadores value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_pandur } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_pandur value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_austrian_grenzer } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_austrian_grenzer value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_eagle_warrior } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_a_warriors_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_eagle_warrior value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_war_party } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_a_warriors_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_war_party value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_champions } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_a_champions_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_champions value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_saxon_defensioner } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_saxon_defensioner value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_footmen } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_heavy_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_footmen value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_men_at_arms } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_heavy_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_men_at_arms value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_halberdiers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_heavy_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_halberdiers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_pikemen_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_pikemen value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_musketeers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_fusiliers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_1 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_heavy_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_legionaries_1 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_2 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_heavy_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_legionaries_2 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_3 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_heavy_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_legionaries_3 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_4 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_heavy_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_legionaries_4 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_5 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_legionaries_5 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_6 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_legionaries_6 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_crusader_knights } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_crusader_knights value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_akritai } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_akritai value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_varangians value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_mamluk_unit_traditions } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_mamluk_unit_traditions value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_clan_retainers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_clan_retainers_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_clan_retainers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_hafsid_ghulam } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_hafsid_ghulam value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_zayyanid_ghulam } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_zayyanid_ghulam value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_wagenburg } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_wagenburg value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_late_crusader_knights } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_late_crusader_knights value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_mamluk_unit_renaissance } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_mamluk_unit_renaissance value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_the_black_army } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_the_black_army value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_landsknechte } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_landsknechte value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_reislaufer } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_reislaufer value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_dahomey_amazons } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_dahomey_amazons value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_algiers_ojaq_janissaries } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_algiers_ojaq_janissaries value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_iron_helmet_musketeers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_iron_helmet_musketeers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_pontifical_swiss_guard } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_pontifical_swiss_guard value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_mauricians } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_mauricians value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_tercio } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_tercio value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_ghilman } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_ghilman value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_subsaharan_musketeer_corps } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_subsaharan_musketeer_corps value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_caroleans } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_caroleans value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_tofangchi } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_tofangchi value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_black_guard } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_black_guard value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_prussian_grenadiers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_prussian_grenadiers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_redcoats } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_redcoats value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_gurkha } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_gurkha value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_jazayerchi } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_jazayerchi value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_grenadiers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_grenadiers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_cawa } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_cawa value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_renaissance_cawa } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_renaissance_cawa value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_discovery_cawa } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_discovery_cawa value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_reformation_cawa } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_reformation_cawa value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_absolutism_cawa } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_absolutism_cawa value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_revolutions_cawa } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_revolutions_cawa value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_khmer_ballista_elephant_infantry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_elephant_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_khmer_ballista_elephant_infantry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_renaissance_janissaries } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_renaissance_janissaries value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_discovery_janissaries } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_discovery_janissaries value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_reformation_janissaries } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_reformation_janissaries value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_absolutism_janissaries } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_absolutism_janissaries value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_revolutions_janissaries } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_revolutions_janissaries value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_2 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_early_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_varangians_2 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_3 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_varangians_3 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_4 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_varangians_4 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_5 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_varangians_5 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_6 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_infantry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_varangians_6 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_jaguar_warrior } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_a_warriors_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_jaguar_warrior value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_lodge_warriors } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_infantry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_a_warriors_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_lodge_warriors value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_horsemen } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_horsemen value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_cavalrymen } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_cavalrymen value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_light_lancers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_light_lancers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_pistoleers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_pistoleers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_hussars } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_hussars value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_light_dragoons value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_steppe_horse_archers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_steppe_horse_archers_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_steppe_horse_archers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_hobelars } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_hobelars value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_light_jurchen_cavalry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_a_tribesmen_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_light_jurchen_cavalry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_iberian_jinetes } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_iberian_jinetes value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_serbian_hussars } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_serbian_hussars value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_tuareg_veiled_cavalry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_tuareg_veiled_cavalry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_akinji } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_akinji value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_esho_cavalry_oyo } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_esho_cavalry_oyo value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_hungarian_hussars } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_hungarian_hussars value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_hakkapelitta } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_hakkapelitta value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_austrian_grenzhussar } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_austrian_grenzhussar value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_1 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_camel_cavalry_early_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_light_camelry_1 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_2 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_camel_cavalry_early_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_light_camelry_2 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_3 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_camel_cavalry_early_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_light_camelry_3 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_4 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_camel_cavalry_late_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_light_camelry_4 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_5 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_camel_cavalry_late_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_light_camelry_5 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_6 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_camel_cavalry_late_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_light_camelry_6 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_discovery_qizilbash } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_discovery_qizilbash value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_reformation_qizilbash } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_reformation_qizilbash value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_bedouin_cavalry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_light_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_bedouin_cavalry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_armored_horsemen } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_armored_horsemen value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_cavalrymen } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_heavy_cavalrymen value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_lancers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_lancers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_lancers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_heavy_lancers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_gallop_cavalry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_cuirassiers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_2 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_expensive_heavy_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_byzantine_cataphracts_2 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_3 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_expensive_heavy_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_byzantine_cataphracts_3 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_4 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_expensive_heavy_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_byzantine_cataphracts_4 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_5 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_expensive_heavy_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_byzantine_cataphracts_5 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_6 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_expensive_heavy_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_byzantine_cataphracts_6 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_order_knights } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_order_knights value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_order_knights_2 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_order_knights_2 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_iron_pagoda_cavalry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_a_tribesmen_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_iron_pagoda_cavalry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_expensive_heavy_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_byzantine_cataphracts value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_mamluk_horsemen_traditions } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_mamluk_horsemen_traditions value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_mandekalu_cavalry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_mandekalu_cavalry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_clan_retainer_cavalry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_clan_retainer_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_clan_retainer_cavalry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_mamluk_horsemen_renaissance } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_mamluk_horsemen_renaissance value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_muslim_riders_vijay } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_muslim_riders_vijay value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_lanzas_de_castilla } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_lanzas_de_castilla value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_sowar_cavalry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_sowar_cavalry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_winged_hussars } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_winged_hussars value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_banner_cavalry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_banner_cavalry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_late_winged_hussars } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_late_winged_hussars value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_1 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_camel_heavy_cavalry_early_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_heavy_camelry_1 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_2 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_camel_heavy_cavalry_early_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_heavy_camelry_2 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_3 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_camel_heavy_cavalry_early_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_heavy_camelry_3 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_4 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_camel_heavy_cavalry_late_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_heavy_camelry_4 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_5 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_camel_heavy_cavalry_late_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_heavy_camelry_5 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_6 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_camel_heavy_cavalry_late_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_heavy_camelry_6 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_indian_elephant_cavalry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_elephant_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_indian_elephant_cavalry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_orissan_elephant_cavalry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_elephant_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_orissan_elephant_cavalry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_bengali_elephant_cavalry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_elephant_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_bengali_elephant_cavalry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_thai_elephant_cavalry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_elephant_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_thai_elephant_cavalry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_siamese_advanced_elephant_cavalry } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_heavy_cavalry_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_elephant_cavalry_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_siamese_advanced_elephant_cavalry value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_houfnice } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_artillery_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_artillery_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_houfnice value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_falconet } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_artillery_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_artillery_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_falconet value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_chambered_cannon } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_artillery_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_artillery_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_chambered_cannon value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_royal_mortar } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_artillery_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_artillery_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_royal_mortar value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_flying_battery } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_artillery_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_artillery_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_flying_battery value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_hwacha } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_artillery_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_artillery_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_hwacha value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_cetbang_cannon } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_artillery_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_artillery_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_cetbang_cannon value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_red_cannon } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_artillery_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_artillery_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_red_cannon value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_byz_helepolis_cannon_unit } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_artillery_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_artillery_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_byz_helepolis_cannon_unit value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_tupchi } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_artillery_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_artillery_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_tupchi value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_camp_followers } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_auxiliary_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_auxuliary_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_camp_followers value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_carts } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_auxiliary_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_auxuliary_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_supply_carts value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_convoy } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_auxiliary_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_auxuliary_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_supply_convoy value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_baggage_train } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_auxiliary_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_auxuliary_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_baggage_train value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_wagon_train } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_auxiliary_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_auxuliary_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_wagon_train value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_logistics_corps } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_auxiliary_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_auxuliary_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_logistics_corps value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_a_urughs } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_auxiliary_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_steppe_auxiliary_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_a_urughs value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_halqah_unit } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_auxiliary_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_auxuliary_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_halqah_unit value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_jonow_auxiliary } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_auxiliary_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_auxuliary_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_jonow_auxiliary value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_camel_auxiliary } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_auxiliary_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_camel_auxiliary_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_camel_auxiliary value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_army target = unit_type:a_indian_elephant_auxiliary } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:army_auxiliary_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_elephant_auxiliary_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:a_indian_elephant_auxiliary value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_greek_fire_galley_renaissance } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_2_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_greek_fire_galley_renaissance value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_greek_fire_galley_discovery } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_3_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_greek_fire_galley_discovery value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_canoe } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_canoe_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_canoe value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_traditional_galley } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_1_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_traditional_galley value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_mediterrannean_galley } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_2_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_mediterrannean_galley value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_war_galley } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_3_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_war_galley value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleass } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_4_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_galleass value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_5_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_xebec value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_catalan_galley } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_1_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_catalan_galley value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_genoese_galley } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_1_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_genoese_galley value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_long_fada } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_1_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_long_fada value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_long_fada_2 } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_2_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_long_fada_2 value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_early_turtle_ship } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_2_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_early_turtle_ship value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_sekibune } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_3_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_sekibune value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_maghrebi_galiot } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_3_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_maghrebi_galiot value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_italian_galleass } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_4_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_italian_galleass value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_turtle_ship } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_4_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_turtle_ship value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_panokseon } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_4_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_panokseon value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_madurese_gali } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_4_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_madurese_gali value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_cakradonya } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_cakradonya_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_cakradonya value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_galiot } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_4_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_galiot value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_atakebune } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_4_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_atakebune value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_maghrebi_xebec } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_4_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_maghrebi_xebec value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_galley_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_galley_6_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_archipelago_frigate value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_barque } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_light_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_light_ship_2_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_barque value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_caravel } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_light_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_light_ship_3_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_caravel value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_pinnace } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_light_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_light_ship_4_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_pinnace value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_frigate } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_light_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_light_ship_5_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_frigate value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_heavy_frigate } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_light_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_light_ship_6_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_heavy_frigate value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_early_iberian_caravel } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_light_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_light_ship_1_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_early_iberian_caravel value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_mtepe } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_light_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_light_ship_1_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_mtepe value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_jong } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_light_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_light_ship_1_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_jong value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_dhow } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_light_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_light_ship_1_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_dhow value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_iberian_caravel } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_light_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_light_ship_2_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_iberian_caravel value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_kilwan_dhow } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_light_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_light_ship_2_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_kilwan_dhow value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_square_rigged_caravel } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_light_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_light_ship_3_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_square_rigged_caravel value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_baghlah } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_light_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_light_ship_5_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_baghlah value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_bomb_ketch } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_light_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_light_ship_6_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_bomb_ketch value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_early_carrack } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_heavy_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_ship_2_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_early_carrack value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_carrack } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_heavy_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_ship_3_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_carrack value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleon } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_heavy_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_ship_4_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_galleon value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_twodecker } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_heavy_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_ship_5_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_twodecker value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_threedecker } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_heavy_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_ship_6_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_threedecker value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_baochuan } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_heavy_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_ship_2_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_baochuan value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_early_iberian_galleon } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_heavy_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_ship_3_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_early_iberian_galleon value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_iberian_galleon } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_heavy_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_ship_4_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_iberian_galleon value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_war_galleon } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_heavy_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_heavy_ship_4_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_war_galleon value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_ship_of_the_line } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_heavy_ship_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_ship_of_the_line_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_ship_of_the_line value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_cog } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_transport_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_transport_1_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_cog value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_hulk } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_transport_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_transport_2_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_hulk value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_flute } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_transport_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_transport_3_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_flute value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_brig } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_transport_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_transport_4_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_brig value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_merchantman } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_transport_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_transport_5_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_merchantman value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_eastindiaman } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_transport_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_transport_6_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_eastindiaman value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_hanseatic_cog } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_transport_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_transport_1_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_hanseatic_cog value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_kabang } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_transport_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_transport_1_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_kabang value = var:edm_factor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_navy target = unit_type:n_kilwan_zambuc } }
+		set_variable = {
+			name = edm_factor
+			value = {
+				value = modifier:navy_transport_build_cost_modifier
+				add = 1
+				multiply = var:edm_demand_transport_2_construction
+			}
+		}
+		add_to_variable_map = { name = edm_price_factor key = unit_type:n_kilwan_zambuc value = var:edm_factor }
+	}
+
+	# Not needed any more, keep saves clean
+	remove_variable = edm_factor
+	remove_variable = edm_good_weaponry
+	remove_variable = edm_good_leather
+	remove_variable = edm_good_lumber
+	remove_variable = edm_good_firearms
+	remove_variable = edm_good_tools
+	remove_variable = edm_good_cloth
+	remove_variable = edm_good_elephants
+	remove_variable = edm_good_horses
+	remove_variable = edm_good_camels
+	remove_variable = edm_good_cannons
+	remove_variable = edm_good_copper
+	remove_variable = edm_good_tin
+	remove_variable = edm_good_naval_supplies
+	remove_variable = edm_demand_archer_infantry_construction
+	remove_variable = edm_demand_early_infantry_construction
+	remove_variable = edm_demand_infantry_construction
+	remove_variable = edm_demand_rifle_infantry_construction
+	remove_variable = edm_demand_a_warriors_construction
+	remove_variable = edm_demand_a_champions_construction
+	remove_variable = edm_demand_early_heavy_infantry_construction
+	remove_variable = edm_demand_pikemen_construction
+	remove_variable = edm_demand_heavy_infantry_construction
+	remove_variable = edm_demand_clan_retainers_construction
+	remove_variable = edm_demand_elephant_infantry_construction
+	remove_variable = edm_demand_cavalry_construction
+	remove_variable = edm_demand_steppe_horse_archers_construction
+	remove_variable = edm_demand_a_tribesmen_construction
+	remove_variable = edm_demand_camel_cavalry_early_construction
+	remove_variable = edm_demand_camel_cavalry_late_construction
+	remove_variable = edm_demand_heavy_cavalry_construction
+	remove_variable = edm_demand_expensive_heavy_cavalry_construction
+	remove_variable = edm_demand_clan_retainer_cavalry_construction
+	remove_variable = edm_demand_camel_heavy_cavalry_early_construction
+	remove_variable = edm_demand_camel_heavy_cavalry_late_construction
+	remove_variable = edm_demand_elephant_cavalry_construction
+	remove_variable = edm_demand_artillery_construction
+	remove_variable = edm_demand_auxuliary_construction
+	remove_variable = edm_demand_steppe_auxiliary_construction
+	remove_variable = edm_demand_camel_auxiliary_construction
+	remove_variable = edm_demand_elephant_auxiliary_construction
+	remove_variable = edm_demand_galley_2_construction
+	remove_variable = edm_demand_galley_3_construction
+	remove_variable = edm_demand_canoe_construction
+	remove_variable = edm_demand_galley_1_construction
+	remove_variable = edm_demand_galley_4_construction
+	remove_variable = edm_demand_galley_5_construction
+	remove_variable = edm_demand_cakradonya_construction
+	remove_variable = edm_demand_galley_6_construction
+	remove_variable = edm_demand_light_ship_2_construction
+	remove_variable = edm_demand_light_ship_3_construction
+	remove_variable = edm_demand_light_ship_4_construction
+	remove_variable = edm_demand_light_ship_5_construction
+	remove_variable = edm_demand_light_ship_6_construction
+	remove_variable = edm_demand_light_ship_1_construction
+	remove_variable = edm_demand_heavy_ship_2_construction
+	remove_variable = edm_demand_heavy_ship_3_construction
+	remove_variable = edm_demand_heavy_ship_4_construction
+	remove_variable = edm_demand_heavy_ship_5_construction
+	remove_variable = edm_demand_heavy_ship_6_construction
+	remove_variable = edm_demand_ship_of_the_line_construction
+	remove_variable = edm_demand_transport_1_construction
+	remove_variable = edm_demand_transport_2_construction
+	remove_variable = edm_demand_transport_3_construction
+	remove_variable = edm_demand_transport_4_construction
+	remove_variable = edm_demand_transport_5_construction
+	remove_variable = edm_demand_transport_6_construction
 
 	set_variable = { name = edm_ready value = yes }
 }

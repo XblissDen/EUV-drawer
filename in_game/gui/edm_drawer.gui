@@ -123,7 +123,7 @@ types edm_types
 
 			expand = {}
 
-			# Goods needed to recruit. The price in gold depends on the location and is shown when picking one.
+			# Goods needed to recruit
 			hbox = {
 				spacing = 6
 				alwaystransparent = yes
@@ -148,6 +148,15 @@ types edm_types
 						}
 					}
 				}
+			}
+
+			# Price in the capital: base price times the factor from edm_fill_lists
+			text_single = {
+				size = { 62 20 }
+				autoresize = no
+				alwaystransparent = yes
+				align = right|nobaseline
+				raw_text = "[Multiply_CFixedPoint(SubUnitType.GetRawCost('build', 'gold'), GetPlayer.MakeScope.GetVariableFromVariableMap('edm_price_factor', SubUnitType.MakeScope).GetValue)|0]@gold!"
 			}
 		}
 	}
@@ -177,6 +186,11 @@ types edm_types
 					layoutpolicy_horizontal = expanding
 					ignoreinvisible = yes
 					visible = "[GetPlayer.MakeScope.GetVariable('edm_ready').IsSet]"
+
+					text_single = {
+						text = "EDM_PRICE_NOTE"
+						default_format = "#low;italic"
+					}
 
 					text_single = {
 						block "edm_units_empty" { visible = no }
