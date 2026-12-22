@@ -38,46 +38,93 @@ const CATEGORIES = [
   'religious', 'cultural', 'colonial', 'estate',
 ].map(c => `${c}_category`);
 
-function readBuildings() {
-  const dir = `${GAME}/in_game/common/building_types`;
-  const byCat = Object.fromEntries(CATEGORIES.map(c => [c, []]));
-  const estateOnly = [];
-  let total = 0;
+// Top-level entries of a script folder with their simple "key = value" fields. The blocks named in `blocks` are
+// kept too, as one line of script.
+function readDatabase(folder, blocks = []) {
+  const dir = `${GAME}/in_game/common/${folder}`;
+  const entries = [];
   for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.txt') && f !== 'readme.txt').sort()) {
-    let depth = 0, name = null, cat = null, estate = false;
+    let depth = 0, entry = null, block = null;
     for (const line of stripComments(read(`${dir}/${file}`)).split('\n')) {
       if (depth === 0) {
-        const m = line.match(/^\s*([a-z_0-9]+)\s*=\s*\{/i);
-        if (m) { name = m[1]; cat = null; estate = false; }
+        const m = line.match(/^\s*(\w+)\s*=\s*\{/);
+        if (m) entries.push(entry = { name: m[1] });
       } else if (depth === 1) {
-        cat = line.match(/^\s*category\s*=\s*([a-z_]+)/)?.[1] ?? cat;
-        if (/^\s*estate\s*=/.test(line)) estate = true;
+        const m = line.match(/^\s*(\w+)\s*=\s*"?(\w+)/);
+        if (m) entry[m[1]] = m[2];
+        const start = line.match(/^\s*(\w+)\s*=\s*\{/);
+        if (start && blocks.includes(start[1])) { block = start[1]; entry[block] = ''; }
       }
       depth += (line.match(/\{/g) ?? []).length - (line.match(/\}/g) ?? []).length;
-      if (depth === 0 && name) {
-        total++;
-        if (estate) estateOnly.push(name);
-        else if (byCat[cat]) byCat[cat].push(name);
-        else console.warn(`  note: ${name} has category "${cat}", it will appear under "Other"`);
-        name = null;
+      if (block) entry[block] += line + ' ';
+      if (block && depth === 1) {
+        entry[block] = entry[block].replace(/\s+/g, ' ').trim().replace(/^\w+ = \{ ?/, '').replace(/ ?\}$/, '');
+        block = null;
       }
     }
     if (depth !== 0) throw new Error(`Unbalanced braces while reading ${file}`);
   }
-  return { byCat, estateOnly, total, used: CATEGORIES.filter(c => byCat[c].length) };
+  return entries;
+}
+
+function readBuildings() {
+  const byCat = Object.fromEntries(CATEGORIES.map(c => [c, []]));
+  const estateOnly = [];
+  const all = readDatabase('building_types');
+  for (const { name, category, estate } of all) {
+    if (estate) estateOnly.push(name);
+    else if (byCat[category]) byCat[category].push(name);
+    else console.warn(`  note: ${name} has category "${category}", it will appear under "Other"`);
+  }
+  return { byCat, estateOnly, total: all.length, used: CATEGORIES.filter(c => byCat[c].length) };
+}
+
+// ---------- 1b. Units ----------
+// The order units are listed in.
+const UNIT_CATEGORIES = {
+  army: ['army_light_infantry', 'army_heavy_infantry', 'army_light_cavalry', 'army_heavy_cavalry', 'army_artillery', 'army_auxiliary'],
+  navy: ['navy_galley', 'navy_light_ship', 'navy_heavy_ship', 'navy_transport'],
+};
+
+function readUnits() {
+  const LOCATION_RULES = ['location_potential', 'location_trigger'];
+  const all = readDatabase('unit_types', LOCATION_RULES);
+  const byName = new Map(all.map(u => [u.name, u]));
+  // copy_from hands down everything the unit does not define itself
+  const field = (u, key) => u?.[key] ?? (u?.copy_from ? field(byName.get(u.copy_from), key) : undefined);
+  const categoryOf = u => field(u, 'category');
+  // Conditions on a location where the unit is recruited. In the game's files root is that location.
+  const locationRules = u => LOCATION_RULES.map(k => field(u, k)).filter(Boolean).map(r => r.replace(/\broot\b/g, 'scope:edm_location'));
+  const recruitable = u => u.buildable !== 'no'; // the rest are templates and levies
+  const successors = u => {
+    const seen = new Set(), queue = [u.upgrades_to, u.upgrades_to_only];
+    while (queue.length) {
+      const next = byName.get(queue.pop());
+      if (!next || next === u || seen.has(next)) continue;
+      seen.add(next); queue.push(next.upgrades_to, next.upgrades_to_only);
+    }
+    return [...seen].filter(recruitable).map(n => n.name);
+  };
+  const pick = categories => categories.flatMap(c => {
+    const units = all.filter(u => recruitable(u) && categoryOf(u) === c);
+    return [...units.filter(u => u.is_special !== 'yes'), ...units.filter(u => u.is_special === 'yes')];
+  }).map(u => ({ name: u.name, newer: successors(u), rules: locationRules(u) }));
+  const lost = all.filter(u => recruitable(u) && !Object.values(UNIT_CATEGORIES).flat().includes(categoryOf(u)));
+  if (lost.length) throw new Error(`Units with an unknown category: ${lost.map(u => u.name).join(', ')}`);
+  return { army: pick(UNIT_CATEGORIES.army), navy: pick(UNIT_CATEGORIES.navy) };
 }
 
 // ---------- 2. Script ----------
 const listName = c => `edm_${c}`;
 
-function buildScript({ byCat, estateOnly, used }) {
+function buildScript({ byCat, estateOnly, used }, units) {
   const move = (type, target) =>
     `\tif = {\n\t\tlimit = { is_target_in_variable_list = { name = edm_other target = building_type:${type} } }\n` +
     `\t\tremove_list_variable = { name = edm_other target = building_type:${type} }\n` +
     (target ? `\t\tadd_to_variable_list = { name = ${target} target = building_type:${type} }\n` : '') + '\t}\n';
 
   let s = '# Generated by tools/build.mjs from the game\'s building files. Do not edit by hand.\n\n';
-  s += '# Scope: country\nedm_clear_lists = {\n\tremove_variable = edm_ready\n\tclear_variable_list = edm_other\n';
+  s += '# Scope: country\nedm_clear_lists = {\n\tremove_variable = edm_ready\n\tremove_variable = edm_army_unit\n\tclear_variable_list = edm_army\n\tclear_variable_list = edm_navy\n\tclear_variable_list = edm_other\n';
   for (const c of used) s += `\tclear_variable_list = ${listName(c)}\n`;
   s += '}\n\n';
   s += '# Scope: country. Everything buildable starts in edm_other, then known types move to their category.\n';
@@ -87,6 +134,45 @@ function buildScript({ byCat, estateOnly, used }) {
   s += '\t\t\t\tadd_to_variable_list = { name = edm_other target = scope:edm_type }\n\t\t\t}\n\t\t}\n\t}\n';
   for (const c of used) s += `\n\t# ${c}\n` + byCat[c].map(t => move(t, listName(c))).join('');
   s += '\n\t# Only estates can build these\n' + estateOnly.map(t => move(t, null)).join('');
+  s += `
+	# Any army, see edm_unit_row in edm_drawer.gui. A foreign one does the job if the country has none.
+	random_unit = {
+		limit = { is_army = yes }
+		save_scope_as = edm_any_army
+	}
+	if = {
+		limit = { NOT = { exists = scope:edm_any_army } }
+		random_country = {
+			limit = { any_unit = { is_army = yes } }
+			random_unit = {
+				limit = { is_army = yes }
+				save_scope_as = edm_any_army
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:edm_any_army }
+		set_variable = { name = edm_army_unit value = scope:edm_any_army }
+	}
+`;
+  for (const kind of ['army', 'navy']) {
+    s += `\n\t# ${kind}: units the country can recruit in at least one of its locations\n`;
+    for (const { name, rules } of units[kind]) {
+      const place = [...(kind === 'navy' ? ['is_port = yes'] : []), ...rules];
+      s += `\tif = {\n\t\tlimit = {\n\t\t\tcan_build_unit_type = unit_type:${name}\n`;
+      if (place.length) {
+        const scope = rules.some(r => r.includes('scope:edm_location')) ? ['save_temporary_scope_as = edm_location'] : [];
+        s += '\t\t\tany_owned_location = {\n' + [...scope, ...place].map(r => `\t\t\t\t${r}\n`).join('') + '\t\t\t}\n';
+      }
+      s += `\t\t}\n\t\tadd_to_variable_list = { name = edm_${kind} target = unit_type:${name} }\n\t}\n`;
+    }
+    s += `\n\t# ${kind}: drop units that have a newer version in the list\n`;
+    for (const { name, newer } of units[kind].filter(u => u.newer.length)) {
+      s += `\tif = {\n\t\tlimit = {\n\t\t\tis_target_in_variable_list = { name = edm_${kind} target = unit_type:${name} }\n\t\t\tOR = {\n`
+        + newer.map(n => `\t\t\t\tis_target_in_variable_list = { name = edm_${kind} target = unit_type:${n} }\n`).join('')
+        + `\t\t\t}\n\t\t}\n\t\tremove_list_variable = { name = edm_${kind} target = unit_type:${name} }\n\t}\n`;
+    }
+  }
   s += '\n\tset_variable = { name = edm_ready value = yes }\n}\n';
   return s;
 }
@@ -209,12 +295,15 @@ function check(languages) {
   for (const [, t] of gui.matchAll(/"(gfx\/[^"]+\.dds)"/g))
     if (!['loading_screen', 'main_menu', 'in_game'].some(top => fs.existsSync(`${GAME}/${top}/${t}`))) errors.push(`missing texture: ${t}`);
 
-  // GUI functions must exist as exact strings in the game executable.
+  // GUI functions must exist as exact strings in the game executable. This catches typos, but a name can also be there
+  // for another reason: only the running game proves that a function works (see README).
   const exe = fs.readFileSync(`${EU5}/binaries/eu5.exe`);
   const fns = new Set();
   // A string can mix text and several [expressions], each with an optional |format suffix.
   for (const [, str] of gui.matchAll(/"([^"\n]*)"/g)) for (const [, expr] of str.matchAll(/\[([^\]|]*)[^\]]*\]/g))
     for (const [w] of expr.replace(/'[^']*'/g, '').matchAll(/[A-Za-z_]\w*/g)) fns.add(w);
+  const texts = files.filter(f => f.endsWith('.yml')).map(read).join('\n');
+  for (const [, expr] of texts.matchAll(/\[([^\]|]*)[^\]]*\]/g)) for (const [w] of expr.replace(/'[^']*'/g, '').matchAll(/[A-Za-z_]\w*/g)) fns.add(w);
   for (const fn of fns) if (exe.indexOf(Buffer.from(`\0${fn}\0`, 'latin1')) < 0) errors.push(`function not found in eu5.exe: ${fn}`);
 
   const actions = new Set([...read(`${GAME}/loading_screen/input_profile/default.profile`).matchAll(/name="(\w+)"/g)].map(m => m[1]));
@@ -242,6 +331,10 @@ function check(languages) {
   for (const [, file, w] of widgets.matchAll(/^(\S+)\s*=\s*(\w+)/gm))
     if (!fs.existsSync(path.join(ROOT, 'in_game', file)) || !gui.includes(`name = "${w}"`)) errors.push(`scripted widget not found: ${w}`);
 
+  // Tabs: a button may only select a page that exists.
+  const pages = new Set([...gui.matchAll(/HasValue\(\s*'edm_tab',\s*'(\w+)'/g)].map(m => m[1]));
+  for (const [, t] of gui.matchAll(/Set\(\s*'edm_tab',\s*'(\w+)'/g)) if (!pages.has(t)) errors.push(`tab without a page: ${t}`);
+
   const views = new Set([...vanilla.matchAll(/OpenLateralView\w*\(\s*'(\w+)'/g)].map(m => m[1]));
   for (const [, v] of gui.matchAll(/OpenLateralView\w*\(\s*'(\w+)'/g)) if (!views.has(v)) errors.push(`unknown panel: ${v}`);
   return { errors: [...new Set(errors)], functions: fns.size };
@@ -249,10 +342,11 @@ function check(languages) {
 
 // ---------- Run ----------
 const buildings = readBuildings();
-write('in_game/common/scripted_effects/edm_generated_effects.txt', buildScript(buildings));
+const units = readUnits();
+write('in_game/common/scripted_effects/edm_generated_effects.txt', buildScript(buildings, units));
 write('in_game/gui/edm_generated_categories.gui', buildGui(buildings));
 const languages = buildLocalization();
-console.log(`Buildings: ${buildings.total} (${buildings.estateOnly.length} estate-only, hidden). Languages: ${languages.length}.`);
+console.log(`Buildings: ${buildings.total} (${buildings.estateOnly.length} estate-only, hidden). Units: ${units.army.length} land, ${units.navy.length} naval. Languages: ${languages.length}.`);
 
 const { errors, functions } = check(languages);
 if (errors.length) { console.error('CHECK FAILED\n  ' + errors.join('\n  ')); process.exit(1); }

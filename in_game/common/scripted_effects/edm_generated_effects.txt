@@ -3,6 +3,9 @@
 # Scope: country
 edm_clear_lists = {
 	remove_variable = edm_ready
+	remove_variable = edm_army_unit
+	clear_variable_list = edm_army
+	clear_variable_list = edm_navy
 	clear_variable_list = edm_other
 	clear_variable_list = edm_trade_category
 	clear_variable_list = edm_government_category
@@ -2490,6 +2493,3891 @@ edm_fill_lists = {
 	if = {
 		limit = { is_target_in_variable_list = { name = edm_other target = building_type:cinque_port } }
 		remove_list_variable = { name = edm_other target = building_type:cinque_port }
+	}
+
+	# Any army, see edm_unit_row in edm_drawer.gui. A foreign one does the job if the country has none.
+	random_unit = {
+		limit = { is_army = yes }
+		save_scope_as = edm_any_army
+	}
+	if = {
+		limit = { NOT = { exists = scope:edm_any_army } }
+		random_country = {
+			limit = { any_unit = { is_army = yes } }
+			random_unit = {
+				limit = { is_army = yes }
+				save_scope_as = edm_any_army
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:edm_any_army }
+		set_variable = { name = edm_army_unit value = scope:edm_any_army }
+	}
+
+	# army: units the country can recruit in at least one of its locations
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_archers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_archers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_crossbowmen
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_crossbowmen }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_handgonners
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_handgonners }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_early_arquebusiers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_early_arquebusiers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_arquebusiers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_hunters
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_hunters }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_sharpshooters
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_greek_fire_renaissance_infantry
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_greek_fire_renaissance_infantry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_greek_fire_discovery_infantry
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_greek_fire_discovery_infantry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_catalan_crossbowmen
+			any_owned_location = {
+				unit_catalan_crossbowmen_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_catalan_crossbowmen }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_farfanes
+			any_owned_location = {
+				is_capital = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_farfanes }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_early_paik_infantry
+			any_owned_location = {
+				unit_indian_paik_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_early_paik_infantry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_sofa_infantry
+			any_owned_location = {
+				modifier:may_build_sofa_units = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_sofa_infantry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_mandekalu_infantry
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_mandekalu_infantry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_genoese_crossbowmen
+			any_owned_location = {
+				unit_genoese_crossbowmen_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_genoese_crossbowmen }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_late_karambit_warrior
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_late_karambit_warrior }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_paik_infantry
+			any_owned_location = {
+				unit_indian_paik_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_paik_infantry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_naft_throwers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_naft_throwers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_andalusi_arquebusiers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_andalusi_arquebusiers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_hesse_jager
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_hesse_jager }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_gebirgsschutzen_infantry
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_gebirgsschutzen_infantry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_late_paik_infantry
+			any_owned_location = {
+				unit_indian_paik_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_late_paik_infantry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_bavarian_jager
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_bavarian_jager }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_hajduk
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_hajduk }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_experimental_riflemen
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_experimental_riflemen }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_cacadores
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_cacadores }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_pandur
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_pandur }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_austrian_grenzer
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_austrian_grenzer }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_eagle_warrior
+			any_owned_location = {
+				modifier:local_may_build_nahuatl_units = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_eagle_warrior }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_war_party
+			any_owned_location = {
+				modifier:local_may_build_north_american_units = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_war_party }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_champions
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_champions }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_saxon_defensioner
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_saxon_defensioner }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_footmen
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_footmen }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_men_at_arms
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_men_at_arms }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_halberdiers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_halberdiers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_pikemen
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_pikemen }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_musketeers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_musketeers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_fusiliers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_legionaries_1
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_legionaries_1 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_legionaries_2
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_legionaries_2 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_legionaries_3
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_legionaries_3 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_legionaries_4
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_legionaries_4 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_legionaries_5
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_legionaries_5 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_legionaries_6
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_legionaries_6 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_crusader_knights
+			any_owned_location = {
+				OR = { owner = { modifier:can_recruit_crusader_regiments = yes } modifier:can_recruit_crusader_regiments = yes }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_crusader_knights }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_akritai
+			any_owned_location = {
+				unit_akritai_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_akritai }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_varangians
+			any_owned_location = {
+				is_capital = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_varangians }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_mamluk_unit_traditions
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_mamluk_unit_traditions }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_clan_retainers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_clan_retainers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_hafsid_ghulam
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_hafsid_ghulam }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_zayyanid_ghulam
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_zayyanid_ghulam }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_wagenburg
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_wagenburg }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_late_crusader_knights
+			any_owned_location = {
+				has_institution = institution:professional_armies OR = { owner = { modifier:can_recruit_crusader_regiments = yes } modifier:can_recruit_crusader_regiments = yes }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_late_crusader_knights }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_mamluk_unit_renaissance
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_mamluk_unit_renaissance }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_the_black_army
+			any_owned_location = {
+				dominant_culture = culture:hungarian
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_the_black_army }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_landsknechte
+			any_owned_location = {
+				dominant_culture = { has_culture_group = culture_group:german_group }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_landsknechte }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_reislaufer
+			any_owned_location = {
+				dominant_culture = { has_culture_group = culture_group:swiss_group }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_reislaufer }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_dahomey_amazons
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_dahomey_amazons }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_algiers_ojaq_janissaries
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_algiers_ojaq_janissaries }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_iron_helmet_musketeers
+			any_owned_location = {
+				save_temporary_scope_as = edm_location
+				OR = { integration_level = integrated integration_level = core } owner ?= { OR = { has_primary_or_accepted_culture = scope:edm_location.dominant_culture has_primary_or_accepted_culture = culture:kanembu_culture has_primary_or_accepted_culture = culture:tai_nua_culture } }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_iron_helmet_musketeers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_pontifical_swiss_guard
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_pontifical_swiss_guard }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_mauricians
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_mauricians }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_tercio
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_tercio }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_ghilman
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_ghilman }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_subsaharan_musketeer_corps
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_subsaharan_musketeer_corps }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_caroleans
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_caroleans }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_tofangchi
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_tofangchi }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_black_guard
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_black_guard }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_prussian_grenadiers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_prussian_grenadiers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_redcoats
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_redcoats }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_gurkha
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_gurkha }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_jazayerchi
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_jazayerchi }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_grenadiers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_grenadiers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_cawa
+			any_owned_location = {
+				unit_cawa_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_cawa }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_renaissance_cawa
+			any_owned_location = {
+				unit_cawa_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_renaissance_cawa }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_discovery_cawa
+			any_owned_location = {
+				unit_cawa_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_discovery_cawa }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_reformation_cawa
+			any_owned_location = {
+				unit_cawa_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_reformation_cawa }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_absolutism_cawa
+			any_owned_location = {
+				unit_cawa_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_absolutism_cawa }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_revolutions_cawa
+			any_owned_location = {
+				unit_cawa_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_revolutions_cawa }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_khmer_ballista_elephant_infantry
+			any_owned_location = {
+				market ?= { is_produced_in_market = goods:elephants }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_khmer_ballista_elephant_infantry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_renaissance_janissaries
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_renaissance_janissaries }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_discovery_janissaries
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_discovery_janissaries }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_reformation_janissaries
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_reformation_janissaries }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_absolutism_janissaries
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_absolutism_janissaries }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_revolutions_janissaries
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_revolutions_janissaries }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_varangians_2
+			any_owned_location = {
+				is_capital = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_varangians_2 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_varangians_3
+			any_owned_location = {
+				is_capital = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_varangians_3 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_varangians_4
+			any_owned_location = {
+				is_capital = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_varangians_4 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_varangians_5
+			any_owned_location = {
+				is_capital = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_varangians_5 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_varangians_6
+			any_owned_location = {
+				is_capital = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_varangians_6 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_jaguar_warrior
+			any_owned_location = {
+				modifier:local_may_build_nahuatl_units = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_jaguar_warrior }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_lodge_warriors
+			any_owned_location = {
+				modifier:local_may_build_north_american_units = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_lodge_warriors }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_horsemen
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_horsemen }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_cavalrymen
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_cavalrymen }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_light_lancers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_light_lancers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_pistoleers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_pistoleers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_hussars
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_hussars }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_light_dragoons
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_steppe_horse_archers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_steppe_horse_archers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_hobelars
+			any_owned_location = {
+				OR = { region = region:ireland_region region = region:great_britain_region }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_hobelars }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_light_jurchen_cavalry
+			any_owned_location = {
+				unit_jurchen_cavalry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_light_jurchen_cavalry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_iberian_jinetes
+			any_owned_location = {
+				region = region:iberia_region
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_iberian_jinetes }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_serbian_hussars
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_serbian_hussars }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_tuareg_veiled_cavalry
+			any_owned_location = {
+				OR = { dominant_culture = culture:tuareg owner ?= { has_primary_or_accepted_culture = culture:tuareg } }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_tuareg_veiled_cavalry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_akinji
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_akinji }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_esho_cavalry_oyo
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_esho_cavalry_oyo }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_hungarian_hussars
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_hungarian_hussars }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_hakkapelitta
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_hakkapelitta }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_austrian_grenzhussar
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_austrian_grenzhussar }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_light_camelry_1
+			any_owned_location = {
+				unit_camelry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_light_camelry_1 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_light_camelry_2
+			any_owned_location = {
+				unit_camelry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_light_camelry_2 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_light_camelry_3
+			any_owned_location = {
+				unit_camelry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_light_camelry_3 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_light_camelry_4
+			any_owned_location = {
+				unit_camelry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_light_camelry_4 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_light_camelry_5
+			any_owned_location = {
+				unit_camelry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_light_camelry_5 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_light_camelry_6
+			any_owned_location = {
+				unit_camelry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_light_camelry_6 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_discovery_qizilbash
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_discovery_qizilbash }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_reformation_qizilbash
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_reformation_qizilbash }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_bedouin_cavalry
+			any_owned_location = {
+				dominant_culture = { has_culture_group = culture_group:arabian_group } OR = { sub_continent = sub_continent:north_africa sub_continent = sub_continent:middle_east }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_bedouin_cavalry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_armored_horsemen
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_armored_horsemen }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_heavy_cavalrymen
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_heavy_cavalrymen }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_lancers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_lancers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_heavy_lancers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_heavy_lancers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_gallop_cavalry
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_cuirassiers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_byzantine_cataphracts_2
+			any_owned_location = {
+				unit_byzantine_cataphracts_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_2 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_byzantine_cataphracts_3
+			any_owned_location = {
+				unit_byzantine_cataphracts_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_3 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_byzantine_cataphracts_4
+			any_owned_location = {
+				unit_byzantine_cataphracts_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_4 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_byzantine_cataphracts_5
+			any_owned_location = {
+				unit_byzantine_cataphracts_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_5 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_byzantine_cataphracts_6
+			any_owned_location = {
+				unit_byzantine_cataphracts_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_6 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_order_knights
+			any_owned_location = {
+				OR = { owner = { modifier:can_recruit_crusader_regiments = yes } modifier:can_recruit_crusader_regiments = yes }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_order_knights }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_order_knights_2
+			any_owned_location = {
+				has_institution = institution:professional_armies OR = { owner = { modifier:can_recruit_crusader_regiments = yes } modifier:can_recruit_crusader_regiments = yes }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_order_knights_2 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_iron_pagoda_cavalry
+			any_owned_location = {
+				unit_jurchen_cavalry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_iron_pagoda_cavalry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_byzantine_cataphracts
+			any_owned_location = {
+				unit_byzantine_cataphracts_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_mamluk_horsemen_traditions
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_mamluk_horsemen_traditions }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_mandekalu_cavalry
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_mandekalu_cavalry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_clan_retainer_cavalry
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_clan_retainer_cavalry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_mamluk_horsemen_renaissance
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_mamluk_horsemen_renaissance }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_muslim_riders_vijay
+			any_owned_location = {
+				OR = { dominant_religion ?= religion:sunni dominant_religion ?= religion:shia dominant_religion ?= religion:ibadi }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_muslim_riders_vijay }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_lanzas_de_castilla
+			any_owned_location = {
+				unit_lanzas_de_castilla_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_lanzas_de_castilla }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_sowar_cavalry
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_sowar_cavalry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_winged_hussars
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_winged_hussars }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_banner_cavalry
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_banner_cavalry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_late_winged_hussars
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_late_winged_hussars }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_heavy_camelry_1
+			any_owned_location = {
+				unit_camelry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_1 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_heavy_camelry_2
+			any_owned_location = {
+				unit_camelry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_2 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_heavy_camelry_3
+			any_owned_location = {
+				unit_camelry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_3 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_heavy_camelry_4
+			any_owned_location = {
+				unit_camelry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_4 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_heavy_camelry_5
+			any_owned_location = {
+				unit_camelry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_5 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_heavy_camelry_6
+			any_owned_location = {
+				unit_camelry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_6 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_indian_elephant_cavalry
+			any_owned_location = {
+				market ?= { is_produced_in_market = goods:elephants }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_indian_elephant_cavalry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_orissan_elephant_cavalry
+			any_owned_location = {
+				market ?= { is_produced_in_market = goods:elephants }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_orissan_elephant_cavalry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_bengali_elephant_cavalry
+			any_owned_location = {
+				market ?= { is_produced_in_market = goods:elephants }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_bengali_elephant_cavalry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_thai_elephant_cavalry
+			any_owned_location = {
+				market ?= { is_produced_in_market = goods:elephants }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_thai_elephant_cavalry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_siamese_advanced_elephant_cavalry
+			any_owned_location = {
+				market ?= { is_produced_in_market = goods:elephants }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_siamese_advanced_elephant_cavalry }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_houfnice
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_houfnice }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_falconet
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_falconet }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_chambered_cannon
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_chambered_cannon }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_royal_mortar
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_royal_mortar }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_flying_battery
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_flying_battery }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_hwacha
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_hwacha }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_cetbang_cannon
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_cetbang_cannon }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_red_cannon
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_red_cannon }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_byz_helepolis_cannon_unit
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_byz_helepolis_cannon_unit }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_tupchi
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_tupchi }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_camp_followers
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_camp_followers }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_supply_carts
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_supply_carts }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_supply_convoy
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_supply_convoy }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_baggage_train
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_baggage_train }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_wagon_train
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_wagon_train }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_logistics_corps
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_logistics_corps }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_a_urughs
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_a_urughs }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_halqah_unit
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_halqah_unit }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_jonow_auxiliary
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_jonow_auxiliary }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_camel_auxiliary
+			any_owned_location = {
+				unit_camelry_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_camel_auxiliary }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:a_indian_elephant_auxiliary
+			any_owned_location = {
+				market ?= { is_produced_in_market = goods:elephants }
+			}
+		}
+		add_to_variable_list = { name = edm_army target = unit_type:a_indian_elephant_auxiliary }
+	}
+
+	# army: drop units that have a newer version in the list
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_archers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_crossbowmen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_early_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_archers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_crossbowmen }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_early_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_crossbowmen }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_handgonners }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_early_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_handgonners }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_early_arquebusiers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_early_arquebusiers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_arquebusiers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_hunters }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_greek_fire_renaissance_infantry }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_greek_fire_discovery_infantry }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_greek_fire_renaissance_infantry }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_catalan_crossbowmen }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_crossbowmen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_early_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_catalan_crossbowmen }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_farfanes }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_crossbowmen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_early_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_farfanes }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_early_paik_infantry }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_paik_infantry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_late_paik_infantry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_early_paik_infantry }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_sofa_infantry }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_crossbowmen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_early_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_sofa_infantry }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_mandekalu_infantry }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_crossbowmen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_early_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_mandekalu_infantry }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_genoese_crossbowmen }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_early_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_genoese_crossbowmen }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_late_karambit_warrior }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_early_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_late_karambit_warrior }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_paik_infantry }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_late_paik_infantry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_paik_infantry }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_naft_throwers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_naft_throwers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_andalusi_arquebusiers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_andalusi_arquebusiers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_hesse_jager }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_hesse_jager }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_gebirgsschutzen_infantry }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_gebirgsschutzen_infantry }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_late_paik_infantry }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_late_paik_infantry }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_bavarian_jager }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_bavarian_jager }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_hajduk }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_hajduk }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_eagle_warrior }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_early_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_eagle_warrior }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_war_party }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_early_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_arquebusiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hunters }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_sharpshooters }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_war_party }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_footmen }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_men_at_arms }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_halberdiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_footmen }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_men_at_arms }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_halberdiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_men_at_arms }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_halberdiers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_halberdiers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_pikemen }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_musketeers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_1 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_2 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_3 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_legionaries_1 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_2 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_3 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_legionaries_2 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_3 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_legionaries_3 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_4 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_legionaries_4 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_5 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_legionaries_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_legionaries_5 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_crusader_knights }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_late_crusader_knights }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_halberdiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_crusader_knights }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_akritai }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_men_at_arms }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_halberdiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_akritai }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_2 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_3 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_varangians }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_mamluk_unit_traditions }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_mamluk_unit_renaissance }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_halberdiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_mamluk_unit_traditions }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_clan_retainers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_men_at_arms }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_halberdiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_clan_retainers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_wagenburg }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_halberdiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_wagenburg }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_late_crusader_knights }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_halberdiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_late_crusader_knights }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_mamluk_unit_renaissance }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_halberdiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_mamluk_unit_renaissance }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_the_black_army }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_the_black_army }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_landsknechte }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_landsknechte }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_reislaufer }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_reislaufer }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_dahomey_amazons }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_dahomey_amazons }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_iron_helmet_musketeers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_iron_helmet_musketeers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_pontifical_swiss_guard }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_pontifical_swiss_guard }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_mauricians }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_mauricians }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_tercio }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_tercio }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_ghilman }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_ghilman }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_caroleans }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_caroleans }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_tofangchi }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_tofangchi }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_black_guard }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_black_guard }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_prussian_grenadiers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_prussian_grenadiers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_cawa }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_renaissance_cawa }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_discovery_cawa }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_reformation_cawa }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_absolutism_cawa }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_revolutions_cawa }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_cawa }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_renaissance_cawa }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_discovery_cawa }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_reformation_cawa }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_absolutism_cawa }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_revolutions_cawa }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_renaissance_cawa }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_discovery_cawa }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_reformation_cawa }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_absolutism_cawa }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_revolutions_cawa }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_discovery_cawa }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_reformation_cawa }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_absolutism_cawa }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_revolutions_cawa }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_reformation_cawa }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_absolutism_cawa }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_revolutions_cawa }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_absolutism_cawa }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_renaissance_janissaries }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_discovery_janissaries }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_reformation_janissaries }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_absolutism_janissaries }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_revolutions_janissaries }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_renaissance_janissaries }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_discovery_janissaries }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_reformation_janissaries }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_absolutism_janissaries }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_revolutions_janissaries }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_discovery_janissaries }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_reformation_janissaries }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_absolutism_janissaries }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_revolutions_janissaries }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_reformation_janissaries }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_absolutism_janissaries }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_revolutions_janissaries }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_absolutism_janissaries }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_2 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_3 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_varangians_2 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_3 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_varangians_3 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_4 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_varangians_4 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_5 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_varangians_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_varangians_5 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_jaguar_warrior }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_halberdiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_jaguar_warrior }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_lodge_warriors }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_halberdiers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pikemen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_musketeers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_fusiliers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_lodge_warriors }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_horsemen }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cavalrymen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pistoleers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hussars }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_horsemen }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_cavalrymen }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pistoleers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hussars }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_cavalrymen }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_light_lancers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pistoleers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hussars }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_light_lancers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_pistoleers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hussars }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_pistoleers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_hussars }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_hussars }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_steppe_horse_archers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cavalrymen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pistoleers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hussars }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_steppe_horse_archers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_hobelars }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cavalrymen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pistoleers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hussars }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_hobelars }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_light_jurchen_cavalry }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cavalrymen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pistoleers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hussars }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_light_jurchen_cavalry }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_iberian_jinetes }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pistoleers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hussars }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_iberian_jinetes }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_serbian_hussars }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pistoleers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hussars }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_serbian_hussars }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_akinji }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pistoleers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hussars }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_akinji }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_esho_cavalry_oyo }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_pistoleers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hussars }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_esho_cavalry_oyo }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_hungarian_hussars }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_hussars }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_hungarian_hussars }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_hakkapelitta }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_dragoons }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_hakkapelitta }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_1 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_2 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_3 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_light_camelry_1 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_2 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_3 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_light_camelry_2 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_3 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_light_camelry_3 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_4 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_light_camelry_4 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_5 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_light_camelry_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_light_camelry_5 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_discovery_qizilbash }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_reformation_qizilbash }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_discovery_qizilbash }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_reformation_qizilbash }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_reformation_qizilbash }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_armored_horsemen }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_cavalrymen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_armored_horsemen }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_cavalrymen }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_heavy_cavalrymen }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_lancers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_lancers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_lancers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_heavy_lancers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_gallop_cavalry }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_2 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_3 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_byzantine_cataphracts_2 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_3 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_byzantine_cataphracts_3 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_4 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_byzantine_cataphracts_4 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_5 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_byzantine_cataphracts_5 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_order_knights }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_order_knights_2 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_order_knights }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_order_knights_2 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_order_knights_2 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_iron_pagoda_cavalry }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_cavalrymen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_iron_pagoda_cavalry }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_2 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_3 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_byzantine_cataphracts_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_byzantine_cataphracts }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_mamluk_horsemen_traditions }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_mamluk_horsemen_renaissance }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_mamluk_horsemen_traditions }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_mandekalu_cavalry }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_cavalrymen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_mandekalu_cavalry }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_clan_retainer_cavalry }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_cavalrymen }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_clan_retainer_cavalry }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_mamluk_horsemen_renaissance }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_mamluk_horsemen_renaissance }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_muslim_riders_vijay }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_muslim_riders_vijay }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_lanzas_de_castilla }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_lancers }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_lanzas_de_castilla }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_sowar_cavalry }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_sowar_cavalry }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_winged_hussars }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_late_winged_hussars }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_winged_hussars }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_banner_cavalry }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_gallop_cavalry }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_banner_cavalry }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_late_winged_hussars }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_cuirassiers }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_late_winged_hussars }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_1 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_2 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_3 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_heavy_camelry_1 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_2 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_3 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_heavy_camelry_2 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_3 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_4 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_heavy_camelry_3 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_4 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_5 }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_heavy_camelry_4 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_5 }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_heavy_camelry_6 }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_heavy_camelry_5 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_houfnice }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_falconet }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_chambered_cannon }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_royal_mortar }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_flying_battery }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_houfnice }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_falconet }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_chambered_cannon }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_royal_mortar }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_flying_battery }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_falconet }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_chambered_cannon }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_royal_mortar }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_flying_battery }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_chambered_cannon }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_royal_mortar }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_flying_battery }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_royal_mortar }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_hwacha }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_falconet }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_chambered_cannon }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_royal_mortar }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_flying_battery }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_hwacha }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_cetbang_cannon }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_chambered_cannon }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_royal_mortar }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_flying_battery }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_cetbang_cannon }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_red_cannon }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_royal_mortar }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_flying_battery }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_red_cannon }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_byz_helepolis_cannon_unit }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_royal_mortar }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_flying_battery }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_byz_helepolis_cannon_unit }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_tupchi }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_flying_battery }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_tupchi }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_camp_followers }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_carts }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_convoy }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_baggage_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_wagon_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_logistics_corps }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_camp_followers }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_carts }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_convoy }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_baggage_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_wagon_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_logistics_corps }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_supply_carts }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_convoy }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_baggage_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_wagon_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_logistics_corps }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_supply_convoy }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_baggage_train }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_wagon_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_logistics_corps }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_baggage_train }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_wagon_train }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_logistics_corps }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_wagon_train }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_a_urughs }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_carts }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_convoy }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_baggage_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_wagon_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_logistics_corps }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_a_urughs }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_halqah_unit }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_carts }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_convoy }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_baggage_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_wagon_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_logistics_corps }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_halqah_unit }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_jonow_auxiliary }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_carts }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_convoy }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_baggage_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_wagon_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_logistics_corps }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_jonow_auxiliary }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_army target = unit_type:a_camel_auxiliary }
+			OR = {
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_carts }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_supply_convoy }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_baggage_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_wagon_train }
+				is_target_in_variable_list = { name = edm_army target = unit_type:a_logistics_corps }
+			}
+		}
+		remove_list_variable = { name = edm_army target = unit_type:a_camel_auxiliary }
+	}
+
+	# navy: units the country can recruit in at least one of its locations
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_greek_fire_galley_renaissance
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_greek_fire_galley_renaissance }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_greek_fire_galley_discovery
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_greek_fire_galley_discovery }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_canoe
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_canoe }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_traditional_galley
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_traditional_galley }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_mediterrannean_galley
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_mediterrannean_galley }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_war_galley
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_war_galley }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_galleass
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_galleass }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_xebec
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_xebec }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_catalan_galley
+			any_owned_location = {
+				is_port = yes
+				unit_catalan_ship_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_catalan_galley }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_genoese_galley
+			any_owned_location = {
+				is_port = yes
+				unit_genoese_galley_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_genoese_galley }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_long_fada
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_long_fada }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_long_fada_2
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_long_fada_2 }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_early_turtle_ship
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_early_turtle_ship }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_sekibune
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_sekibune }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_maghrebi_galiot
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_maghrebi_galiot }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_italian_galleass
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_italian_galleass }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_turtle_ship
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_turtle_ship }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_panokseon
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_panokseon }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_madurese_gali
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_madurese_gali }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_cakradonya
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_cakradonya }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_galiot
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_galiot }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_atakebune
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_atakebune }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_maghrebi_xebec
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_maghrebi_xebec }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_archipelago_frigate
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_barque
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_barque }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_caravel
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_caravel }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_pinnace
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_pinnace }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_frigate
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_frigate }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_heavy_frigate
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_heavy_frigate }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_early_iberian_caravel
+			any_owned_location = {
+				is_port = yes
+				unit_iberian_ship_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_early_iberian_caravel }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_mtepe
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_mtepe }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_jong
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_jong }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_dhow
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_dhow }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_iberian_caravel
+			any_owned_location = {
+				is_port = yes
+				unit_iberian_ship_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_iberian_caravel }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_kilwan_dhow
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_kilwan_dhow }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_square_rigged_caravel
+			any_owned_location = {
+				is_port = yes
+				unit_iberian_ship_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_square_rigged_caravel }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_baghlah
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_baghlah }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_bomb_ketch
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_bomb_ketch }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_early_carrack
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_early_carrack }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_carrack
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_carrack }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_galleon
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_galleon }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_twodecker
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_twodecker }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_threedecker
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_threedecker }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_baochuan
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_baochuan }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_early_iberian_galleon
+			any_owned_location = {
+				is_port = yes
+				unit_iberian_ship_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_early_iberian_galleon }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_iberian_galleon
+			any_owned_location = {
+				is_port = yes
+				unit_iberian_ship_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_iberian_galleon }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_war_galleon
+			any_owned_location = {
+				is_port = yes
+				unit_war_galleon_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_war_galleon }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_ship_of_the_line
+			any_owned_location = {
+				is_port = yes
+				unit_ship_of_the_line_location_trigger = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_ship_of_the_line }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_cog
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_cog }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_hulk
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_hulk }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_flute
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_flute }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_brig
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_brig }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_merchantman
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_merchantman }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_eastindiaman
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_eastindiaman }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_hanseatic_cog
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_hanseatic_cog }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_kabang
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_kabang }
+	}
+	if = {
+		limit = {
+			can_build_unit_type = unit_type:n_kilwan_zambuc
+			any_owned_location = {
+				is_port = yes
+			}
+		}
+		add_to_variable_list = { name = edm_navy target = unit_type:n_kilwan_zambuc }
+	}
+
+	# navy: drop units that have a newer version in the list
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_greek_fire_galley_renaissance }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_greek_fire_galley_discovery }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_greek_fire_galley_renaissance }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_canoe }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_traditional_galley }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_mediterrannean_galley }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_war_galley }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleass }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_canoe }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_traditional_galley }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_mediterrannean_galley }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_war_galley }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleass }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_traditional_galley }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_mediterrannean_galley }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_war_galley }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleass }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_mediterrannean_galley }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_war_galley }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleass }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_war_galley }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleass }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_galleass }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_xebec }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_catalan_galley }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_mediterrannean_galley }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_war_galley }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleass }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_catalan_galley }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_genoese_galley }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_mediterrannean_galley }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_war_galley }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleass }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_genoese_galley }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_long_fada }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_long_fada_2 }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_war_galley }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleass }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_long_fada }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_long_fada_2 }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_war_galley }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleass }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_long_fada_2 }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_early_turtle_ship }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_turtle_ship }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_early_turtle_ship }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_sekibune }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_atakebune }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_sekibune }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_italian_galleass }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_italian_galleass }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_turtle_ship }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_turtle_ship }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_panokseon }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_panokseon }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_madurese_gali }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_madurese_gali }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_cakradonya }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_cakradonya }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_galiot }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_galiot }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_atakebune }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_atakebune }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_maghrebi_xebec }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_xebec }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_archipelago_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_maghrebi_xebec }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_barque }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_caravel }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_pinnace }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_frigate }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_heavy_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_barque }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_caravel }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_pinnace }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_frigate }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_heavy_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_caravel }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_pinnace }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_frigate }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_heavy_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_pinnace }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_frigate }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_heavy_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_frigate }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_early_iberian_caravel }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_iberian_caravel }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_square_rigged_caravel }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_pinnace }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_frigate }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_heavy_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_early_iberian_caravel }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_mtepe }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_barque }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_caravel }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_pinnace }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_frigate }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_heavy_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_mtepe }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_jong }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_barque }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_caravel }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_pinnace }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_frigate }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_heavy_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_jong }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_dhow }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_barque }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_caravel }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_pinnace }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_frigate }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_heavy_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_dhow }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_iberian_caravel }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_square_rigged_caravel }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_pinnace }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_frigate }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_heavy_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_iberian_caravel }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_kilwan_dhow }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_caravel }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_pinnace }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_frigate }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_heavy_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_kilwan_dhow }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_square_rigged_caravel }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_pinnace }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_frigate }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_heavy_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_square_rigged_caravel }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_baghlah }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_heavy_frigate }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_baghlah }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_early_carrack }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_carrack }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleon }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_twodecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_threedecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_ship_of_the_line }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_early_carrack }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_carrack }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleon }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_twodecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_threedecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_ship_of_the_line }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_carrack }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleon }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_twodecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_threedecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_ship_of_the_line }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_galleon }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_twodecker }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_threedecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_ship_of_the_line }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_twodecker }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_threedecker }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_ship_of_the_line }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_threedecker }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_baochuan }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_carrack }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_galleon }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_twodecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_threedecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_ship_of_the_line }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_baochuan }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_early_iberian_galleon }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_iberian_galleon }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_twodecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_threedecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_ship_of_the_line }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_early_iberian_galleon }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_iberian_galleon }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_twodecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_threedecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_ship_of_the_line }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_iberian_galleon }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_war_galleon }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_twodecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_threedecker }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_ship_of_the_line }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_war_galleon }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_cog }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_hulk }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_flute }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_brig }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_merchantman }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_eastindiaman }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_cog }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_hulk }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_flute }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_brig }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_merchantman }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_eastindiaman }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_hulk }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_flute }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_brig }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_merchantman }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_eastindiaman }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_flute }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_brig }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_merchantman }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_eastindiaman }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_brig }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_merchantman }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_eastindiaman }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_merchantman }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_hanseatic_cog }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_hulk }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_flute }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_brig }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_merchantman }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_eastindiaman }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_hanseatic_cog }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_kabang }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_hulk }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_flute }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_brig }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_merchantman }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_eastindiaman }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_kabang }
+	}
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = edm_navy target = unit_type:n_kilwan_zambuc }
+			OR = {
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_flute }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_brig }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_merchantman }
+				is_target_in_variable_list = { name = edm_navy target = unit_type:n_eastindiaman }
+			}
+		}
+		remove_list_variable = { name = edm_navy target = unit_type:n_kilwan_zambuc }
 	}
 
 	set_variable = { name = edm_ready value = yes }

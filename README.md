@@ -3,6 +3,9 @@
 Press **B** for one menu with buildings, armies, ships, diplomacy and more, like in EU4.
 
 Works with any set of mods and in any playset position: it only adds its own files and replaces none of the game's.
+Buildings, land units and ships are picked right in the menu; the other tabs open the game's own panels.
+Units added by DLC or other mods are not listed yet: use the "Templates and all units" button for them.
+
 With units selected, B still reorganizes them. The key follows the game's "Reorganize units" binding.
 
 ## Install
@@ -19,10 +22,13 @@ The repository root is the mod itself, so most files can be edited directly:
 - `main_menu/localization/` - texts; English and Russian are written by hand
 
 `tools/build.mjs` (needs Node.js and the game) generates the rest: the `edm_generated_*` files with the building
-categories, and copies of the English texts for untranslated languages. It also checks the mod for mistakes.
+categories and unit lists, and copies of the English texts for untranslated languages. It also checks the mod for mistakes.
 
 - Check and regenerate: `node tools/build.mjs`
 - Same, then copy to the game's mod folder: `node tools/build.mjs --install`
+
+The script cannot catch everything. With the game running in `-debug_mode`, installed changes reload at once and
+mistakes in the window show up in `logs/error.log`.
 
 Run it after every game update. If Steam is not in the default folder, set `EU5_STEAM` to its `steamapps` folder.
 

@@ -1,5 +1,5 @@
 ﻿# EU4-style build menu: the window, its tabs and the hotkey.
-# State lives in the GUI variable 'edm_open'. The window steps aside while a left panel is shown
+# State lives in the GUI variables 'edm_open' and 'edm_tab' (buildings by default, army, navy). The window steps aside while a left panel is shown
 # (for example the "pick a location" panel) and comes back when that panel closes.
 
 types edm_types
@@ -70,6 +70,153 @@ types edm_types
 			alwaystransparent = yes
 			block "edm_tab_icon" {}
 		}
+
+		# Golden frame around the selected tab
+		icon = {
+			block "edm_tab_selected" { visible = no }
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = tile_frame_squared_texture
+			using = color_new_gold
+		}
+	}
+
+	type edm_unit_row = widget {
+		size = { 530 50 }
+		datacontext = "[Scope.GetUnitType]"
+
+		card_header_button_04 = {
+			size = { 100% 100% }
+
+			action_tooltip = {
+				click_type = left
+				click_mode = single
+				title = "EDM_RECRUIT_UNIT"
+				# The second argument is the unit to reinforce. For a new unit it must be a unit reference that points
+				# nowhere, a missing value makes the game ignore the click. "The first unit aboard an army" is just that:
+				# only ships carry units. Which army it is does not matter (picked in edm_fill_lists).
+				on_action = "[SelectLocationToRecruit(SubUnitType.Self, GetPlayer.MakeScope.GetVariable('edm_army_unit').Unit.GetFirstUnitOnBoard)]"
+			}
+
+			tooltipwidget = {
+				using = SubUnitType_tooltip
+			}
+		}
+
+		hbox = {
+			margin = { 8 0 }
+			spacing = 8
+			alwaystransparent = yes
+
+			icon = {
+				size = { 36 36 }
+				alwaystransparent = yes
+				texture = "[GetUnitIcon(SubUnitType.Self)]"
+				texture_density = 2
+			}
+
+			text_single = {
+				alwaystransparent = yes
+				align = left|nobaseline
+				text = "[SubUnitType.GetNameWithNoTooltip]"
+			}
+
+			expand = {}
+
+			# Goods needed to recruit. The price in gold depends on the location and is shown when picking one.
+			hbox = {
+				spacing = 6
+				alwaystransparent = yes
+				datamodel = "[SubUnitType.GetConstructionDemand.GetEntries]"
+
+				item = {
+					hbox = {
+						spacing = 2
+						alwaystransparent = yes
+
+						text_single = {
+							alwaystransparent = yes
+							align = right|nobaseline
+							fontsize = 14
+							text = "[GoodsDemandEntry.GetValue]"
+						}
+
+						icon = {
+							size = { 22 22 }
+							alwaystransparent = yes
+							texture = "[GetGoodsIcon(GoodsDemandEntry.GetGoods)]"
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Page with recruitable units, shared by the army and navy tabs
+	type edm_units_page = vbox {
+		using = layoutpolicy_expanding
+		spacing = 6
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			margin = { 6 0 }
+
+			text_single = {
+				block "edm_units_size" {}
+			}
+
+			expand = {}
+		}
+
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			blockoverride "scrollbox_content" {
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					ignoreinvisible = yes
+					visible = "[GetPlayer.MakeScope.GetVariable('edm_ready').IsSet]"
+
+					text_single = {
+						block "edm_units_empty" { visible = no }
+						text = "EDM_NO_UNITS"
+						default_format = "#low;italic"
+					}
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						addcolumn = 530
+						addrow = 54
+						block "edm_units_list" {}
+
+						item = {
+							edm_unit_row = {}
+						}
+					}
+				}
+			}
+		}
+
+		# Things this page does not do itself: unit templates, mercenaries
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 6
+
+			button_regular = {
+				layoutpolicy_horizontal = expanding
+				text = "EDM_ALL_UNITS"
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+				block "edm_units_open_all" {}
+			}
+
+			button_regular = {
+				layoutpolicy_horizontal = expanding
+				text = "EDM_MERCENARIES"
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+				block "edm_units_open_mercenaries" {}
+			}
+		}
 	}
 }
 
@@ -93,7 +240,7 @@ window = {
 
 				window_header_alt = {
 					blockoverride "header_text" {
-						text = "EDM_TITLE_BUILDINGS"
+						text = "[SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'army'), 'EDM_TAB_ARMY', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'navy'), 'EDM_TAB_NAVY', 'EDM_TAB_BUILDINGS'))]"
 					}
 					blockoverride "window_header_alt_color_texture" {
 						using = color_production_texture
@@ -103,8 +250,71 @@ window = {
 				vbox = {
 					using = layoutpolicy_expanding
 					margin = { 8 6 }
+					ignoreinvisible = yes
 
+					edm_units_page = {
+						visible = "[GetVariableSystem.HasValue('edm_tab', 'army')]"
+
+						blockoverride "edm_units_size" {
+							text = "EDM_ARMY_SIZE"
+						}
+						blockoverride "edm_units_empty" {
+							visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_army'))]"
+						}
+						blockoverride "edm_units_list" {
+							datamodel = "[GetPlayer.MakeScope.GetList('edm_army')]"
+						}
+						blockoverride "edm_units_open_all" {
+							action_tooltip = {
+								click_type = left
+								click_mode = single
+								title = "EDM_ALL_UNITS_TT"
+								on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = recruiting | unit_type = army')]"
+							}
+						}
+						blockoverride "edm_units_open_mercenaries" {
+							action_tooltip = {
+								click_type = left
+								click_mode = single
+								title = "EDM_MERCENARIES_TT"
+								on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = hiring | unit_type = army')]"
+							}
+						}
+					}
+
+					edm_units_page = {
+						visible = "[GetVariableSystem.HasValue('edm_tab', 'navy')]"
+
+						blockoverride "edm_units_size" {
+							text = "EDM_NAVY_SIZE"
+						}
+						blockoverride "edm_units_empty" {
+							visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_navy'))]"
+						}
+						blockoverride "edm_units_list" {
+							datamodel = "[GetPlayer.MakeScope.GetList('edm_navy')]"
+						}
+						blockoverride "edm_units_open_all" {
+							action_tooltip = {
+								click_type = left
+								click_mode = single
+								title = "EDM_ALL_UNITS_TT"
+								on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = recruiting | unit_type = navy')]"
+							}
+						}
+						blockoverride "edm_units_open_mercenaries" {
+							action_tooltip = {
+								click_type = left
+								click_mode = single
+								title = "EDM_MERCENARIES_TT"
+								on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = hiring | unit_type = navy')]"
+							}
+						}
+					}
+
+					# Buildings
 					scrollbox = {
+						visible = "[Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings'))]"
 						layoutpolicy_horizontal = expanding
 						layoutpolicy_vertical = expanding
 
@@ -163,10 +373,11 @@ window = {
 						click_type = left
 						click_mode = single
 						title = "EDM_TAB_ARMY"
-						on_action = "[GetVariableSystem.Clear('edm_open')]"
-						on_action = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-						on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = hiring | unit_type = army')]"
+						on_action = "[GetVariableSystem.Set('edm_tab', 'army')]"
 					}
+				}
+				blockoverride "edm_tab_selected" {
+					visible = "[GetVariableSystem.HasValue('edm_tab', 'army')]"
 				}
 				blockoverride "edm_tab_icon" {
 					texture = "gfx/interface/icons/flat_icons/tabicons/military.dds"
@@ -179,10 +390,11 @@ window = {
 						click_type = left
 						click_mode = single
 						title = "EDM_TAB_NAVY"
-						on_action = "[GetVariableSystem.Clear('edm_open')]"
-						on_action = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-						on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = hiring | unit_type = navy')]"
+						on_action = "[GetVariableSystem.Set('edm_tab', 'navy')]"
 					}
+				}
+				blockoverride "edm_tab_selected" {
+					visible = "[GetVariableSystem.HasValue('edm_tab', 'navy')]"
 				}
 				blockoverride "edm_tab_icon" {
 					texture = "gfx/interface/icons/flat_icons/ship_flat.dds"
@@ -212,7 +424,11 @@ window = {
 						click_type = left
 						click_mode = single
 						title = "EDM_TAB_BUILDINGS"
+						on_action = "[GetVariableSystem.Set('edm_tab', 'buildings')]"
 					}
+				}
+				blockoverride "edm_tab_selected" {
+					visible = "[Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings'))]"
 				}
 				blockoverride "edm_tab_icon" {
 					texture = "gfx/interface/icons/flat_icons/tabicons/production.dds"
