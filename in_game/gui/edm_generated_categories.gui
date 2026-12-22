@@ -861,6 +861,293 @@ types edm_generated_types
 		expand = {}
 	}
 
+	type edm_goods_list = hbox {
+		layoutpolicy_horizontal = expanding
+		spacing = 6
+
+		vbox = {
+			layoutpolicy_vertical = expanding
+			minimumsize = { 267 -1 }
+			maximumsize = { 267 -1 }
+			ignoreinvisible = yes
+			spacing = 4
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_goods_farming')))]"
+				using = bg_paper_card
+
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 26 }
+					using = bg_card_header_01
+
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/trade_goods/icon_goods_wheat.dds"
+						}
+
+						text_single = {
+							text = "rgo_farming"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 77
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_goods_farming')]"
+
+						item = {
+							edm_goods_cell = {}
+						}
+					}
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_goods_hunting')))]"
+				using = bg_paper_card
+
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 26 }
+					using = bg_card_header_01
+
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/trade_goods/icon_goods_wild_game.dds"
+						}
+
+						text_single = {
+							text = "rgo_hunting"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 77
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_goods_hunting')]"
+
+						item = {
+							edm_goods_cell = {}
+						}
+					}
+				}
+			}
+
+			expand = {}
+		}
+
+		vbox = {
+			layoutpolicy_vertical = expanding
+			minimumsize = { 267 -1 }
+			maximumsize = { 267 -1 }
+			ignoreinvisible = yes
+			spacing = 4
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_goods_mining')))]"
+				using = bg_paper_card
+
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 26 }
+					using = bg_card_header_01
+
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/trade_goods/icon_goods_iron.dds"
+						}
+
+						text_single = {
+							text = "rgo_mining"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 77
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_goods_mining')]"
+
+						item = {
+							edm_goods_cell = {}
+						}
+					}
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_goods_gathering')))]"
+				using = bg_paper_card
+
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 26 }
+					using = bg_card_header_01
+
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/trade_goods/icon_goods_clay.dds"
+						}
+
+						text_single = {
+							text = "rgo_gathering"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 77
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_goods_gathering')]"
+
+						item = {
+							edm_goods_cell = {}
+						}
+					}
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_goods_forestry')))]"
+				using = bg_paper_card
+
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 26 }
+					using = bg_card_header_01
+
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/trade_goods/icon_goods_lumber.dds"
+						}
+
+						text_single = {
+							text = "rgo_forestry"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 77
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_goods_forestry')]"
+
+						item = {
+							edm_goods_cell = {}
+						}
+					}
+				}
+			}
+
+			expand = {}
+		}
+
+		expand = {}
+	}
+
 	type edm_measured_spots = widget {
 		widget = {
 			visible = "[And(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_1', BuildingType.MakeScope).IsSet, Not(GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_building_1', BuildingType.MakeScope).IsSet))]"
@@ -1070,6 +1357,109 @@ types edm_generated_types
 				name = _show
 				duration = 0.1
 				on_finish = "[GetScriptedGui('edm_offer_building').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', BuildingType.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_spot_building', Building.MakeScope).AddScope('edm_income', MakeScopeValue(Building.GetIncomeToOwnerPerLevel)).AddScope('edm_profit', MakeScopeValue(Building.GetProfitPerLevel)).End)]"
+			}
+		}
+	}
+
+	type edm_measured_goods = widget {
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_1', Goods.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_1', Goods.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', Goods.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(Location.GetRGOIncomePerLevel)).AddScope('edm_profit', MakeScopeValue(Location.GetRGOProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_2', Goods.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_2', Goods.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', Goods.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(Location.GetRGOIncomePerLevel)).AddScope('edm_profit', MakeScopeValue(Location.GetRGOProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_3', Goods.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_3', Goods.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', Goods.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(Location.GetRGOIncomePerLevel)).AddScope('edm_profit', MakeScopeValue(Location.GetRGOProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_4', Goods.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_4', Goods.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', Goods.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(Location.GetRGOIncomePerLevel)).AddScope('edm_profit', MakeScopeValue(Location.GetRGOProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_5', Goods.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_5', Goods.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', Goods.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(Location.GetRGOIncomePerLevel)).AddScope('edm_profit', MakeScopeValue(Location.GetRGOProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_6', Goods.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_6', Goods.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', Goods.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(Location.GetRGOIncomePerLevel)).AddScope('edm_profit', MakeScopeValue(Location.GetRGOProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_7', Goods.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_7', Goods.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', Goods.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(Location.GetRGOIncomePerLevel)).AddScope('edm_profit', MakeScopeValue(Location.GetRGOProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_8', Goods.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_8', Goods.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', Goods.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(Location.GetRGOIncomePerLevel)).AddScope('edm_profit', MakeScopeValue(Location.GetRGOProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_9', Goods.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_9', Goods.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', Goods.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(Location.GetRGOIncomePerLevel)).AddScope('edm_profit', MakeScopeValue(Location.GetRGOProfitPerLevel)).End)]"
+			}
+		}
+		widget = {
+			visible = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_10', Goods.MakeScope).IsSet]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_spot_10', Goods.MakeScope).GetLocation]"
+			visible_at_creation = no
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_offer_place').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_type', Goods.MakeScope).AddScope('edm_spot', Location.MakeScope).AddScope('edm_income', MakeScopeValue(Location.GetRGOIncomePerLevel)).AddScope('edm_profit', MakeScopeValue(Location.GetRGOProfitPerLevel)).End)]"
 			}
 		}
 	}

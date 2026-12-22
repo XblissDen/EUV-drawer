@@ -1,4 +1,4 @@
-﻿# The market filter of the buildings tab. Scope of all effects: country
+﻿# The market filter of the buildings and raw goods tabs. Scope of all effects: country
 #   edm_markets  list of markets the country has locations in, the capital's market first
 #   edm_market   the chosen market, not set means "all markets"
 #   edm_place    where prices are shown for a building that has no suitable location
@@ -96,6 +96,7 @@ edm_clear_places = {
 	clear_variable_map = edm_best_score
 	clear_variable_map = edm_no_place
 	clear_variable_list = edm_to_measure
+	edm_clear_goods = yes
 	remove_variable = edm_measuring
 	remove_variable = edm_spots
 	remove_variable = edm_place
@@ -135,8 +136,15 @@ edm_update_places = {
 		}
 	}
 
+	edm_find_goods = yes
+
 	if = {
-		limit = { has_variable_list = edm_to_measure }
+		limit = {
+			OR = {
+				has_variable_list = edm_to_measure
+				has_variable_list = edm_goods_to_measure
+			}
+		}
 		set_variable = { name = edm_measuring value = yes }
 	}
 }
@@ -148,10 +156,10 @@ edm_find_spots = {
 	if = {
 		limit = { scope:edm_type = { is_foreign = no } }
 		# Same as the game's default filter "Available Peasants": more than 1000 of them, so somebody can work there
-		edm_find_spots_with = { peasants = 1 }
+		edm_find_spots_with = { suitable = edm_can_build_here peasants = 1 }
 		if = {
 			limit = { var:edm_spots = 0 }
-			edm_find_spots_with = { peasants = -1000000 }
+			edm_find_spots_with = { suitable = edm_can_build_here peasants = -1000000 }
 		}
 		if = {
 			limit = { var:edm_spots = 0 }
@@ -169,10 +177,11 @@ edm_find_spots = {
 	}
 }
 
+# suitable: a trigger from edm_scripted_triggers.txt
 edm_find_spots_with = {
 	if = {
 		limit = { has_variable = edm_market }
-		edm_add_spots = { market = scope:edm_chosen_market peasants = $peasants$ count = 10 }
+		edm_add_spots = { market = scope:edm_chosen_market suitable = $suitable$ peasants = $peasants$ count = 10 }
 	}
 	else = {
 		# Prices differ between markets, so take the best of several markets first
@@ -182,12 +191,12 @@ edm_find_spots_with = {
 			scope:edm_country = {
 				if = {
 					limit = { var:edm_spots < 6 }
-					edm_add_spots = { market = scope:edm_spot_market peasants = $peasants$ count = 1 }
+					edm_add_spots = { market = scope:edm_spot_market suitable = $suitable$ peasants = $peasants$ count = 1 }
 				}
 			}
 		}
 		# "market" is the location's own market here: any will do
-		edm_add_spots = { market = market peasants = $peasants$ count = 10 }
+		edm_add_spots = { market = market suitable = $suitable$ peasants = $peasants$ count = 10 }
 	}
 }
 
@@ -197,14 +206,7 @@ edm_add_spots = {
 		limit = {
 			market ?= $market$
 			"unemployed_pops_of_pop_type_in_location(pop_type:peasants)" > $peasants$
-			can_build_building = scope:edm_type
-			NOT = {
-				any_buildings_in_location = {
-					building_type = scope:edm_type
-					owner = scope:edm_country
-					is_at_max_level = yes
-				}
-			}
+			$suitable$ = yes
 		}
 		order_by = {
 			value = local_control
@@ -224,19 +226,22 @@ edm_add_spots = {
 				}
 				# A building that stands there works with its own production methods, so its real income differs from
 				# the estimate for a new one. The game's list of locations makes the same distinction.
-				scope:edm_spot = {
-					random_buildings_in_location = {
-						limit = {
-							building_type = scope:edm_type
-							owner = scope:edm_country
-							building_level >= 1
-						}
-						save_scope_as = edm_spot_building
-						scope:edm_country = {
-							edm_save_spot_building = yes
-							if = {
-								limit = { var:edm_spots = 1 }
-								add_to_variable_map = { name = edm_best_building key = scope:edm_type value = scope:edm_spot_building }
+				if = {
+					limit = { scope:edm_type = { scope_type = building_type } }
+					scope:edm_spot = {
+						random_buildings_in_location = {
+							limit = {
+								building_type = scope:edm_type
+								owner = scope:edm_country
+								building_level >= 1
+							}
+							save_scope_as = edm_spot_building
+							scope:edm_country = {
+								edm_save_spot_building = yes
+								if = {
+									limit = { var:edm_spots = 1 }
+									add_to_variable_map = { name = edm_best_building key = scope:edm_type value = scope:edm_spot_building }
+								}
 							}
 						}
 					}

@@ -1,5 +1,5 @@
 ﻿# EU4-style build menu: the window, its tabs and the hotkey.
-# State lives in the GUI variables 'edm_open' and 'edm_tab' (buildings by default, army, navy). The window steps aside while a left panel is shown
+# State lives in the GUI variables 'edm_open' and 'edm_tab' (buildings by default, army, navy, rgo). The window steps aside while a left panel is shown
 # (for example the "pick a location" panel) and comes back when that panel closes.
 
 types edm_types
@@ -161,6 +161,102 @@ types edm_types
 		# EU4-style red tint: cannot be built right now or has no suitable location (in the chosen market)
 		icon = {
 			visible = "[Or(Not(BuildingType.CanBuild), GetPlayer.MakeScope.GetVariableFromVariableMap('edm_no_place', BuildingType.MakeScope).IsSet)]"
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = color_red_texture
+			alpha = 0.35
+		}
+	}
+
+	# A raw good of the RGO tab, the data model holds any location with it. Prices and income are for its best location.
+	type edm_goods_cell = widget {
+		size = { 48 74 }
+		datacontext = "[Scope.GetLocation.GetRawMaterial]"
+
+		edm_goods_cell_content = {
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_best_place', Goods.MakeScope).GetLocation]"
+		}
+	}
+
+	type edm_goods_cell_content = widget {
+		size = { 100% 100% }
+
+		card_header_button_04 = {
+			size = { 100% 100% }
+
+			action_tooltip = {
+				visible = "[GetPlayer.MakeScope.GetVariable('edm_market').IsSet]"
+				click_type = left
+				click_mode = single
+				title = "OPEN_RGO_BUILDER"
+				on_action = "[SetUIFocusMarket(GetPlayer.MakeScope.GetVariable('edm_market').GetMarket.Self)]"
+				on_action = "[ShowExpandRawGoodLocationsViewWithMarketAndGoods(GetPlayer.MakeScope.GetVariable('edm_market').GetMarket.Self, Goods.Self, '(bool)yes')]"
+			}
+
+			action_tooltip = {
+				visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_market').IsSet)]"
+				click_type = left
+				click_mode = single
+				title = "OPEN_RGO_BUILDER"
+				on_action = "[RemoveUIFocusMarket]"
+				on_action = "[ShowExpandRawGoodLocationsViewWithGoods(Goods.Self, '(bool)yes')]"
+			}
+
+			tooltipwidget = {
+				using = location_rgo_button_tooltip
+			}
+		}
+
+		icon = {
+			size = { 38 38 }
+			parentanchor = top|hcenter
+			position = { 0 4 }
+			alwaystransparent = yes
+			texture = "[GetGoodsIcon(Goods.Self)]"
+		}
+
+		# Price
+		text_single = {
+			size = { 100% 16 }
+			parentanchor = bottom|hcenter
+			position = { 0 -16 }
+			alwaystransparent = yes
+			autoresize = no
+			align = center|nobaseline
+			fontsize = 13
+			fontsize_min = 9
+			raw_text = "[Location.GetRGOCost]"
+		}
+
+		# Monthly income of the treasury from one more level...
+		text_single = {
+			visible = "[Not(EqualTo_CFixedPoint(Location.GetRGOIncomePerLevel, '(CFixedPoint)0'))]"
+			size = { 100% 16 }
+			parentanchor = bottom|hcenter
+			position = { 0 -2 }
+			alwaystransparent = yes
+			autoresize = no
+			align = center|nobaseline
+			fontsize = 13
+			raw_text = "[Location.GetRGOIncomePerLevel|+=2]"
+		}
+
+		# ...or the loss
+		text_single = {
+			visible = "[EqualTo_CFixedPoint(Location.GetRGOIncomePerLevel, '(CFixedPoint)0')]"
+			size = { 100% 16 }
+			parentanchor = bottom|hcenter
+			position = { 0 -2 }
+			alwaystransparent = yes
+			autoresize = no
+			align = center|nobaseline
+			fontsize = 13
+			raw_text = "[Location.GetRGOProfitPerLevel|+=2]"
+		}
+
+		# Red tint: cannot be expanded right now or is fully expanded everywhere
+		icon = {
+			visible = "[Or(Not(Location.CanUpgradeRGO), GetPlayer.MakeScope.GetVariableFromVariableMap('edm_no_place', Goods.MakeScope).IsSet)]"
 			size = { 100% 100% }
 			alwaystransparent = yes
 			using = color_red_texture
@@ -480,44 +576,65 @@ types edm_types
 				texture_density = 2
 			}
 
-			text_single = {
+			# Name above, goods below: big ships need seven goods, on one line there would be no room for the price
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 1
 				alwaystransparent = yes
-				align = left|nobaseline
-				text = "[SubUnitType.GetNameWithNoTooltip]"
-			}
 
-			expand = {}
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					alwaystransparent = yes
 
-			# Goods needed to recruit
-			hbox = {
-				spacing = 6
-				alwaystransparent = yes
-				datamodel = "[SubUnitType.GetConstructionDemand.GetEntries]"
-
-				item = {
-					hbox = {
-						spacing = 2
+					text_single = {
+						maximumsize = { 380 -1 }
+						fontsize_min = 12
 						alwaystransparent = yes
+						align = left|nobaseline
+						text = "[SubUnitType.GetNameWithNoTooltip]"
+					}
 
-						text_single = {
-							alwaystransparent = yes
-							align = right|nobaseline
-							fontsize = 14
-							text = "[GoodsDemandEntry.GetValue]"
-						}
+					expand = {}
+				}
 
-						icon = {
-							size = { 22 22 }
-							alwaystransparent = yes
-							texture = "[GetGoodsIcon(GoodsDemandEntry.GetGoods)]"
+				# Goods needed to recruit
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					alwaystransparent = yes
+
+					hbox = {
+						spacing = 6
+						alwaystransparent = yes
+						datamodel = "[SubUnitType.GetConstructionDemand.GetEntries]"
+
+						item = {
+							hbox = {
+								spacing = 2
+								alwaystransparent = yes
+
+								text_single = {
+									alwaystransparent = yes
+									align = right|nobaseline
+									fontsize = 13
+									text = "[GoodsDemandEntry.GetValue]"
+								}
+
+								icon = {
+									size = { 18 18 }
+									alwaystransparent = yes
+									texture = "[GetGoodsIcon(GoodsDemandEntry.GetGoods)]"
+								}
+							}
 						}
 					}
+
+					expand = {}
 				}
 			}
 
 			# Price in the capital: base price times the factor from edm_fill_lists
 			text_single = {
-				size = { 62 20 }
+				size = { 80 20 }
 				autoresize = no
 				alwaystransparent = yes
 				align = right|nobaseline
@@ -619,7 +736,7 @@ window = {
 
 				window_header_alt = {
 					blockoverride "header_text" {
-						text = "[SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'army'), 'EDM_TAB_ARMY', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'navy'), 'EDM_TAB_NAVY', 'EDM_TAB_BUILDINGS'))]"
+						text = "[SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'army'), 'EDM_TAB_ARMY', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'navy'), 'EDM_TAB_NAVY', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'rgo'), 'EDM_TAB_RGO', 'EDM_TAB_BUILDINGS')))]"
 					}
 					blockoverride "window_header_alt_color_texture" {
 						using = color_production_texture
@@ -692,9 +809,9 @@ window = {
 						}
 					}
 
-					# Buildings
+					# Buildings and raw goods share the market filter
 					edm_market_filter = {
-						visible = "[And(Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings')), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
+						visible = "[And(Or(Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings')), GetVariableSystem.HasValue('edm_tab', 'rgo')), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
 					}
 
 					scrollbox = {
@@ -714,6 +831,46 @@ window = {
 									max_update_rate = 4
 								}
 							}
+						}
+					}
+
+					# Raw goods
+					scrollbox = {
+						visible = "[GetVariableSystem.HasValue('edm_tab', 'rgo')]"
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+
+						blockoverride "scrollbox_content" {
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								ignoreinvisible = yes
+								spacing = 6
+								visible = "[GetPlayer.MakeScope.GetVariable('edm_ready').IsSet]"
+
+								text_single = {
+									visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_goods'))]"
+									text = "EDM_NO_GOODS"
+									default_format = "#low;italic"
+								}
+
+								# Two columns of goods, see edm_generated_categories.gui
+								edm_goods_list = {
+									max_update_rate = 4
+								}
+							}
+						}
+					}
+
+					button_regular = {
+						visible = "[GetVariableSystem.HasValue('edm_tab', 'rgo')]"
+						layoutpolicy_horizontal = expanding
+						text = "EDM_ALL_GOODS"
+						tooltipwidget = { BasicFunctionalTooltip = {} }
+						action_tooltip = {
+							click_type = left
+							click_mode = single
+							title = "EDM_ALL_GOODS_TT"
+							on_action = "[OpenLateralView('goods_production')]"
 						}
 					}
 				}
@@ -741,7 +898,7 @@ window = {
 	}
 
 	edm_market_menu = {
-		visible = "[And3(GetVariableSystem.Exists('edm_market_list'), Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings')), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
+		visible = "[And3(GetVariableSystem.Exists('edm_market_list'), Or(Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings')), GetVariableSystem.HasValue('edm_tab', 'rgo')), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
 		position = { 624 44 }
 		allow_outside = yes
 	}
@@ -828,10 +985,11 @@ window = {
 						click_type = left
 						click_mode = single
 						title = "EDM_TAB_RGO"
-						on_action = "[GetVariableSystem.Clear('edm_open')]"
-						on_action = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-						on_action = "[OpenLateralView('goods_production')]"
+						on_action = "[GetVariableSystem.Set('edm_tab', 'rgo')]"
 					}
+				}
+				blockoverride "edm_tab_selected" {
+					visible = "[GetVariableSystem.HasValue('edm_tab', 'rgo')]"
 				}
 				blockoverride "edm_tab_icon" {
 					texture = "gfx/interface/icons/flat_icons/raw_goods.dds"
@@ -959,6 +1117,19 @@ widget = {
 						# Some other buildings cost something every month too
 						visible = "[Or(BuildingType.IsProducing, Not(EqualTo_CFixedPoint(GetBuildingTypeProfitInLocation(BuildingType.Self, GetPlayer.MakeScope.GetVariableFromVariableMap('edm_best_place', BuildingType.MakeScope).GetLocation.Self), '(CFixedPoint)0')))]"
 					}
+				}
+			}
+		}
+
+		vbox = {
+			datamodel = "[GetPlayer.MakeScope.GetList('edm_goods_to_measure')]"
+
+			item = {
+				widget = {
+					size = { 1 1 }
+					datacontext = "[Scope.GetLocation.GetRawMaterial]"
+
+					edm_measured_goods = {}
 				}
 			}
 		}

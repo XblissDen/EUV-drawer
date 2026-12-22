@@ -1,0 +1,25 @@
+﻿# Scope of all triggers: location. They use scope:edm_country, scope:edm_type is the building type or the raw good.
+
+edm_can_build_here = {
+	can_build_building = scope:edm_type
+	NOT = {
+		any_buildings_in_location = {
+			building_type = scope:edm_type
+			owner = scope:edm_country
+			is_at_max_level = yes
+		}
+	}
+}
+
+edm_can_expand_goods_here = {
+	exists = raw_material
+	raw_material = scope:edm_type
+	is_full_expanded_rgo = no
+}
+
+edm_is_in_chosen_market = {
+	OR = {
+		scope:edm_country = { NOT = { has_variable = edm_market } }
+		market ?= scope:edm_chosen_market
+	}
+}

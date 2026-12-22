@@ -1,0 +1,67 @@
+﻿# The raw goods (RGO) tab. Works like the buildings, see edm_market_effects.txt: the maps edm_spot_*, edm_best_place,
+# edm_best_score and edm_no_place are shared, for goods the key is the good.
+#   edm_goods                     goods found in the own locations (of the chosen market)
+#   edm_goods_<method>            the same by the way they are gathered. The window can only turn a location into a good,
+#                                 so these lists hold one location for every good.
+#   edm_goods_to_measure          one location for every good that has several suitable ones
+
+edm_clear_goods = {
+	clear_variable_list = edm_goods
+	clear_variable_list = edm_goods_farming
+	clear_variable_list = edm_goods_mining
+	clear_variable_list = edm_goods_forestry
+	clear_variable_list = edm_goods_hunting
+	clear_variable_list = edm_goods_gathering
+	clear_variable_list = edm_goods_to_measure
+}
+
+# Uses scope:edm_country and scope:edm_chosen_market from edm_update_places
+edm_find_goods = {
+	every_owned_location = {
+		limit = {
+			exists = raw_material
+			edm_is_in_chosen_market = yes
+		}
+		save_scope_as = edm_listed_place
+		raw_material = { save_scope_as = edm_type }
+		scope:edm_country = {
+			if = {
+				limit = { NOT = { is_target_in_variable_list = { name = edm_goods target = scope:edm_type } } }
+				add_to_variable_list = { name = edm_goods target = scope:edm_type }
+				edm_list_goods = { method = farming }
+				edm_list_goods = { method = mining }
+				edm_list_goods = { method = forestry }
+				edm_list_goods = { method = hunting }
+				edm_list_goods = { method = gathering }
+				edm_find_goods_spots = yes
+			}
+		}
+	}
+}
+
+edm_list_goods = {
+	if = {
+		limit = { scope:edm_type = { goods_method = $method$ } }
+		add_to_variable_list = { name = edm_goods_$method$ target = scope:edm_listed_place }
+	}
+}
+
+edm_find_goods_spots = {
+	set_variable = { name = edm_spots value = 0 }
+	edm_find_spots_with = { suitable = edm_can_expand_goods_here peasants = 1 }
+	if = {
+		limit = { var:edm_spots = 0 }
+		edm_find_spots_with = { suitable = edm_can_expand_goods_here peasants = -1000000 }
+	}
+
+	# Every location with this good is fully expanded
+	if = {
+		limit = { var:edm_spots = 0 }
+		add_to_variable_map = { name = edm_no_place key = scope:edm_type value = yes }
+		add_to_variable_map = { name = edm_best_place key = scope:edm_type value = scope:edm_listed_place }
+	}
+	else_if = {
+		limit = { var:edm_spots > 1 }
+		add_to_variable_list = { name = edm_goods_to_measure target = scope:edm_listed_place }
+	}
+}

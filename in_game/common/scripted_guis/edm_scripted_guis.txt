@@ -17,7 +17,7 @@ edm_clear = {
 	}
 }
 
-# Market filter of the buildings tab
+# Market filter of the buildings and raw goods tabs
 edm_choose_market = {
 	scope = country
 	saved_scopes = { edm_new_market }
@@ -71,5 +71,6 @@ edm_measured = {
 	effect = {
 		remove_variable = edm_measuring
 		clear_variable_list = edm_to_measure
+		clear_variable_list = edm_goods_to_measure
 	}
 }
