@@ -1,0 +1,3 @@
+﻿gui/edm_drawer.gui = edm_drawer_window
+gui/edm_drawer.gui = edm_launcher_window
+gui/edm_drawer.gui = edm_keybind_handler

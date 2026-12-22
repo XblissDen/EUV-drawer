@@ -1,0 +1,14 @@
+{
+	"name": "Drawer: EU4-style Build Menu",
+	"id": "eu5_drawer",
+	"version": "0.3.0",
+	"game_id": "eu5",
+	"supported_game_version": "1.4.*",
+	"short_description": "Press B for one menu with buildings, armies, ships, diplomacy and more.",
+	"tags": [
+		"User Interface",
+		"Utilities"
+	],
+	"relationships": [],
+	"game_custom_data": {}
+}

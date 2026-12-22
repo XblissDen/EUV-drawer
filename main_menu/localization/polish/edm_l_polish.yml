@@ -1,0 +1,14 @@
+﻿l_polish:
+ # Copy of the English texts. To translate: remove this line, then edit the texts.
+ EDM_TITLE_BUILDINGS: "Buildings"
+ EDM_OTHER_BUILDINGS: "Other buildings"
+ EDM_PRICE_NOTE: "Prices are for your capital and differ between markets"
+ EDM_OPEN_TT: "Open the build menu"
+ EDM_TAB_ARMY: "Recruit an army"
+ EDM_TAB_NAVY: "Build ships"
+ EDM_TAB_DIPLOMACY: "Diplomatic actions"
+ EDM_TAB_BUILDINGS: "Buildings"
+ EDM_TAB_RGO: "Raw goods"
+ EDM_TAB_TOWNS: "Towns and cities"
+ EDM_TAB_RELIGION: "Religion"
+ EDM_TAB_AUTOMATION: "Automation"

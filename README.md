@@ -1,0 +1,31 @@
+# Drawer: EU4-style Build Menu (EU5)
+
+Press **B** for one menu with buildings, armies, ships, diplomacy and more, like in EU4.
+
+Works with any set of mods and in any playset position: it only adds its own files and replaces none of the game's.
+With units selected, B still reorganizes them. The key follows the game's "Reorganize units" binding.
+
+## Install
+
+Download this repository and put its folder into
+`Documents/Paradox Interactive/Europa Universalis V/mod/`, then enable the mod in the game's mod menu.
+
+## Development
+
+The repository root is the mod itself, so most files can be edited directly:
+
+- `in_game/gui/edm_drawer.gui` - the window, its tabs and the hotkey
+- `in_game/common/scripted_guis/` - actions the window runs
+- `main_menu/localization/` - texts; English and Russian are written by hand
+
+`tools/build.mjs` (needs Node.js and the game) generates the rest: the `edm_generated_*` files with the building
+categories, and copies of the English texts for untranslated languages. It also checks the mod for mistakes.
+
+- Check and regenerate: `node tools/build.mjs`
+- Same, then copy to the game's mod folder: `node tools/build.mjs --install`
+
+Run it after every game update. If Steam is not in the default folder, set `EU5_STEAM` to its `steamapps` folder.
+
+## License
+
+[MIT](LICENSE)

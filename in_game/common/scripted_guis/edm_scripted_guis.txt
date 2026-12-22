@@ -1,0 +1,15 @@
+﻿# Rebuilds the building lists when the menu opens, clears them when it closes (nothing is left in saves).
+edm_refresh = {
+	scope = country
+	effect = {
+		edm_clear_lists = yes
+		edm_fill_lists = yes
+	}
+}
+
+edm_clear = {
+	scope = country
+	effect = {
+		edm_clear_lists = yes
+	}
+}

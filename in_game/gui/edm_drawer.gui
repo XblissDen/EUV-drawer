@@ -1,0 +1,343 @@
+﻿# EU4-style build menu: the window, its tabs and the hotkey.
+# State lives in the GUI variable 'edm_open'. The window steps aside while a left panel is shown
+# (for example the "pick a location" panel) and comes back when that panel closes.
+
+types edm_types
+{
+	type edm_building_cell = widget {
+		size = { 52 72 }
+		datacontext = "[Scope.GetBuildingType]"
+
+		card_header_button_04 = {
+			size = { 100% 100% }
+
+			action_tooltip = {
+				click_type = left
+				click_mode = single
+				title = "BUILD_BUILDING_HEADER"
+				on_action = "[SelectLocationToBuildDefault(BuildingType.Self)]"
+				on_action = "[PlayAudioEffect('UI_action_building_build')]"
+			}
+
+			tooltipwidget = {
+				using = BuildingType_tooltip
+			}
+		}
+
+		icon = {
+			size = { 44 44 }
+			parentanchor = top|hcenter
+			position = { 0 5 }
+			alwaystransparent = yes
+			texture = "[GetBuildingIcon(BuildingType.Self)]"
+		}
+
+		# Prices depend on the market, so show the one for the capital
+		text_single = {
+			size = { 100% 18 }
+			parentanchor = bottom|hcenter
+			position = { 0 -4 }
+			alwaystransparent = yes
+			autoresize = no
+			align = center|nobaseline
+			fontsize = 14
+			raw_text = "[GetBuildOrExpandBuildingCost(BuildingType.Self, GetPlayer.GetCapital.Self)|0]@gold!"
+		}
+
+		# EU4-style red tint: cannot be built right now
+		icon = {
+			visible = "[Not(BuildingType.CanBuild)]"
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = color_red_texture
+			alpha = 0.35
+		}
+	}
+
+	type edm_tab_button = card_header_button_04 {
+		size = { 44 44 }
+		tooltipwidget = { BasicFunctionalTooltip = {} }
+
+		background = {
+			using = color_dark_blue_texture
+		}
+
+		block "edm_tab_action" {}
+
+		icon = {
+			size = { 28 28 }
+			parentanchor = center
+			alwaystransparent = yes
+			block "edm_tab_icon" {}
+		}
+	}
+}
+
+window = {
+	name = "edm_drawer_window"
+	using = lateralview_left_setup
+	movable = no
+	visible = "[And3(GetPlayer.IsValid, GetVariableSystem.Exists('edm_open'), Not(LeftView.IsShown))]"
+
+	vbox = {
+		using = lateralview_margins
+
+		widget = {
+			using = layoutpolicy_expanding
+			alwaystransparent = no
+			filter_mouse = all
+			using = bg_lateralview
+
+			vbox = {
+				using = layoutpolicy_expanding
+
+				window_header_alt = {
+					blockoverride "header_text" {
+						text = "EDM_TITLE_BUILDINGS"
+					}
+					blockoverride "window_header_alt_color_texture" {
+						using = color_production_texture
+					}
+				}
+
+				vbox = {
+					using = layoutpolicy_expanding
+					margin = { 8 6 }
+
+					scrollbox = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+
+						blockoverride "scrollbox_content" {
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								ignoreinvisible = yes
+								spacing = 6
+								visible = "[GetPlayer.MakeScope.GetVariable('edm_ready').IsSet]"
+
+								text_single = {
+									text = "EDM_PRICE_NOTE"
+									default_format = "#low;italic"
+								}
+
+								# One section per building category, see edm_generated_categories.gui
+								edm_category_list = {}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Close button (Esc works too)
+	widget = {
+		size = { 100% 40 }
+
+		widget = {
+			parentanchor = right
+			size = { 40 40 }
+
+			ui_direction_button_holder_right = {}
+
+			button_close_alt = {
+				blockoverride "close_on_action" {
+					on_action = "[GetVariableSystem.Clear('edm_open')]"
+					on_action = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+			}
+		}
+	}
+
+	# Tabs along the right edge, like in EU4
+	widget = {
+		position = { 572 44 }
+		size = { 44 380 }
+		allow_outside = yes
+
+		vbox = {
+			spacing = 4
+			edm_tab_button = {
+				blockoverride "edm_tab_action" {
+					action_tooltip = {
+						click_type = left
+						click_mode = single
+						title = "EDM_TAB_ARMY"
+						on_action = "[GetVariableSystem.Clear('edm_open')]"
+						on_action = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = hiring | unit_type = army')]"
+					}
+				}
+				blockoverride "edm_tab_icon" {
+					texture = "gfx/interface/icons/flat_icons/tabicons/military.dds"
+				}
+			}
+
+			edm_tab_button = {
+				blockoverride "edm_tab_action" {
+					action_tooltip = {
+						click_type = left
+						click_mode = single
+						title = "EDM_TAB_NAVY"
+						on_action = "[GetVariableSystem.Clear('edm_open')]"
+						on_action = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = hiring | unit_type = navy')]"
+					}
+				}
+				blockoverride "edm_tab_icon" {
+					texture = "gfx/interface/icons/flat_icons/ship_flat.dds"
+					using = color_new_gold
+				}
+			}
+
+			edm_tab_button = {
+				blockoverride "edm_tab_action" {
+					action_tooltip = {
+						click_type = left
+						click_mode = single
+						title = "EDM_TAB_DIPLOMACY"
+						on_action = "[GetVariableSystem.Clear('edm_open')]"
+						on_action = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						on_action = "[OpenLateralView('diplomacy_macrobuilder')]"
+					}
+				}
+				blockoverride "edm_tab_icon" {
+					texture = "gfx/interface/icons/flat_icons/tabicons/diplomacy.dds"
+				}
+			}
+
+			edm_tab_button = {
+				blockoverride "edm_tab_action" {
+					action_tooltip = {
+						click_type = left
+						click_mode = single
+						title = "EDM_TAB_BUILDINGS"
+					}
+				}
+				blockoverride "edm_tab_icon" {
+					texture = "gfx/interface/icons/flat_icons/tabicons/production.dds"
+				}
+			}
+
+			edm_tab_button = {
+				blockoverride "edm_tab_action" {
+					action_tooltip = {
+						click_type = left
+						click_mode = single
+						title = "EDM_TAB_RGO"
+						on_action = "[GetVariableSystem.Clear('edm_open')]"
+						on_action = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						on_action = "[OpenLateralView('goods_production')]"
+					}
+				}
+				blockoverride "edm_tab_icon" {
+					texture = "gfx/interface/icons/flat_icons/raw_goods.dds"
+				}
+			}
+
+			edm_tab_button = {
+				blockoverride "edm_tab_action" {
+					action_tooltip = {
+						click_type = left
+						click_mode = single
+						title = "EDM_TAB_TOWNS"
+						on_action = "[GetVariableSystem.Clear('edm_open')]"
+						on_action = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						on_action = "[OpenLateralView('town_rights')]"
+					}
+				}
+				blockoverride "edm_tab_icon" {
+					texture = "gfx/interface/icons/flat_icons/building_default.dds"
+				}
+			}
+
+			edm_tab_button = {
+				blockoverride "edm_tab_action" {
+					action_tooltip = {
+						click_type = left
+						click_mode = single
+						title = "EDM_TAB_RELIGION"
+						on_action = "[GetVariableSystem.Clear('edm_open')]"
+						on_action = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						on_action = "[OpenLateralView('country_religion')]"
+					}
+				}
+				blockoverride "edm_tab_icon" {
+					texture = "gfx/interface/icons/flat_icons/religion_primary.dds"
+				}
+			}
+
+			edm_tab_button = {
+				blockoverride "edm_tab_action" {
+					action_tooltip = {
+						click_type = left
+						click_mode = single
+						title = "EDM_TAB_AUTOMATION"
+						on_action = "[GetVariableSystem.Clear('edm_open')]"
+						on_action = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						on_action = "[OpenLateralView('automation')]"
+					}
+				}
+				blockoverride "edm_tab_icon" {
+					texture = "gfx/interface/buttons/flats/automation_cog.dds"
+					using = color_new_gold
+				}
+			}
+		}
+	}
+}
+
+# Small button at the left edge: opens the menu without the hotkey
+window = {
+	name = "edm_launcher_window"
+	layer = lateralview
+	parentanchor = left|top
+	position = { 4 140 }
+	size = { 44 44 }
+	movable = no
+	visible = "[And3(GetPlayer.IsValid, Not(GetVariableSystem.Exists('edm_open')), Not(LeftView.IsShown))]"
+
+	edm_tab_button = {
+		blockoverride "edm_tab_action" {
+			action_tooltip = {
+				click_type = left
+				click_mode = single
+				title = "EDM_OPEN_TT"
+				on_action = "[GetVariableSystem.Set('edm_open', 'yes')]"
+				on_action = "[GetScriptedGui('edm_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+		}
+		blockoverride "edm_tab_icon" {
+			texture = "gfx/interface/icons/flat_icons/tabicons/production.dds"
+		}
+	}
+}
+
+# Hotkey. Reuses the game's own "reorg_units" action (B by default) instead of adding a new one: new actions
+# need a full copy of default.profile, which breaks every other mod that ships that file.
+# With units selected both buttons are hidden, so B reorganizes units as usual.
+# At most one of the two buttons is visible at a time.
+widget = {
+	name = "edm_keybind_handler"
+	size = { 0 0 }
+	visible = "[GetPlayer.IsValid]"
+
+	# Menu is not on screen: close whatever left panel is open and show the menu
+	button = {
+		visible = "[And(Not(HasAnyUnitsSelected), Or(Not(GetVariableSystem.Exists('edm_open')), LeftView.IsShown))]"
+		input_action = "reorg_units"
+		on_input_action_shortcut = "[LeftView.Close]"
+		on_input_action_shortcut = "[GetVariableSystem.Set('edm_open', 'yes')]"
+		on_input_action_shortcut = "[GetScriptedGui('edm_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		tooltip_enabled = no
+	}
+
+	# Menu is on screen: hide it
+	button = {
+		visible = "[And3(Not(HasAnyUnitsSelected), GetVariableSystem.Exists('edm_open'), Not(LeftView.IsShown))]"
+		input_action = "reorg_units"
+		on_input_action_shortcut = "[GetVariableSystem.Clear('edm_open')]"
+		on_input_action_shortcut = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		tooltip_enabled = no
+	}
+}
