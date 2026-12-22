@@ -2,777 +2,862 @@
 
 types edm_generated_types
 {
-	type edm_category_list = vbox {
+	type edm_category_list = hbox {
 		layoutpolicy_horizontal = expanding
-		ignoreinvisible = yes
 		spacing = 6
 
 		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_trade_category')))]"
-			using = bg_paper_card
+			layoutpolicy_vertical = expanding
+			minimumsize = { 267 -1 }
+			maximumsize = { 267 -1 }
+			ignoreinvisible = yes
+			spacing = 4
 
-			widget = {
+			vbox = {
 				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_trade_category')))]"
+				using = bg_paper_card
 
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 26 }
+					using = bg_card_header_01
 
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/trade_category.dds"
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/trade_category.dds"
+						}
+
+						text_single = {
+							text = "trade_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
 					}
+				}
 
-					text_single = {
-						text = "trade_category"
-						align = nobaseline
-						default_format = "#subtle_name"
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_trade_category')]"
+
+						item = {
+							edm_building_cell = {}
+						}
 					}
-
-					expand = {}
 				}
 			}
 
 			vbox = {
 				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_government_category')))]"
+				using = bg_paper_card
 
-				fixedgridbox = {
+				widget = {
 					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_trade_category')]"
+					size = { -1 26 }
+					using = bg_card_header_01
 
-					item = {
-						edm_building_cell = {}
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/government_category.dds"
+						}
+
+						text_single = {
+							text = "government_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_government_category')]"
+
+						item = {
+							edm_building_cell = {}
+						}
 					}
 				}
 			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_infrastructure_category')))]"
+				using = bg_paper_card
+
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 26 }
+					using = bg_card_header_01
+
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/infrastructure_category.dds"
+						}
+
+						text_single = {
+							text = "infrastructure_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_infrastructure_category')]"
+
+						item = {
+							edm_building_cell = {}
+						}
+					}
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_military_category')))]"
+				using = bg_paper_card
+
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 26 }
+					using = bg_card_header_01
+
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/military_category.dds"
+						}
+
+						text_single = {
+							text = "military_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_military_category')]"
+
+						item = {
+							edm_building_cell = {}
+						}
+					}
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_naval_category')))]"
+				using = bg_paper_card
+
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 26 }
+					using = bg_card_header_01
+
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/naval_category.dds"
+						}
+
+						text_single = {
+							text = "naval_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_naval_category')]"
+
+						item = {
+							edm_building_cell = {}
+						}
+					}
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_defense_category')))]"
+				using = bg_paper_card
+
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 26 }
+					using = bg_card_header_01
+
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/defense_category.dds"
+						}
+
+						text_single = {
+							text = "defense_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_defense_category')]"
+
+						item = {
+							edm_building_cell = {}
+						}
+					}
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_weapons_industry_category')))]"
+				using = bg_paper_card
+
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 26 }
+					using = bg_card_header_01
+
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/weapons_industry_category.dds"
+						}
+
+						text_single = {
+							text = "weapons_industry_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_weapons_industry_category')]"
+
+						item = {
+							edm_building_cell = {}
+						}
+					}
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_basic_industry_category')))]"
+				using = bg_paper_card
+
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 26 }
+					using = bg_card_header_01
+
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/basic_industry_category.dds"
+						}
+
+						text_single = {
+							text = "basic_industry_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_basic_industry_category')]"
+
+						item = {
+							edm_building_cell = {}
+						}
+					}
+				}
+			}
+
+			expand = {}
 		}
 
 		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_government_category')))]"
-			using = bg_paper_card
+			layoutpolicy_vertical = expanding
+			minimumsize = { 267 -1 }
+			maximumsize = { 267 -1 }
+			ignoreinvisible = yes
+			spacing = 4
 
-			widget = {
+			vbox = {
 				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_village_category')))]"
+				using = bg_paper_card
 
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 26 }
+					using = bg_card_header_01
 
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/government_category.dds"
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/village_category.dds"
+						}
+
+						text_single = {
+							text = "village_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
 					}
+				}
 
-					text_single = {
-						text = "government_category"
-						align = nobaseline
-						default_format = "#subtle_name"
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_village_category')]"
+
+						item = {
+							edm_building_cell = {}
+						}
 					}
-
-					expand = {}
 				}
 			}
 
 			vbox = {
 				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_rgo_building_category')))]"
+				using = bg_paper_card
 
-				fixedgridbox = {
+				widget = {
 					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_government_category')]"
+					size = { -1 26 }
+					using = bg_card_header_01
 
-					item = {
-						edm_building_cell = {}
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/rgo_building_category.dds"
+						}
+
+						text_single = {
+							text = "rgo_building_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
 					}
 				}
-			}
-		}
 
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_infrastructure_category')))]"
-			using = bg_paper_card
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
 
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_rgo_building_category')]"
 
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
-
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/infrastructure_category.dds"
+						item = {
+							edm_building_cell = {}
+						}
 					}
-
-					text_single = {
-						text = "infrastructure_category"
-						align = nobaseline
-						default_format = "#subtle_name"
-					}
-
-					expand = {}
 				}
 			}
 
 			vbox = {
 				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_rgo_enhancement_category')))]"
+				using = bg_paper_card
 
-				fixedgridbox = {
+				widget = {
 					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_infrastructure_category')]"
+					size = { -1 26 }
+					using = bg_card_header_01
 
-					item = {
-						edm_building_cell = {}
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/rgo_enhancement_category.dds"
+						}
+
+						text_single = {
+							text = "rgo_enhancement_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
 					}
 				}
-			}
-		}
 
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_village_category')))]"
-			using = bg_paper_card
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
 
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_rgo_enhancement_category')]"
 
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
-
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/village_category.dds"
+						item = {
+							edm_building_cell = {}
+						}
 					}
-
-					text_single = {
-						text = "village_category"
-						align = nobaseline
-						default_format = "#subtle_name"
-					}
-
-					expand = {}
 				}
 			}
 
 			vbox = {
 				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_consumer_goods_category')))]"
+				using = bg_paper_card
 
-				fixedgridbox = {
+				widget = {
 					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_village_category')]"
+					size = { -1 26 }
+					using = bg_card_header_01
 
-					item = {
-						edm_building_cell = {}
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/consumer_goods_category.dds"
+						}
+
+						text_single = {
+							text = "consumer_goods_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
 					}
 				}
-			}
-		}
 
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_rgo_building_category')))]"
-			using = bg_paper_card
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
 
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_consumer_goods_category')]"
 
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
-
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/rgo_building_category.dds"
+						item = {
+							edm_building_cell = {}
+						}
 					}
-
-					text_single = {
-						text = "rgo_building_category"
-						align = nobaseline
-						default_format = "#subtle_name"
-					}
-
-					expand = {}
 				}
 			}
 
 			vbox = {
 				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_religious_category')))]"
+				using = bg_paper_card
 
-				fixedgridbox = {
+				widget = {
 					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_rgo_building_category')]"
+					size = { -1 26 }
+					using = bg_card_header_01
 
-					item = {
-						edm_building_cell = {}
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/religious_category.dds"
+						}
+
+						text_single = {
+							text = "religious_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
 					}
 				}
-			}
-		}
 
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_rgo_enhancement_category')))]"
-			using = bg_paper_card
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
 
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_religious_category')]"
 
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
-
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/rgo_enhancement_category.dds"
+						item = {
+							edm_building_cell = {}
+						}
 					}
-
-					text_single = {
-						text = "rgo_enhancement_category"
-						align = nobaseline
-						default_format = "#subtle_name"
-					}
-
-					expand = {}
 				}
 			}
 
 			vbox = {
 				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_cultural_category')))]"
+				using = bg_paper_card
 
-				fixedgridbox = {
+				widget = {
 					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_rgo_enhancement_category')]"
+					size = { -1 26 }
+					using = bg_card_header_01
 
-					item = {
-						edm_building_cell = {}
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/cultural_category.dds"
+						}
+
+						text_single = {
+							text = "cultural_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
 					}
 				}
-			}
-		}
 
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_basic_industry_category')))]"
-			using = bg_paper_card
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
 
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_cultural_category')]"
 
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
-
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/basic_industry_category.dds"
+						item = {
+							edm_building_cell = {}
+						}
 					}
-
-					text_single = {
-						text = "basic_industry_category"
-						align = nobaseline
-						default_format = "#subtle_name"
-					}
-
-					expand = {}
 				}
 			}
 
 			vbox = {
 				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_colonial_category')))]"
+				using = bg_paper_card
 
-				fixedgridbox = {
+				widget = {
 					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_basic_industry_category')]"
+					size = { -1 26 }
+					using = bg_card_header_01
 
-					item = {
-						edm_building_cell = {}
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/colonial_category.dds"
+						}
+
+						text_single = {
+							text = "colonial_category"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
 					}
 				}
-			}
-		}
 
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_weapons_industry_category')))]"
-			using = bg_paper_card
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
 
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_colonial_category')]"
 
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
-
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/weapons_industry_category.dds"
+						item = {
+							edm_building_cell = {}
+						}
 					}
-
-					text_single = {
-						text = "weapons_industry_category"
-						align = nobaseline
-						default_format = "#subtle_name"
-					}
-
-					expand = {}
 				}
 			}
 
 			vbox = {
 				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
+				visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_other')))]"
+				using = bg_paper_card
 
-				fixedgridbox = {
+				widget = {
 					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_weapons_industry_category')]"
+					size = { -1 26 }
+					using = bg_card_header_01
 
-					item = {
-						edm_building_cell = {}
+					hbox = {
+						margin = { 6 0 }
+						spacing = 4
+
+						icon = {
+							size = { 22 22 }
+							texture = "gfx/interface/icons/building_categories/_default.dds"
+						}
+
+						text_single = {
+							text = "EDM_OTHER_BUILDINGS"
+							size = { 228 22 }
+							autoresize = no
+							align = left|nobaseline
+							fontsize = 15
+							fontsize_min = 11
+							default_format = "#subtle_name"
+						}
+
+						expand = {}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 6 4 }
+
+					fixedgridbox = {
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						datamodel_wrap = 5
+						addcolumn = 51
+						addrow = 63
+						datamodel = "[GetPlayer.MakeScope.GetList('edm_other')]"
+
+						item = {
+							edm_building_cell = {}
+						}
 					}
 				}
 			}
+
+			expand = {}
 		}
 
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_consumer_goods_category')))]"
-			using = bg_paper_card
-
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
-
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
-
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/consumer_goods_category.dds"
-					}
-
-					text_single = {
-						text = "consumer_goods_category"
-						align = nobaseline
-						default_format = "#subtle_name"
-					}
-
-					expand = {}
-				}
-			}
-
-			vbox = {
-				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
-
-				fixedgridbox = {
-					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_consumer_goods_category')]"
-
-					item = {
-						edm_building_cell = {}
-					}
-				}
-			}
-		}
-
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_military_category')))]"
-			using = bg_paper_card
-
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
-
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
-
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/military_category.dds"
-					}
-
-					text_single = {
-						text = "military_category"
-						align = nobaseline
-						default_format = "#subtle_name"
-					}
-
-					expand = {}
-				}
-			}
-
-			vbox = {
-				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
-
-				fixedgridbox = {
-					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_military_category')]"
-
-					item = {
-						edm_building_cell = {}
-					}
-				}
-			}
-		}
-
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_naval_category')))]"
-			using = bg_paper_card
-
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
-
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
-
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/naval_category.dds"
-					}
-
-					text_single = {
-						text = "naval_category"
-						align = nobaseline
-						default_format = "#subtle_name"
-					}
-
-					expand = {}
-				}
-			}
-
-			vbox = {
-				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
-
-				fixedgridbox = {
-					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_naval_category')]"
-
-					item = {
-						edm_building_cell = {}
-					}
-				}
-			}
-		}
-
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_defense_category')))]"
-			using = bg_paper_card
-
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
-
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
-
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/defense_category.dds"
-					}
-
-					text_single = {
-						text = "defense_category"
-						align = nobaseline
-						default_format = "#subtle_name"
-					}
-
-					expand = {}
-				}
-			}
-
-			vbox = {
-				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
-
-				fixedgridbox = {
-					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_defense_category')]"
-
-					item = {
-						edm_building_cell = {}
-					}
-				}
-			}
-		}
-
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_religious_category')))]"
-			using = bg_paper_card
-
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
-
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
-
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/religious_category.dds"
-					}
-
-					text_single = {
-						text = "religious_category"
-						align = nobaseline
-						default_format = "#subtle_name"
-					}
-
-					expand = {}
-				}
-			}
-
-			vbox = {
-				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
-
-				fixedgridbox = {
-					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_religious_category')]"
-
-					item = {
-						edm_building_cell = {}
-					}
-				}
-			}
-		}
-
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_cultural_category')))]"
-			using = bg_paper_card
-
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
-
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
-
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/cultural_category.dds"
-					}
-
-					text_single = {
-						text = "cultural_category"
-						align = nobaseline
-						default_format = "#subtle_name"
-					}
-
-					expand = {}
-				}
-			}
-
-			vbox = {
-				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
-
-				fixedgridbox = {
-					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_cultural_category')]"
-
-					item = {
-						edm_building_cell = {}
-					}
-				}
-			}
-		}
-
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_colonial_category')))]"
-			using = bg_paper_card
-
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
-
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
-
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/colonial_category.dds"
-					}
-
-					text_single = {
-						text = "colonial_category"
-						align = nobaseline
-						default_format = "#subtle_name"
-					}
-
-					expand = {}
-				}
-			}
-
-			vbox = {
-				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
-
-				fixedgridbox = {
-					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_colonial_category')]"
-
-					item = {
-						edm_building_cell = {}
-					}
-				}
-			}
-		}
-
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_other')))]"
-			using = bg_paper_card
-
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { -1 32 }
-				using = bg_card_header_01
-
-				hbox = {
-					margin = { 10 0 }
-					spacing = 5
-
-					icon = {
-						size = { 30 30 }
-						texture = "gfx/interface/icons/building_categories/_default.dds"
-					}
-
-					text_single = {
-						text = "EDM_OTHER_BUILDINGS"
-						align = nobaseline
-						default_format = "#subtle_name"
-					}
-
-					expand = {}
-				}
-			}
-
-			vbox = {
-				layoutpolicy_horizontal = expanding
-				margin = { 5 6 }
-
-				fixedgridbox = {
-					layoutpolicy_horizontal = expanding
-					flipdirection = yes
-					datamodel_wrap = 9
-					addcolumn = 56
-					addrow = 76
-					datamodel = "[GetPlayer.MakeScope.GetList('edm_other')]"
-
-					item = {
-						edm_building_cell = {}
-					}
-				}
-			}
-		}
+		expand = {}
 	}
 }

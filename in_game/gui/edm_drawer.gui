@@ -5,7 +5,7 @@
 types edm_types
 {
 	type edm_building_cell = widget {
-		size = { 52 72 }
+		size = { 48 60 }
 		datacontext = "[Scope.GetBuildingType]"
 
 		card_header_button_04 = {
@@ -25,22 +25,22 @@ types edm_types
 		}
 
 		icon = {
-			size = { 44 44 }
+			size = { 38 38 }
 			parentanchor = top|hcenter
-			position = { 0 5 }
+			position = { 0 4 }
 			alwaystransparent = yes
 			texture = "[GetBuildingIcon(BuildingType.Self)]"
 		}
 
 		# Prices depend on the market, so show the one for the capital
 		text_single = {
-			size = { 100% 18 }
+			size = { 100% 16 }
 			parentanchor = bottom|hcenter
-			position = { 0 -4 }
+			position = { 0 -2 }
 			alwaystransparent = yes
 			autoresize = no
 			align = center|nobaseline
-			fontsize = 14
+			fontsize = 13
 			raw_text = "[GetBuildOrExpandBuildingCost(BuildingType.Self, GetPlayer.GetCapital.Self)|0]@gold!"
 		}
 
@@ -344,7 +344,7 @@ window = {
 									default_format = "#low;italic"
 								}
 
-								# One section per building category, see edm_generated_categories.gui
+								# Two columns of building categories, see edm_generated_categories.gui
 								edm_category_list = {}
 							}
 						}
