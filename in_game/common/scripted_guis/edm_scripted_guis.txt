@@ -305,6 +305,39 @@ edm_send_culture = {
 	}
 }
 
+# Red exclamation mark on the provinces tab: is there a province that needs this and nobody works on it?
+edm_needed_recover = {
+	scope = country
+	is_shown = {
+		has_variable_list = edm_provinces_recover
+		any_in_list = {
+			variable = edm_provinces_recover
+			save_temporary_scope_as = edm_listed_province
+			root = {
+				NOT = {
+					any_cabinet = { edm_works_on_recover = yes }
+				}
+			}
+		}
+	}
+}
+
+edm_needed_integrate = {
+	scope = country
+	is_shown = {
+		has_variable_list = edm_provinces_integrate
+		any_in_list = {
+			variable = edm_provinces_integrate
+			save_temporary_scope_as = edm_listed_province
+			root = {
+				NOT = {
+					any_cabinet = { edm_works_on_integrate = yes }
+				}
+			}
+		}
+	}
+}
+
 # The country whose diplomatic actions are shown
 edm_pick_country = {
 	scope = country

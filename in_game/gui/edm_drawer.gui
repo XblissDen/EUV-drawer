@@ -762,6 +762,17 @@ types edm_types
 			using = color_red_texture
 			alpha = 0.35
 		}
+
+		# Red exclamation mark: something here waits for the player
+		icon = {
+			block "edm_choice_button_needed" { visible = no }
+			size = { 22 22 }
+			parentanchor = top|right
+			position = { -4 4 }
+			alwaystransparent = yes
+			using = warning_icon_texture
+			using = bg_circle
+		}
 	}
 
 	# A list with one value: provinces for a cabinet action, countries of a group
@@ -2073,6 +2084,7 @@ window = {
 					# Provinces: choose a cabinet action, then a province
 					hbox = {
 						visible = "[GetVariableSystem.HasValue('edm_tab', 'provinces')]"
+						max_update_rate = 4
 						spacing = 4
 
 						edm_choice_button = {
@@ -2131,6 +2143,9 @@ window = {
 							blockoverride "edm_choice_button_icon" {
 								texture = "gfx/interface/icons/cabinet_actions/recovery_effort.dds"
 							}
+							blockoverride "edm_choice_button_needed" {
+								visible = "[GetScriptedGui('edm_needed_recover').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+							}
 							blockoverride "edm_choice_button_chosen" {
 								visible = "[GetVariableSystem.HasValue('edm_province_action', 'recover')]"
 							}
@@ -2151,6 +2166,9 @@ window = {
 							}
 							blockoverride "edm_choice_button_icon" {
 								texture = "gfx/interface/icons/cabinet_actions/integrate_province.dds"
+							}
+							blockoverride "edm_choice_button_needed" {
+								visible = "[GetScriptedGui('edm_needed_integrate').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 							}
 							blockoverride "edm_choice_button_chosen" {
 								visible = "[GetVariableSystem.HasValue('edm_province_action', 'integrate')]"
