@@ -1,4 +1,4 @@
-# EU4-style Quick Menu (EU5)
+# Quick Menu (EU4-style Macrobuilder) for EU5
 
 Press **B** for one menu with buildings, raw goods, armies, ships, towns and provinces, like in EU4.
 
