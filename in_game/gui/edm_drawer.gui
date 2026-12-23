@@ -2886,25 +2886,6 @@ window = {
 				}
 			}
 
-			# Work in progress: the page exists (edm_tab = diplomacy), but nothing leads to it. To open it again, give this
-			# button the action and the selected frame of the other tabs and call edm_find_countries in edm_refresh.
-			edm_tab_button = {
-				enabled = no
-				blockoverride "edm_tab_action" {
-					action_tooltip = {
-						click_type = left
-						click_mode = single
-						enabled = no
-						title = "EDM_TAB_DIPLOMACY"
-						description = "EDM_WIP"
-					}
-				}
-				blockoverride "edm_tab_icon" {
-					texture = "gfx/interface/icons/flat_icons/tabicons/diplomacy.dds"
-					alpha = 0.35
-				}
-			}
-
 			edm_tab_button = {
 				blockoverride "edm_tab_action" {
 					action_tooltip = {
@@ -2970,6 +2951,25 @@ window = {
 				}
 				blockoverride "edm_tab_icon" {
 					texture = "gfx/interface/icons/flat_icons/tabicons/government.dds"
+				}
+			}
+
+			# Work in progress: the page exists (edm_tab = diplomacy), but nothing leads to it. To open it again, give this
+			# button the action and the selected frame of the other tabs and call edm_find_countries in edm_refresh.
+			edm_tab_button = {
+				enabled = no
+				blockoverride "edm_tab_action" {
+					action_tooltip = {
+						click_type = left
+						click_mode = single
+						enabled = no
+						title = "EDM_TAB_DIPLOMACY"
+						description = "EDM_WIP"
+					}
+				}
+				blockoverride "edm_tab_icon" {
+					texture = "gfx/interface/icons/flat_icons/tabicons/diplomacy.dds"
+					alpha = 0.35
 				}
 			}
 		}
