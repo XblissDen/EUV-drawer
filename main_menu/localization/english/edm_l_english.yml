@@ -9,7 +9,6 @@
  EDM_TAB_RGO: "Raw goods"
  EDM_TAB_TOWNS: "Towns and cities"
  EDM_TAB_RELIGION: "Religion"
- EDM_TAB_AUTOMATION: "Automation"
  EDM_RECRUIT_UNIT: "Recruit [SubUnitType.GetNameWithNoTooltip]"
  EDM_ARMY_SIZE: "Army: [Player.GetTotalStrength|Y] / [Player.GetDoubleModifierValue('expected_army_size', 'expected_army_size_modifier')] expected"
  EDM_NAVY_SIZE: "Ships: [Player.GetTotalShips|Y] / [Player.GetExpectedNavySize|0] expected"

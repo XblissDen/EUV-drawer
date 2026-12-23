@@ -9,7 +9,6 @@
  EDM_TAB_RGO: "Добыча сырья"
  EDM_TAB_TOWNS: "Города и урбанизация"
  EDM_TAB_RELIGION: "Религия"
- EDM_TAB_AUTOMATION: "Автоматизация"
  EDM_RECRUIT_UNIT: "Нанять: [SubUnitType.GetNameWithNoTooltip]"
  EDM_ARMY_SIZE: "Армия: [Player.GetTotalStrength|Y], ожидаемый размер [Player.GetDoubleModifierValue('expected_army_size', 'expected_army_size_modifier')]"
  EDM_NAVY_SIZE: "Корабли: [Player.GetTotalShips|Y], ожидаемый размер [Player.GetExpectedNavySize|0]"

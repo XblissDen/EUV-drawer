@@ -542,6 +542,14 @@ types edm_types
 		}
 	}
 
+	# Buttons below the lists, they open the game's own panels
+	type edm_bottom_button = button_regular {
+		layoutpolicy_horizontal = expanding
+		size = { -1 42 }
+		fontsize = 17
+		tooltipwidget = { BasicFunctionalTooltip = {} }
+	}
+
 	type edm_unit_row = widget {
 		size = { 530 50 }
 		datacontext = "[Scope.GetUnitType]"
@@ -699,17 +707,13 @@ types edm_types
 			layoutpolicy_horizontal = expanding
 			spacing = 6
 
-			button_regular = {
-				layoutpolicy_horizontal = expanding
+			edm_bottom_button = {
 				text = "EDM_ALL_UNITS"
-				tooltipwidget = { BasicFunctionalTooltip = {} }
 				block "edm_units_open_all" {}
 			}
 
-			button_regular = {
-				layoutpolicy_horizontal = expanding
+			edm_bottom_button = {
 				text = "EDM_MERCENARIES"
-				tooltipwidget = { BasicFunctionalTooltip = {} }
 				block "edm_units_open_mercenaries" {}
 			}
 		}
@@ -861,11 +865,9 @@ window = {
 						}
 					}
 
-					button_regular = {
+					edm_bottom_button = {
 						visible = "[GetVariableSystem.HasValue('edm_tab', 'rgo')]"
-						layoutpolicy_horizontal = expanding
 						text = "EDM_ALL_GOODS"
-						tooltipwidget = { BasicFunctionalTooltip = {} }
 						action_tooltip = {
 							click_type = left
 							click_mode = single
@@ -906,7 +908,7 @@ window = {
 	# Tabs along the right edge, like in EU4
 	widget = {
 		position = { 572 44 }
-		size = { 44 380 }
+		size = { 44 332 }
 		allow_outside = yes
 
 		vbox = {
@@ -1025,23 +1027,6 @@ window = {
 				}
 				blockoverride "edm_tab_icon" {
 					texture = "gfx/interface/icons/flat_icons/religion_primary.dds"
-				}
-			}
-
-			edm_tab_button = {
-				blockoverride "edm_tab_action" {
-					action_tooltip = {
-						click_type = left
-						click_mode = single
-						title = "EDM_TAB_AUTOMATION"
-						on_action = "[GetVariableSystem.Clear('edm_open')]"
-						on_action = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-						on_action = "[OpenLateralView('automation')]"
-					}
-				}
-				blockoverride "edm_tab_icon" {
-					texture = "gfx/interface/buttons/flats/automation_cog.dds"
-					using = color_new_gold
 				}
 			}
 		}
