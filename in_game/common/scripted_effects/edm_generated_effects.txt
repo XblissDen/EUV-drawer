@@ -10083,6 +10083,26 @@ edm_fill_lists = {
 	set_variable = { name = edm_ready value = yes }
 }
 
+# Scope: country, see edm_market_effects.txt
+edm_sort_buildings = {
+	edm_sort_list = { list = edm_trade_category }
+	edm_sort_list = { list = edm_government_category }
+	edm_sort_list = { list = edm_infrastructure_category }
+	edm_sort_list = { list = edm_military_category }
+	edm_sort_list = { list = edm_naval_category }
+	edm_sort_list = { list = edm_defense_category }
+	edm_sort_list = { list = edm_weapons_industry_category }
+	edm_sort_list = { list = edm_basic_industry_category }
+	edm_sort_list = { list = edm_village_category }
+	edm_sort_list = { list = edm_rgo_building_category }
+	edm_sort_list = { list = edm_rgo_enhancement_category }
+	edm_sort_list = { list = edm_consumer_goods_category }
+	edm_sort_list = { list = edm_religious_category }
+	edm_sort_list = { list = edm_cultural_category }
+	edm_sort_list = { list = edm_colonial_category }
+	edm_sort_list = { list = edm_other }
+}
+
 # d009_across_the_pillars: runs only with this DLC. Without it the game notes unknown names in error.log when it loads this file, which
 # is harmless. Kept in effects of its own so that nothing else can be affected.
 edm_add_d009_across_the_pillars = {

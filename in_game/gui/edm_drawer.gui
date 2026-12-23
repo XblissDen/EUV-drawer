@@ -3034,6 +3034,19 @@ widget = {
 			}
 		}
 
+		# The market was changed meanwhile: start over, now that the lists below are empty
+		widget = {
+			size = { 0 0 }
+			visible_at_creation = no
+			visible = "[And(GetPlayer.MakeScope.GetVariable('edm_measure_again').IsSet, Not(GetPlayer.MakeScope.GetVariable('edm_measuring').IsSet))]"
+
+			state = {
+				name = _show
+				duration = 0.1
+				on_finish = "[GetScriptedGui('edm_measure_again').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+		}
+
 		vbox = {
 			datamodel = "[GetPlayer.MakeScope.GetList('edm_to_measure')]"
 

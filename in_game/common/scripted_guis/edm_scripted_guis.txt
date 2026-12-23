@@ -1,10 +1,11 @@
-﻿# Rebuilds the lists when the menu opens, clears them when it closes. Only the chosen market is left in saves.
+﻿# Rebuilds the lists when the menu opens, clears them when it closes. Only the chosen market and the last known incomes
+# (edm_last_score) are left in saves.
 edm_refresh = {
 	scope = country
 	effect = {
 		edm_clear_lists = yes
-		edm_update_markets = yes
 		edm_fill_lists = yes
+		edm_update_markets = yes
 		edm_find_provinces = yes
 	}
 }
@@ -76,6 +77,21 @@ edm_measured = {
 		remove_variable = edm_measuring
 		clear_variable_list = edm_to_measure
 		clear_variable_list = edm_goods_to_measure
+		if = {
+			limit = { NOT = { has_variable = edm_measure_again } }
+			edm_sort_lists = yes
+		}
+	}
+}
+
+# The market was changed while the answers for the previous one were coming in
+edm_measure_again = {
+	scope = country
+	effect = {
+		if = {
+			limit = { has_variable = edm_measure_again }
+			edm_update_places = yes
+		}
 	}
 }
 

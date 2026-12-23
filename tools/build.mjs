@@ -283,6 +283,10 @@ ${goods.map(([good, amount]) => `\t\t\tadd = { value = var:edm_good_${good} mult
 ${[...prices.goods.map(([g]) => `good_${g}`), ...Object.keys(prices.demands).map(d => `demand_${d}`)].map(v => `\tremove_variable = edm_${v}\n`).join('')}
 	set_variable = { name = edm_ready value = yes }
 }
+
+# Scope: country, see edm_market_effects.txt
+edm_sort_buildings = {
+${[...used.map(listName), 'edm_other'].map(l => `\tedm_sort_list = { list = ${l} }\n`).join('')}}
 ${dlcs.map(d => `
 # ${d}: runs only with this DLC. Without it the game notes unknown names in error.log when it loads this file, which
 # is harmless. Kept in effects of its own so that nothing else can be affected.

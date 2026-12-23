@@ -8,6 +8,8 @@
 #   edm_spot_building_1..10  own building of this type that stands there already
 #   edm_best_place, edm_best_building, edm_best_score
 #   edm_no_place             set if there is no suitable location
+#   edm_last_score           the same as edm_best_score, but kept until there is a new answer, also when the menu is
+#                            closed. The lists are sorted by it, so they open in the last known order.
 # Script cannot know the income of a building that is not built yet, only the interface can. So script picks the
 # suitable locations, edm_measurer in edm_drawer.gui sends back their income, and edm_offer_place keeps the best one.
 
@@ -99,6 +101,7 @@ edm_clear_places = {
 	edm_clear_goods = yes
 	edm_clear_towns = yes
 	remove_variable = edm_measuring
+	remove_variable = edm_measure_again
 	remove_variable = edm_spots
 	remove_variable = edm_place
 }
@@ -106,7 +109,15 @@ edm_clear_places = {
 edm_update_places = {
 	save_scope_as = edm_country
 	save_scope_as = actor # the game's conditions of buildings call the builder so
-	edm_clear_places = yes
+	# The interface is still busy with the previous market and will not notice that the locations are others now
+	if = {
+		limit = { has_variable = edm_measuring }
+		edm_clear_places = yes
+		set_variable = { name = edm_measure_again value = yes }
+	}
+	else = {
+		edm_clear_places = yes
+	}
 
 	# The capital, or the own location with the highest control if the capital is not in the chosen market
 	set_variable = { name = edm_place value = capital }
@@ -139,6 +150,9 @@ edm_update_places = {
 
 	edm_find_goods = yes
 	edm_find_towns = yes
+
+	# Still by the previous answers, edm_measured sorts again by the new ones
+	edm_sort_lists = yes
 
 	if = {
 		limit = {
@@ -173,8 +187,7 @@ edm_find_spots = {
 		limit = { var:edm_spots = 0 }
 		add_to_variable_map = { name = edm_best_place key = scope:edm_type value = var:edm_place }
 	}
-	else_if = {
-		limit = { var:edm_spots > 1 }
+	else = {
 		add_to_variable_list = { name = edm_to_measure target = scope:edm_type }
 	}
 }
@@ -281,10 +294,101 @@ edm_compare_income = {
 		remove_from_variable_map = { name = edm_best_place key = scope:edm_type }
 		remove_from_variable_map = { name = edm_best_building key = scope:edm_type }
 		add_to_variable_map = { name = edm_best_score key = scope:edm_type value = scope:edm_score }
+		remove_from_variable_map = { name = edm_last_score key = scope:edm_type }
+		add_to_variable_map = { name = edm_last_score key = scope:edm_type value = scope:edm_score }
 		add_to_variable_map = { name = edm_best_place key = scope:edm_type value = scope:edm_spot }
 		if = {
 			limit = { exists = scope:edm_spot_building }
 			add_to_variable_map = { name = edm_best_building key = scope:edm_type value = scope:edm_spot_building }
 		}
 	}
+}
+
+# The buildings and raw goods that bring the most come first in their category
+edm_sort_lists = {
+	save_scope_as = edm_country
+	edm_sort_buildings = yes
+	edm_sort_goods = yes
+	remove_variable = edm_rank
+	remove_variable = edm_position
+}
+
+# Uses scope:edm_country
+edm_sort_list = {
+	if = {
+		limit = { has_variable_list = $list$ }
+		set_variable = { name = edm_position value = 0 }
+		clear_variable_list = edm_sorted
+		every_in_list = {
+			variable = $list$
+			save_scope_as = edm_sorted_item
+			# The lists of raw goods hold locations
+			if = {
+				limit = { scope_type = location }
+				raw_material = { save_scope_as = edm_type }
+			}
+			else = {
+				save_scope_as = edm_type
+			}
+			scope:edm_country = { edm_rank_item = yes }
+		}
+		ordered_in_list = {
+			variable = $list$
+			order_by = {
+				value = "local_variable_map(edm_ranks|this)"
+			}
+			max = 1000
+			check_range_bounds = no
+			save_scope_as = edm_sorted_item
+			scope:edm_country = {
+				add_to_variable_list = { name = edm_sorted target = scope:edm_sorted_item }
+			}
+		}
+		# Whatever happens above, nothing may get lost
+		every_in_list = {
+			variable = $list$
+			save_scope_as = edm_sorted_item
+			scope:edm_country = {
+				if = {
+					limit = { NOT = { is_target_in_variable_list = { name = edm_sorted target = scope:edm_sorted_item } } }
+					add_to_variable_list = { name = edm_sorted target = scope:edm_sorted_item }
+				}
+			}
+		}
+		clear_variable_list = $list$
+		every_in_list = {
+			variable = edm_sorted
+			save_scope_as = edm_sorted_item
+			scope:edm_country = {
+				add_to_variable_list = { name = $list$ target = scope:edm_sorted_item }
+			}
+		}
+		clear_variable_list = edm_sorted
+	}
+}
+
+# Uses scope:edm_type and scope:edm_sorted_item
+edm_rank_item = {
+	# Without a suitable location: last. Without an income, like a fort: between income and loss.
+	if = {
+		limit = {
+			has_variable_map = edm_no_place
+			is_key_in_variable_map = { name = edm_no_place target = scope:edm_type }
+		}
+		set_variable = { name = edm_rank value = -1000000 }
+	}
+	else_if = {
+		limit = {
+			has_variable_map = edm_last_score
+			is_key_in_variable_map = { name = edm_last_score target = scope:edm_type }
+		}
+		set_variable = { name = edm_rank value = "variable_map(edm_last_score|scope:edm_type)" }
+	}
+	else = {
+		set_variable = { name = edm_rank value = 0 }
+	}
+	# Equal ones keep their order
+	change_variable = { name = edm_position add = 0.00001 }
+	change_variable = { name = edm_rank subtract = var:edm_position }
+	add_to_local_variable_map = { name = edm_ranks key = scope:edm_sorted_item value = var:edm_rank }
 }

@@ -3,7 +3,7 @@
 #   edm_goods                     goods found in the own locations (of the chosen market)
 #   edm_goods_<method>            the same by the way they are gathered. The window can only turn a location into a good,
 #                                 so these lists hold one location for every good.
-#   edm_goods_to_measure          one location for every good that has several suitable ones
+#   edm_goods_to_measure          one location for every good that has a suitable one
 
 edm_clear_goods = {
 	clear_variable_list = edm_goods
@@ -60,8 +60,15 @@ edm_find_goods_spots = {
 		add_to_variable_map = { name = edm_no_place key = scope:edm_type value = yes }
 		add_to_variable_map = { name = edm_best_place key = scope:edm_type value = scope:edm_listed_place }
 	}
-	else_if = {
-		limit = { var:edm_spots > 1 }
+	else = {
 		add_to_variable_list = { name = edm_goods_to_measure target = scope:edm_listed_place }
 	}
+}
+
+edm_sort_goods = {
+	edm_sort_list = { list = edm_goods_farming }
+	edm_sort_list = { list = edm_goods_mining }
+	edm_sort_list = { list = edm_goods_forestry }
+	edm_sort_list = { list = edm_goods_hunting }
+	edm_sort_list = { list = edm_goods_gathering }
 }

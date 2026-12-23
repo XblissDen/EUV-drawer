@@ -5,7 +5,8 @@ Press **B** for one menu with buildings, raw goods, armies, ships, towns and pro
 Works with any set of mods and in any playset position: it only adds its own files and replaces none of the game's.
 Buildings, raw goods (RGO), land units and ships are picked right in the menu.
 Buildings and raw goods show their price and the monthly income of one more level in your best location for them. The market filter
-at the top limits this, and the places offered for building, to one market.
+at the top limits this, and the places offered for building, to one market. In every category the most profitable come
+first.
 The towns tab lists the locations that can become a town or a city, and those with room for urban rights.
 The provinces tab lists where control, development, recovery, integration, conversion or assimilation is worth it most,
 marks those already worked on, and sends a cabinet member there.
