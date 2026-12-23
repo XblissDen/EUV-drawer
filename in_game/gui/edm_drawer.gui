@@ -116,15 +116,26 @@ types edm_types
 				raw_text = "[Building.GetIncomeToOwnerPerLevel|+=2]"
 			}
 
-			# A loss, or a building that stands idle
+			# A loss
 			text_single = {
-				visible = "[And(EqualTo_CFixedPoint(Building.GetIncomeToOwnerPerLevel, '(CFixedPoint)0'), Or(BuildingType.IsProducing, Not(EqualTo_CFixedPoint(Building.GetProfitPerLevel, '(CFixedPoint)0'))))]"
+				visible = "[And(EqualTo_CFixedPoint(Building.GetIncomeToOwnerPerLevel, '(CFixedPoint)0'), LessThan_CFixedPoint(Building.GetProfitPerLevel, '(CFixedPoint)0'))]"
 				size = { 100% 100% }
 				alwaystransparent = yes
 				autoresize = no
 				align = center|nobaseline
 				fontsize = 13
 				raw_text = "[Building.GetProfitPerLevel|+=2]"
+			}
+
+			# Nothing reaches the treasury: no control, or the building stands idle
+			text_single = {
+				visible = "[And3(EqualTo_CFixedPoint(Building.GetIncomeToOwnerPerLevel, '(CFixedPoint)0'), Not(LessThan_CFixedPoint(Building.GetProfitPerLevel, '(CFixedPoint)0')), Or(BuildingType.IsProducing, GreaterThan_CFixedPoint(Building.GetProfitPerLevel, '(CFixedPoint)0')))]"
+				size = { 100% 100% }
+				alwaystransparent = yes
+				autoresize = no
+				align = center|nobaseline
+				fontsize = 13
+				raw_text = "0.00"
 			}
 		}
 
@@ -146,15 +157,26 @@ types edm_types
 				raw_text = "[GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self)|+=2]"
 			}
 
-			# A loss, or a building that stands idle
+			# A loss
 			text_single = {
-				visible = "[And(EqualTo_CFixedPoint(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self), '(CFixedPoint)0'), Or(BuildingType.IsProducing, Not(EqualTo_CFixedPoint(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self), '(CFixedPoint)0'))))]"
+				visible = "[And(EqualTo_CFixedPoint(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self), '(CFixedPoint)0'), LessThan_CFixedPoint(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self), '(CFixedPoint)0'))]"
 				size = { 100% 100% }
 				alwaystransparent = yes
 				autoresize = no
 				align = center|nobaseline
 				fontsize = 13
 				raw_text = "[GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self)|+=2]"
+			}
+
+			# Nothing reaches the treasury: no control, or the building stands idle
+			text_single = {
+				visible = "[And3(EqualTo_CFixedPoint(GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self, Location.Self), '(CFixedPoint)0'), Not(LessThan_CFixedPoint(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self), '(CFixedPoint)0')), Or(BuildingType.IsProducing, GreaterThan_CFixedPoint(GetBuildingTypeProfitInLocation(BuildingType.Self, Location.Self), '(CFixedPoint)0')))]"
+				size = { 100% 100% }
+				alwaystransparent = yes
+				autoresize = no
+				align = center|nobaseline
+				fontsize = 13
+				raw_text = "0.00"
 			}
 		}
 
@@ -241,9 +263,9 @@ types edm_types
 			raw_text = "[Location.GetRGOIncomePerLevel|+=2]"
 		}
 
-		# ...or the loss
+		# A loss
 		text_single = {
-			visible = "[EqualTo_CFixedPoint(Location.GetRGOIncomePerLevel, '(CFixedPoint)0')]"
+			visible = "[And(EqualTo_CFixedPoint(Location.GetRGOIncomePerLevel, '(CFixedPoint)0'), LessThan_CFixedPoint(Location.GetRGOProfitPerLevel, '(CFixedPoint)0'))]"
 			size = { 100% 16 }
 			parentanchor = bottom|hcenter
 			position = { 0 -2 }
@@ -252,6 +274,19 @@ types edm_types
 			align = center|nobaseline
 			fontsize = 13
 			raw_text = "[Location.GetRGOProfitPerLevel|+=2]"
+		}
+
+		# Nothing reaches the treasury: no control, or the building stands idle
+		text_single = {
+			visible = "[And(EqualTo_CFixedPoint(Location.GetRGOIncomePerLevel, '(CFixedPoint)0'), Not(LessThan_CFixedPoint(Location.GetRGOProfitPerLevel, '(CFixedPoint)0')))]"
+			size = { 100% 16 }
+			parentanchor = bottom|hcenter
+			position = { 0 -2 }
+			alwaystransparent = yes
+			autoresize = no
+			align = center|nobaseline
+			fontsize = 13
+			raw_text = "0.00"
 		}
 
 		# Red tint: cannot be expanded right now or is fully expanded everywhere
