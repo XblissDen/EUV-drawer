@@ -1,0 +1,176 @@
+﻿# The provinces tab: own provinces a cabinet action is worth it for, up to 40 for every action. Those a cabinet
+# member already works on come first, then the best ones.
+# Scope of all effects: country
+
+edm_clear_provinces = {
+	clear_variable_list = edm_provinces_control
+	clear_variable_list = edm_provinces_develop
+	clear_variable_list = edm_provinces_recover
+	clear_variable_list = edm_provinces_integrate
+	clear_variable_list = edm_provinces_religion
+	clear_variable_list = edm_provinces_culture
+}
+
+edm_find_provinces = {
+	save_scope_as = edm_country
+	edm_clear_provinces = yes
+
+	# Wealth out of reach: the game sorts by the same when control is to be increased
+	ordered_province = {
+		limit = {
+			save_temporary_scope_as = edm_listed_province
+			OR = {
+				edm_province_lacks_control = yes
+				scope:edm_country = { any_cabinet = { edm_works_on_control = yes } }
+			}
+		}
+		order_by = {
+			value = province_location_wealth
+			subtract = province_tax_base
+			if = {
+				limit = {
+					save_temporary_scope_as = edm_listed_province
+					scope:edm_country = { any_cabinet = { edm_works_on_control = yes } }
+				}
+				add = 1000000
+			}
+		}
+		max = 40
+		check_range_bounds = no
+		edm_list_province = { list = edm_provinces_control }
+	}
+
+	# Many people under good control
+	ordered_province = {
+		limit = {
+			save_temporary_scope_as = edm_listed_province
+			OR = {
+				edm_province_can_develop = yes
+				scope:edm_country = { any_cabinet = { edm_works_on_develop = yes } }
+			}
+		}
+		order_by = {
+			value = population
+			multiply = province_average_control
+			if = {
+				limit = {
+					save_temporary_scope_as = edm_listed_province
+					scope:edm_country = { any_cabinet = { edm_works_on_develop = yes } }
+				}
+				add = 1000000
+			}
+		}
+		max = 40
+		check_range_bounds = no
+		edm_list_province = { list = edm_provinces_develop }
+	}
+
+	# The least prosperous
+	ordered_province = {
+		limit = {
+			save_temporary_scope_as = edm_listed_province
+			OR = {
+				edm_province_needs_recovery = yes
+				scope:edm_country = { any_cabinet = { edm_works_on_recover = yes } }
+			}
+		}
+		order_by = {
+			value = 0
+			subtract = province_prosperity
+			if = {
+				limit = {
+					save_temporary_scope_as = edm_listed_province
+					scope:edm_country = { any_cabinet = { edm_works_on_recover = yes } }
+				}
+				add = 1000000
+			}
+		}
+		max = 40
+		check_range_bounds = no
+		edm_list_province = { list = edm_provinces_recover }
+	}
+
+	# The most people
+	ordered_province = {
+		limit = {
+			save_temporary_scope_as = edm_listed_province
+			OR = {
+				edm_province_not_integrated = yes
+				scope:edm_country = { any_cabinet = { edm_works_on_integrate = yes } }
+			}
+		}
+		order_by = {
+			value = population
+			if = {
+				limit = {
+					save_temporary_scope_as = edm_listed_province
+					scope:edm_country = { any_cabinet = { edm_works_on_integrate = yes } }
+				}
+				add = 1000000
+			}
+		}
+		max = 40
+		check_range_bounds = no
+		edm_list_province = { list = edm_provinces_integrate }
+	}
+
+	# The most people of other religions
+	ordered_province = {
+		limit = {
+			save_temporary_scope_as = edm_listed_province
+			OR = {
+				edm_province_has_other_religions = yes
+				scope:edm_country = { any_cabinet = { edm_works_on_religion = yes } }
+			}
+		}
+		order_by = {
+			value = 1
+			subtract = "religion_percentage(scope:edm_country.religion)"
+			multiply = population
+			if = {
+				limit = {
+					save_temporary_scope_as = edm_listed_province
+					scope:edm_country = { any_cabinet = { edm_works_on_religion = yes } }
+				}
+				add = 1000000
+			}
+		}
+		max = 40
+		check_range_bounds = no
+		edm_list_province = { list = edm_provinces_religion }
+	}
+
+	# The most people of other cultures
+	ordered_province = {
+		limit = {
+			save_temporary_scope_as = edm_listed_province
+			OR = {
+				edm_province_has_other_cultures = yes
+				scope:edm_country = { any_cabinet = { edm_works_on_culture = yes } }
+			}
+		}
+		order_by = {
+			value = 1
+			subtract = "culture_percentage(scope:edm_country.culture)"
+			multiply = population
+			if = {
+				limit = {
+					save_temporary_scope_as = edm_listed_province
+					scope:edm_country = { any_cabinet = { edm_works_on_culture = yes } }
+				}
+				add = 1000000
+			}
+		}
+		max = 40
+		check_range_bounds = no
+		edm_list_province = { list = edm_provinces_culture }
+	}
+}
+
+# Scope: province
+edm_list_province = {
+	save_scope_as = edm_listed_province
+	scope:edm_country = {
+		add_to_variable_list = { name = $list$ target = scope:edm_listed_province }
+	}
+}

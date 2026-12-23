@@ -510,6 +510,12 @@ function check(languages) {
   }
   for (const [, k] of gui.matchAll(/"(EDM_\w+)"/g)) if (!english.includes(k)) errors.push(`text not defined: ${k}`);
 
+  // Texts taken from the game must still be there.
+  let gameTexts = '';
+  for (const f of fs.readdirSync(`${GAME}/main_menu/localization/english`, { recursive: true })) if (f.endsWith('.yml')) gameTexts += read(`${GAME}/main_menu/localization/english/${f}`) + '\n';
+  const known = new Set([...gameTexts.matchAll(/^\s*([\w.]+):/gm)].map(m => m[1]));
+  for (const [, k] of gui.matchAll(/^\s*(?:text|title) = "(\w+)"/gm)) if (!known.has(k) && !english.includes(k)) errors.push(`text not found in the mod or the game: ${k}`);
+
   // The game reads these files only as UTF-8 with BOM.
   for (const f of files) if (/\.(gui|txt|yml)$/.test(f) && !fs.readFileSync(f, 'utf8').startsWith(BOM)) errors.push(`no UTF-8 BOM: ${path.relative(ROOT, f)}`);
 
@@ -517,7 +523,7 @@ function check(languages) {
   const script = files.filter(f => /common.scripted_(effects|triggers|guis)/.test(f)).map(f => stripComments(read(f))).join('\n');
   const defined = new Set([...script.matchAll(/^(edm_\w+)\s*=\s*\{/gm)].map(m => m[1]));
   for (const [, n] of script.matchAll(/^\s+(edm_\w+)\s*=\s*(?:yes|no|\{)/gm)) if (!defined.has(n)) errors.push(`unknown script: ${n}`);
-  for (const [, n] of script.matchAll(/\b(?:suitable|who) = (edm_\w+)/g)) if (!defined.has(n)) errors.push(`unknown script: ${n}`);
+  for (const [, n] of script.matchAll(/\b(?:suitable|who|works) = (edm_\w+)/g)) if (!defined.has(n)) errors.push(`unknown script: ${n}`);
   for (const [, n] of gui.matchAll(/GetScriptedGui\(\s*'(\w+)'/g)) if (!defined.has(n)) errors.push(`unknown scripted GUI: ${n}`);
 
   // Every window listed for loading must exist.

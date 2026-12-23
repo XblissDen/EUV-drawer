@@ -5,6 +5,7 @@ edm_refresh = {
 		edm_clear_lists = yes
 		edm_update_markets = yes
 		edm_fill_lists = yes
+		edm_find_provinces = yes
 	}
 }
 
@@ -14,6 +15,8 @@ edm_clear = {
 		edm_clear_lists = yes
 		clear_variable_list = edm_markets
 		edm_clear_places = yes
+		edm_clear_provinces = yes
+		edm_forget_adviser = yes
 	}
 }
 
@@ -72,5 +75,231 @@ edm_measured = {
 		remove_variable = edm_measuring
 		clear_variable_list = edm_to_measure
 		clear_variable_list = edm_goods_to_measure
+	}
+}
+
+# For every job on the provinces tab:
+#   edm_busy_*   does anybody work on scope:edm_listed_province? The rows ask all the time, so marks appear at once
+#   edm_pick_*   the province was chosen, now choose a cabinet member, see edm_cabinet_effects.txt
+#   edm_there_*  does scope:edm_adviser already work in the chosen province?
+#   edm_send_*   can scope:edm_adviser be sent there? The effect sends
+
+edm_busy_control = {
+	scope = country
+	saved_scopes = { edm_listed_province }
+	is_shown = { any_cabinet = { edm_works_on_control = yes } }
+}
+
+edm_pick_control = {
+	scope = country
+	saved_scopes = { edm_listed_province }
+	effect = { edm_list_advisers = { works = edm_works_on_control } }
+}
+
+edm_there_control = {
+	scope = country
+	saved_scopes = { edm_adviser }
+	is_shown = { edm_adviser_is_there = { works = edm_works_on_control } }
+}
+
+edm_send_control = {
+	scope = country
+	saved_scopes = { edm_adviser }
+	is_shown = {
+		edm_can_send_adviser = { who = edm_province_lacks_control works = edm_works_on_control }
+	}
+	effect = {
+		if = {
+			limit = {
+				edm_can_send_adviser = { who = edm_province_lacks_control works = edm_works_on_control }
+			}
+			edm_replace_worker = { works = edm_works_on_control }
+			edm_order_control = yes
+			edm_forget_adviser = yes
+		}
+	}
+}
+
+edm_busy_develop = {
+	scope = country
+	saved_scopes = { edm_listed_province }
+	is_shown = { any_cabinet = { edm_works_on_develop = yes } }
+}
+
+edm_pick_develop = {
+	scope = country
+	saved_scopes = { edm_listed_province }
+	effect = { edm_list_advisers = { works = edm_works_on_develop } }
+}
+
+edm_there_develop = {
+	scope = country
+	saved_scopes = { edm_adviser }
+	is_shown = { edm_adviser_is_there = { works = edm_works_on_develop } }
+}
+
+edm_send_develop = {
+	scope = country
+	saved_scopes = { edm_adviser }
+	is_shown = {
+		edm_can_send_adviser = { who = edm_province_can_develop works = edm_works_on_develop }
+	}
+	effect = {
+		if = {
+			limit = {
+				edm_can_send_adviser = { who = edm_province_can_develop works = edm_works_on_develop }
+			}
+			edm_replace_worker = { works = edm_works_on_develop }
+			edm_order_develop = yes
+			edm_forget_adviser = yes
+		}
+	}
+}
+
+edm_busy_recover = {
+	scope = country
+	saved_scopes = { edm_listed_province }
+	is_shown = { any_cabinet = { edm_works_on_recover = yes } }
+}
+
+edm_pick_recover = {
+	scope = country
+	saved_scopes = { edm_listed_province }
+	effect = { edm_list_advisers = { works = edm_works_on_recover } }
+}
+
+edm_there_recover = {
+	scope = country
+	saved_scopes = { edm_adviser }
+	is_shown = { edm_adviser_is_there = { works = edm_works_on_recover } }
+}
+
+edm_send_recover = {
+	scope = country
+	saved_scopes = { edm_adviser }
+	is_shown = {
+		edm_can_send_adviser = { who = edm_province_needs_recovery works = edm_works_on_recover }
+	}
+	effect = {
+		if = {
+			limit = {
+				edm_can_send_adviser = { who = edm_province_needs_recovery works = edm_works_on_recover }
+			}
+			edm_replace_worker = { works = edm_works_on_recover }
+			edm_order_recover = yes
+			edm_forget_adviser = yes
+		}
+	}
+}
+
+edm_busy_integrate = {
+	scope = country
+	saved_scopes = { edm_listed_province }
+	is_shown = { any_cabinet = { edm_works_on_integrate = yes } }
+}
+
+edm_pick_integrate = {
+	scope = country
+	saved_scopes = { edm_listed_province }
+	effect = { edm_list_advisers = { works = edm_works_on_integrate } }
+}
+
+edm_there_integrate = {
+	scope = country
+	saved_scopes = { edm_adviser }
+	is_shown = { edm_adviser_is_there = { works = edm_works_on_integrate } }
+}
+
+edm_send_integrate = {
+	scope = country
+	saved_scopes = { edm_adviser }
+	is_shown = {
+		edm_can_send_adviser = { who = edm_province_not_integrated works = edm_works_on_integrate }
+	}
+	effect = {
+		if = {
+			limit = {
+				edm_can_send_adviser = { who = edm_province_not_integrated works = edm_works_on_integrate }
+			}
+			edm_replace_worker = { works = edm_works_on_integrate }
+			edm_order_integrate = yes
+			edm_forget_adviser = yes
+		}
+	}
+}
+
+edm_busy_religion = {
+	scope = country
+	saved_scopes = { edm_listed_province }
+	is_shown = { any_cabinet = { edm_works_on_religion = yes } }
+}
+
+edm_pick_religion = {
+	scope = country
+	saved_scopes = { edm_listed_province }
+	effect = { edm_list_advisers = { works = edm_works_on_religion } }
+}
+
+edm_there_religion = {
+	scope = country
+	saved_scopes = { edm_adviser }
+	is_shown = { edm_adviser_is_there = { works = edm_works_on_religion } }
+}
+
+edm_send_religion = {
+	scope = country
+	saved_scopes = { edm_adviser }
+	is_shown = {
+		edm_can_send_adviser = { who = edm_province_has_other_religions works = edm_works_on_religion }
+		# Only those of our own faith convert others
+		scope:edm_adviser.cabinet_member ?= { religion = root.religion }
+	}
+	effect = {
+		if = {
+			limit = {
+				edm_can_send_adviser = { who = edm_province_has_other_religions works = edm_works_on_religion }
+				# Only those of our own faith convert others
+				scope:edm_adviser.cabinet_member ?= { religion = root.religion }
+			}
+			edm_replace_worker = { works = edm_works_on_religion }
+			edm_order_religion = yes
+			edm_forget_adviser = yes
+		}
+	}
+}
+
+edm_busy_culture = {
+	scope = country
+	saved_scopes = { edm_listed_province }
+	is_shown = { any_cabinet = { edm_works_on_culture = yes } }
+}
+
+edm_pick_culture = {
+	scope = country
+	saved_scopes = { edm_listed_province }
+	effect = { edm_list_advisers = { works = edm_works_on_culture } }
+}
+
+edm_there_culture = {
+	scope = country
+	saved_scopes = { edm_adviser }
+	is_shown = { edm_adviser_is_there = { works = edm_works_on_culture } }
+}
+
+edm_send_culture = {
+	scope = country
+	saved_scopes = { edm_adviser }
+	is_shown = {
+		edm_can_send_adviser = { who = edm_province_has_other_cultures works = edm_works_on_culture }
+	}
+	effect = {
+		if = {
+			limit = {
+				edm_can_send_adviser = { who = edm_province_has_other_cultures works = edm_works_on_culture }
+			}
+			edm_replace_worker = { works = edm_works_on_culture }
+			edm_order_culture = yes
+			edm_forget_adviser = yes
+		}
 	}
 }

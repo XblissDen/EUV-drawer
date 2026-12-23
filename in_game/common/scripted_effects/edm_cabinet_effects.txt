@@ -1,0 +1,109 @@
+﻿# Sending a cabinet member to a province. The game has windows of its own to choose one only for some actions, so the menu
+# shows edm_adviser_menu for all of them and these effects give the order. It is the same order as in the cabinet: it costs
+# nothing there either, and edm_can_send_adviser checks the same conditions.
+# Scope: country, scope:edm_adviser is the cabinet seat, var:edm_job_province the province.
+
+# works: a trigger edm_works_on_*
+edm_list_advisers = {
+	edm_forget_adviser = yes
+	set_variable = { name = edm_job_province value = scope:edm_listed_province }
+	save_scope_as = edm_country
+	every_cabinet = {
+		limit = { exists = cabinet_member }
+		save_scope_as = edm_listed_adviser
+		scope:edm_country = {
+			add_to_variable_list = { name = edm_advisers target = scope:edm_listed_adviser }
+		}
+		# Who does it now
+		if = {
+			limit = { $works$ = yes }
+			scope:edm_country = {
+				set_variable = { name = edm_job_worker value = scope:edm_listed_adviser }
+			}
+		}
+	}
+}
+
+edm_forget_adviser = {
+	remove_variable = edm_job_province
+	remove_variable = edm_job_worker
+	clear_variable_list = edm_advisers
+}
+
+# Two cabinet members never do the same job in one province, so whoever is there goes home first
+edm_replace_worker = {
+	var:edm_job_province = { save_scope_as = edm_listed_province }
+	every_cabinet = {
+		limit = { $works$ = yes }
+		stop_cabinet_action = {}
+	}
+}
+
+# For actions that only need the province. target: the name the action keeps it under
+edm_order_in_province = {
+	var:edm_job_province = { save_scope_as = edm_job_target }
+	scope:edm_adviser = {
+		set_cabinet_action = { type = cabinet_action:$action$ $target$ = scope:edm_job_target }
+	}
+}
+
+edm_order_control = {
+	edm_order_in_province = { action = increase_control_province target = selected_province }
+}
+
+edm_order_develop = {
+	edm_order_in_province = { action = develop_province target = target }
+}
+
+edm_order_recover = {
+	edm_order_in_province = { action = recovery_effort target = target }
+}
+
+edm_order_integrate = {
+	if = {
+		limit = { edm_integrates_areas = yes }
+		var:edm_job_province.area = { save_scope_as = edm_job_target }
+		scope:edm_adviser = {
+			set_cabinet_action = { type = cabinet_action:integrate_area target = scope:edm_job_target }
+		}
+	}
+	else = {
+		edm_order_in_province = { action = integrate_province target = target }
+	}
+}
+
+edm_order_religion = {
+	religion = { save_scope_as = edm_job_religion }
+	var:edm_job_province = { save_scope_as = edm_job_target }
+	if = {
+		limit = { modifier:enable_religious_courts = yes }
+		scope:edm_adviser = {
+			set_cabinet_action = {
+				type = cabinet_action:establish_religious_court
+				target_religion = scope:edm_job_religion
+				target_province = scope:edm_job_target
+			}
+		}
+	}
+	else = {
+		scope:edm_adviser = {
+			set_cabinet_action = {
+				type = cabinet_action:promote_religion
+				target_religion = scope:edm_job_religion
+				target_province = scope:edm_job_target
+			}
+		}
+	}
+}
+
+edm_order_culture = {
+	culture = { save_scope_as = edm_job_culture }
+	var:edm_job_province = { save_scope_as = edm_job_target }
+	scope:edm_adviser = {
+		set_cabinet_action = {
+			type = cabinet_action:promote_culture
+			target = scope:edm_job_culture
+			target_1 = scope:edm_job_target
+		}
+	}
+}

@@ -1,4 +1,4 @@
-﻿# Scope of all triggers: location. They use scope:edm_country, scope:edm_type is the building type or the raw good.
+﻿# Scope: location, or province for edm_province_*. The triggers use scope:edm_country, scope:edm_type is the building type or the raw good.
 
 edm_can_build_here = {
 	can_build_building = scope:edm_type
@@ -27,4 +27,130 @@ edm_is_in_chosen_market = {
 edm_has_room_for_town_rights = {
 	NOT = { location_rank = location_rank:rural_settlement }
 	has_max_town_rights = no
+}
+
+edm_province_lacks_control = {
+	province_average_control < 0.95
+}
+
+edm_province_can_develop = {
+	province_average_development < 100
+}
+
+edm_province_needs_recovery = {
+	any_location_in_province = { prosperity < 0 }
+}
+
+edm_province_not_integrated = {
+	any_location_in_province = { integration_level = conquered }
+}
+
+# The same conditions the cabinet actions promote_religion and promote_culture have for a province
+edm_province_has_other_religions = {
+	any_location_in_province = {
+		OR = {
+			AND = {
+				exists = dominant_religion
+				NOT = { dominant_religion = scope:edm_country.religion }
+			}
+			local_religious_unity < 0.95
+		}
+	}
+	"religion_percentage(scope:edm_country.religion)" < 0.95
+}
+
+edm_province_has_other_cultures = {
+	any_location_in_province = {
+		OR = {
+			NOT = { dominant_culture = scope:edm_country.culture }
+			local_cultural_unity < 0.95
+		}
+	}
+	OR = {
+		"culture_percentage(scope:edm_country.culture)" < 0.95
+		any_location_in_province = { NOT = { dominant_culture = scope:edm_country.culture } }
+	}
+}
+
+# Scope: cabinet. Does this cabinet member work on scope:edm_listed_province?
+# action: a cabinet action, target: the name its province or area is kept under (target_flag in the game's files)
+edm_does_in_province = {
+	has_cabinet_action = yes
+	cabinet_action = cabinet_action:$action$
+	interaction_target:$target$ ?= scope:edm_listed_province
+}
+
+edm_does_in_area = {
+	has_cabinet_action = yes
+	cabinet_action = cabinet_action:$action$
+	interaction_target:$target$ ?= scope:edm_listed_province.area
+}
+
+edm_works_on_control = {
+	OR = {
+		edm_does_in_province = { action = increase_control_province target = selected_province }
+		edm_does_in_province = { action = noblesse_oblige_cabinet_action target = selected_province }
+		edm_does_in_area = { action = increase_control_area target = selected_area }
+	}
+}
+
+edm_works_on_develop = {
+	OR = {
+		edm_does_in_province = { action = develop_province target = target }
+	}
+}
+
+edm_works_on_recover = {
+	OR = {
+		edm_does_in_province = { action = recovery_effort target = target }
+	}
+}
+
+edm_works_on_integrate = {
+	OR = {
+		edm_does_in_province = { action = integrate_province target = target }
+		edm_does_in_area = { action = integrate_area target = target }
+	}
+}
+
+edm_works_on_religion = {
+	OR = {
+		edm_does_in_province = { action = promote_religion target = target_province }
+		edm_does_in_province = { action = establish_religious_court target = target_province }
+	}
+}
+
+edm_works_on_culture = {
+	OR = {
+		edm_does_in_province = { action = promote_culture target = target_1 }
+		edm_does_in_area = { action = assimilate_area target = target }
+	}
+}
+
+# Scope of the rest: country
+edm_integrates_areas = {
+	OR = {
+		has_advance = integrate_area_advance
+		modifier:may_use_integrate_area_cabinet_action = yes
+	}
+}
+
+# Does scope:edm_adviser (a cabinet seat) already work on var:edm_job_province?
+edm_adviser_is_there = {
+	var:edm_job_province ?= { save_temporary_scope_as = edm_listed_province }
+	scope:edm_adviser = { $works$ = yes }
+}
+
+# Can scope:edm_adviser be sent to var:edm_job_province? Everything the game asks for besides what IsCabinetActionAllowed
+# answers in the window: the seat is taken and the province needs it. Somebody else there is replaced, see edm_send_*.
+edm_can_send_adviser = {
+	exists = scope:edm_adviser
+	has_variable = edm_job_province
+	save_temporary_scope_as = edm_country
+	scope:edm_adviser = { exists = cabinet_member }
+	var:edm_job_province = {
+		save_temporary_scope_as = edm_listed_province
+		$who$ = yes
+	}
+	NOT = { edm_adviser_is_there = { works = $works$ } }
 }

@@ -1,5 +1,6 @@
 ﻿# EU4-style build menu: the window, its tabs and the hotkey.
-# State lives in the GUI variables 'edm_open' and 'edm_tab' (buildings by default, army, navy, rgo, towns). The window steps aside while a left panel is shown
+# State lives in the GUI variables 'edm_open' and 'edm_tab' (buildings by default, army, navy, rgo, towns, provinces),
+# and in 'edm_province_action' on the provinces tab. The window steps aside while a left panel is shown
 # (for example the "pick a location" panel) and comes back when that panel closes.
 
 types edm_types
@@ -730,6 +731,596 @@ types edm_types
 		}
 	}
 
+	# Chooses a cabinet action on the provinces tab
+	type edm_province_button = card_header_button_04 {
+		size = { 84 50 }
+		tooltipwidget = { BasicFunctionalTooltip = {} }
+
+		block "edm_province_button_action" {}
+
+		icon = {
+			size = { 36 36 }
+			parentanchor = center
+			alwaystransparent = yes
+			block "edm_province_button_icon" {}
+		}
+
+		# Golden frame around the chosen action
+		icon = {
+			block "edm_province_button_chosen" { visible = no }
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = tile_frame_squared_texture
+			using = color_new_gold
+		}
+
+		# Red tint: the cabinet cannot do this now, the tooltip tells why
+		icon = {
+			block "edm_province_button_blocked" { visible = no }
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = color_red_texture
+			alpha = 0.35
+		}
+	}
+
+	# Provinces for one cabinet action
+	type edm_province_section = vbox {
+		layoutpolicy_horizontal = expanding
+		using = bg_paper_card
+
+		widget = {
+			layoutpolicy_horizontal = expanding
+			size = { -1 26 }
+			using = bg_card_header_01
+
+			text_single = {
+				block "edm_province_title" {}
+				parentanchor = vcenter|left
+				position = { 10 0 }
+				size = { 340 22 }
+				autoresize = no
+				align = left|nobaseline
+				fontsize = 15
+				fontsize_min = 11
+				default_format = "#subtle_name"
+			}
+
+			text_single = {
+				block "edm_province_value_title" {}
+				parentanchor = vcenter|right
+				position = { -14 0 }
+				size = { 160 22 }
+				autoresize = no
+				align = right|nobaseline
+				fontsize = 14
+				fontsize_min = 11
+				default_format = "#subtle_name"
+			}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			ignoreinvisible = yes
+			margin = { 6 4 }
+
+			block "edm_province_rows" {}
+		}
+	}
+
+	type edm_province_row = widget {
+		size = { 524 36 }
+		datacontext = "[Scope.GetProvince]"
+
+		card_header_button_04 = {
+			size = { 100% 100% }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+
+			block "edm_province_action" {}
+
+			action_tooltip = {
+				click_type = right
+				click_mode = single
+				title = "GO_TO_LOCATION"
+				on_action = "[PanToLocation(Province.GetCapital.Self)]"
+			}
+		}
+
+		# Green tint: a cabinet member already works on it
+		icon = {
+			block "edm_province_busy" { visible = no }
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = color_light_green_texture
+			alpha = 0.15
+		}
+
+		hbox = {
+			margin = { 12 0 }
+			ignoreinvisible = yes
+			spacing = 8
+			alwaystransparent = yes
+
+			text_single = {
+				maximumsize = { 200 -1 }
+				fontsize_min = 11
+				alwaystransparent = yes
+				align = left|nobaseline
+				text = "[Province.GetNameWithNoTooltip]"
+			}
+
+			text_single = {
+				block "edm_province_busy" { visible = no }
+				maximumsize = { 80 -1 }
+				fontsize = 14
+				fontsize_min = 10
+				alwaystransparent = yes
+				align = left|nobaseline
+				default_format = "#G"
+				text = "EDM_BUSY"
+			}
+
+			expand = {}
+
+			text_single = {
+				size = { 100 20 }
+				autoresize = no
+				alwaystransparent = yes
+				align = right|nobaseline
+				fontsize = 14
+				raw_text = "[Province.GetTotalPopulation]@population!"
+			}
+
+			text_single = {
+				size = { 80 20 }
+				autoresize = no
+				alwaystransparent = yes
+				align = right|nobaseline
+				block "edm_province_value" {}
+			}
+		}
+	}
+
+	# Who shall do it? Beside the menu
+	type edm_adviser_menu = widget {
+		alwaystransparent = no
+		filter_mouse = all
+		using = bg_sidemenu
+
+		select_menu_layout = {
+			blockoverride "select_header_text" {
+				text = "EDM_CHOOSE_ADVISER"
+			}
+			blockoverride "close_on_action" {
+				on_action = "[GetVariableSystem.Clear('edm_job')]"
+			}
+
+			blockoverride "select_content" {
+				text_single = {
+					align = center|nobaseline
+					text = "[GetPlayer.MakeScope.GetVariable('edm_job_province').GetProvince.GetNameWithNoTooltip]"
+				}
+
+				text_single = {
+					visible = "[GetPlayer.MakeScope.GetVariable('edm_job_worker').IsSet]"
+					align = center|nobaseline
+					fontsize = 14
+					default_format = "#low"
+					text = "EDM_JOB_WORKER"
+				}
+
+				text_single = {
+					visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_advisers'))]"
+					text = "EDM_NO_ADVISERS"
+					default_format = "#low;italic"
+				}
+
+				vbox = {
+					visible = "[GetVariableSystem.HasValue('edm_job', 'control')]"
+					layoutpolicy_horizontal = expanding
+					spacing = 4
+					datamodel = "[GetPlayer.MakeScope.GetList('edm_advisers')]"
+
+					item = {
+						edm_adviser_row = {
+							blockoverride "edm_adviser_action" {
+								action_tooltip = {
+									visible = "[Not(Cabinet.IsActive)]"
+									click_type = left
+									click_mode = single
+									enabled = "[And(IsCabinetActionAllowed('increase_control_province'), GetScriptedGui('edm_send_control').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))]"
+									title = "increase_control_province"
+									description = "EDM_ADVISER_FREE"
+									conditions = "[GetCabinetActionTooltip('increase_control_province')]"
+									conditions = "[MakeItFailIfLoc(GetScriptedGui('edm_there_control').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), 'EDM_ADVISER_THERE')]"
+									conditions = "[MakeItFailIfLoc(Not(Or(GetScriptedGui('edm_send_control').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), GetScriptedGui('edm_there_control').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))), 'EDM_ADVISER_CANNOT')]"
+									on_action = "[GetScriptedGui('edm_send_control').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+
+								action_tooltip = {
+									visible = "[Cabinet.IsActive]"
+									click_type = left
+									click_mode = confirm
+									enabled = "[And(IsCabinetActionAllowed('increase_control_province'), GetScriptedGui('edm_send_control').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))]"
+									title = "increase_control_province"
+									description = "EDM_ADVISER_BUSY"
+									conditions = "[GetCabinetActionTooltip('increase_control_province')]"
+									conditions = "[MakeItFailIfLoc(GetScriptedGui('edm_there_control').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), 'EDM_ADVISER_THERE')]"
+									conditions = "[MakeItFailIfLoc(Not(Or(GetScriptedGui('edm_send_control').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), GetScriptedGui('edm_there_control').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))), 'EDM_ADVISER_CANNOT')]"
+									on_action = "[GetScriptedGui('edm_send_control').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+							}
+							blockoverride "edm_adviser_skill" {
+								text = "[Cabinet.GetCharacter.GetAbility('adm')]"
+							}
+							blockoverride "edm_adviser_skill_icon" {
+								texture = "gfx/interface/icons/text_icons/adm.dds"
+							}
+							blockoverride "edm_adviser_there" {
+								visible = "[GetScriptedGui('edm_there_control').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+							}
+							blockoverride "edm_adviser_blocked" {
+								visible = "[Not(Or(And(IsCabinetActionAllowed('increase_control_province'), GetScriptedGui('edm_send_control').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)), GetScriptedGui('edm_there_control').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)))]"
+							}
+						}
+					}
+				}
+
+				vbox = {
+					visible = "[GetVariableSystem.HasValue('edm_job', 'develop')]"
+					layoutpolicy_horizontal = expanding
+					spacing = 4
+					datamodel = "[GetPlayer.MakeScope.GetList('edm_advisers')]"
+
+					item = {
+						edm_adviser_row = {
+							blockoverride "edm_adviser_action" {
+								action_tooltip = {
+									visible = "[Not(Cabinet.IsActive)]"
+									click_type = left
+									click_mode = single
+									enabled = "[And(IsCabinetActionAllowed('develop_province'), GetScriptedGui('edm_send_develop').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))]"
+									title = "develop_province"
+									description = "EDM_ADVISER_FREE"
+									conditions = "[GetCabinetActionTooltip('develop_province')]"
+									conditions = "[MakeItFailIfLoc(GetScriptedGui('edm_there_develop').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), 'EDM_ADVISER_THERE')]"
+									conditions = "[MakeItFailIfLoc(Not(Or(GetScriptedGui('edm_send_develop').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), GetScriptedGui('edm_there_develop').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))), 'EDM_ADVISER_CANNOT')]"
+									on_action = "[GetScriptedGui('edm_send_develop').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+
+								action_tooltip = {
+									visible = "[Cabinet.IsActive]"
+									click_type = left
+									click_mode = confirm
+									enabled = "[And(IsCabinetActionAllowed('develop_province'), GetScriptedGui('edm_send_develop').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))]"
+									title = "develop_province"
+									description = "EDM_ADVISER_BUSY"
+									conditions = "[GetCabinetActionTooltip('develop_province')]"
+									conditions = "[MakeItFailIfLoc(GetScriptedGui('edm_there_develop').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), 'EDM_ADVISER_THERE')]"
+									conditions = "[MakeItFailIfLoc(Not(Or(GetScriptedGui('edm_send_develop').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), GetScriptedGui('edm_there_develop').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))), 'EDM_ADVISER_CANNOT')]"
+									on_action = "[GetScriptedGui('edm_send_develop').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+							}
+							blockoverride "edm_adviser_skill" {
+								text = "[Cabinet.GetCharacter.GetAbility('adm')]"
+							}
+							blockoverride "edm_adviser_skill_icon" {
+								texture = "gfx/interface/icons/text_icons/adm.dds"
+							}
+							blockoverride "edm_adviser_there" {
+								visible = "[GetScriptedGui('edm_there_develop').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+							}
+							blockoverride "edm_adviser_blocked" {
+								visible = "[Not(Or(And(IsCabinetActionAllowed('develop_province'), GetScriptedGui('edm_send_develop').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)), GetScriptedGui('edm_there_develop').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)))]"
+							}
+						}
+					}
+				}
+
+				vbox = {
+					visible = "[GetVariableSystem.HasValue('edm_job', 'recover')]"
+					layoutpolicy_horizontal = expanding
+					spacing = 4
+					datamodel = "[GetPlayer.MakeScope.GetList('edm_advisers')]"
+
+					item = {
+						edm_adviser_row = {
+							blockoverride "edm_adviser_action" {
+								action_tooltip = {
+									visible = "[Not(Cabinet.IsActive)]"
+									click_type = left
+									click_mode = single
+									enabled = "[And(IsCabinetActionAllowed('recovery_effort'), GetScriptedGui('edm_send_recover').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))]"
+									title = "recovery_effort"
+									description = "EDM_ADVISER_FREE"
+									conditions = "[GetCabinetActionTooltip('recovery_effort')]"
+									conditions = "[MakeItFailIfLoc(GetScriptedGui('edm_there_recover').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), 'EDM_ADVISER_THERE')]"
+									conditions = "[MakeItFailIfLoc(Not(Or(GetScriptedGui('edm_send_recover').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), GetScriptedGui('edm_there_recover').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))), 'EDM_ADVISER_CANNOT')]"
+									on_action = "[GetScriptedGui('edm_send_recover').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+
+								action_tooltip = {
+									visible = "[Cabinet.IsActive]"
+									click_type = left
+									click_mode = confirm
+									enabled = "[And(IsCabinetActionAllowed('recovery_effort'), GetScriptedGui('edm_send_recover').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))]"
+									title = "recovery_effort"
+									description = "EDM_ADVISER_BUSY"
+									conditions = "[GetCabinetActionTooltip('recovery_effort')]"
+									conditions = "[MakeItFailIfLoc(GetScriptedGui('edm_there_recover').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), 'EDM_ADVISER_THERE')]"
+									conditions = "[MakeItFailIfLoc(Not(Or(GetScriptedGui('edm_send_recover').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), GetScriptedGui('edm_there_recover').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))), 'EDM_ADVISER_CANNOT')]"
+									on_action = "[GetScriptedGui('edm_send_recover').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+							}
+							blockoverride "edm_adviser_skill" {
+								text = "[Cabinet.GetCharacter.GetAbility('dip')]"
+							}
+							blockoverride "edm_adviser_skill_icon" {
+								texture = "gfx/interface/icons/text_icons/dip.dds"
+							}
+							blockoverride "edm_adviser_there" {
+								visible = "[GetScriptedGui('edm_there_recover').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+							}
+							blockoverride "edm_adviser_blocked" {
+								visible = "[Not(Or(And(IsCabinetActionAllowed('recovery_effort'), GetScriptedGui('edm_send_recover').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)), GetScriptedGui('edm_there_recover').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)))]"
+							}
+						}
+					}
+				}
+
+				vbox = {
+					visible = "[GetVariableSystem.HasValue('edm_job', 'integrate')]"
+					layoutpolicy_horizontal = expanding
+					spacing = 4
+					datamodel = "[GetPlayer.MakeScope.GetList('edm_advisers')]"
+
+					item = {
+						edm_adviser_row = {
+							blockoverride "edm_adviser_action" {
+								action_tooltip = {
+									visible = "[Not(Cabinet.IsActive)]"
+									click_type = left
+									click_mode = single
+									enabled = "[And(Or(IsCabinetActionAllowed('integrate_province'), IsCabinetActionAllowed('integrate_area')), GetScriptedGui('edm_send_integrate').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))]"
+									title = "integrate_province"
+									description = "EDM_ADVISER_FREE"
+									conditions = "[GetCabinetActionTooltip('integrate_province')]"
+									conditions = "[MakeItFailIfLoc(GetScriptedGui('edm_there_integrate').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), 'EDM_ADVISER_THERE')]"
+									conditions = "[MakeItFailIfLoc(Not(Or(GetScriptedGui('edm_send_integrate').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), GetScriptedGui('edm_there_integrate').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))), 'EDM_ADVISER_CANNOT')]"
+									on_action = "[GetScriptedGui('edm_send_integrate').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+
+								action_tooltip = {
+									visible = "[Cabinet.IsActive]"
+									click_type = left
+									click_mode = confirm
+									enabled = "[And(Or(IsCabinetActionAllowed('integrate_province'), IsCabinetActionAllowed('integrate_area')), GetScriptedGui('edm_send_integrate').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))]"
+									title = "integrate_province"
+									description = "EDM_ADVISER_BUSY"
+									conditions = "[GetCabinetActionTooltip('integrate_province')]"
+									conditions = "[MakeItFailIfLoc(GetScriptedGui('edm_there_integrate').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), 'EDM_ADVISER_THERE')]"
+									conditions = "[MakeItFailIfLoc(Not(Or(GetScriptedGui('edm_send_integrate').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), GetScriptedGui('edm_there_integrate').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))), 'EDM_ADVISER_CANNOT')]"
+									on_action = "[GetScriptedGui('edm_send_integrate').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+							}
+							blockoverride "edm_adviser_skill" {
+								text = "[Cabinet.GetCharacter.GetAbility('mil')]"
+							}
+							blockoverride "edm_adviser_skill_icon" {
+								texture = "gfx/interface/icons/text_icons/mil.dds"
+							}
+							blockoverride "edm_adviser_there" {
+								visible = "[GetScriptedGui('edm_there_integrate').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+							}
+							blockoverride "edm_adviser_blocked" {
+								visible = "[Not(Or(And(Or(IsCabinetActionAllowed('integrate_province'), IsCabinetActionAllowed('integrate_area')), GetScriptedGui('edm_send_integrate').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)), GetScriptedGui('edm_there_integrate').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)))]"
+							}
+						}
+					}
+				}
+
+				vbox = {
+					visible = "[GetVariableSystem.HasValue('edm_job', 'religion')]"
+					layoutpolicy_horizontal = expanding
+					spacing = 4
+					datamodel = "[GetPlayer.MakeScope.GetList('edm_advisers')]"
+
+					item = {
+						edm_adviser_row = {
+							blockoverride "edm_adviser_action" {
+								action_tooltip = {
+									visible = "[Not(Cabinet.IsActive)]"
+									click_type = left
+									click_mode = single
+									enabled = "[And(Or(IsCabinetActionAllowed('promote_religion'), IsCabinetActionAllowed('establish_religious_court')), GetScriptedGui('edm_send_religion').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))]"
+									title = "promote_religion"
+									description = "EDM_ADVISER_FREE"
+									conditions = "[GetCabinetActionTooltip('promote_religion')]"
+									conditions = "[MakeItFailIfLoc(GetScriptedGui('edm_there_religion').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), 'EDM_ADVISER_THERE')]"
+									conditions = "[MakeItFailIfLoc(Not(Or(GetScriptedGui('edm_send_religion').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), GetScriptedGui('edm_there_religion').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))), 'EDM_ADVISER_CANNOT_CONVERT')]"
+									on_action = "[GetScriptedGui('edm_send_religion').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+
+								action_tooltip = {
+									visible = "[Cabinet.IsActive]"
+									click_type = left
+									click_mode = confirm
+									enabled = "[And(Or(IsCabinetActionAllowed('promote_religion'), IsCabinetActionAllowed('establish_religious_court')), GetScriptedGui('edm_send_religion').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))]"
+									title = "promote_religion"
+									description = "EDM_ADVISER_BUSY"
+									conditions = "[GetCabinetActionTooltip('promote_religion')]"
+									conditions = "[MakeItFailIfLoc(GetScriptedGui('edm_there_religion').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), 'EDM_ADVISER_THERE')]"
+									conditions = "[MakeItFailIfLoc(Not(Or(GetScriptedGui('edm_send_religion').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), GetScriptedGui('edm_there_religion').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))), 'EDM_ADVISER_CANNOT_CONVERT')]"
+									on_action = "[GetScriptedGui('edm_send_religion').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+							}
+							blockoverride "edm_adviser_skill" {
+								text = "[Cabinet.GetCharacter.GetAbility('mil')]"
+							}
+							blockoverride "edm_adviser_skill_icon" {
+								texture = "gfx/interface/icons/text_icons/mil.dds"
+							}
+							blockoverride "edm_adviser_there" {
+								visible = "[GetScriptedGui('edm_there_religion').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+							}
+							blockoverride "edm_adviser_blocked" {
+								visible = "[Not(Or(And(Or(IsCabinetActionAllowed('promote_religion'), IsCabinetActionAllowed('establish_religious_court')), GetScriptedGui('edm_send_religion').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)), GetScriptedGui('edm_there_religion').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)))]"
+							}
+						}
+					}
+				}
+
+				vbox = {
+					visible = "[GetVariableSystem.HasValue('edm_job', 'culture')]"
+					layoutpolicy_horizontal = expanding
+					spacing = 4
+					datamodel = "[GetPlayer.MakeScope.GetList('edm_advisers')]"
+
+					item = {
+						edm_adviser_row = {
+							blockoverride "edm_adviser_action" {
+								action_tooltip = {
+									visible = "[Not(Cabinet.IsActive)]"
+									click_type = left
+									click_mode = single
+									enabled = "[And(IsCabinetActionAllowed('promote_culture'), GetScriptedGui('edm_send_culture').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))]"
+									title = "promote_culture"
+									description = "EDM_ADVISER_FREE"
+									conditions = "[GetCabinetActionTooltip('promote_culture')]"
+									conditions = "[MakeItFailIfLoc(GetScriptedGui('edm_there_culture').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), 'EDM_ADVISER_THERE')]"
+									conditions = "[MakeItFailIfLoc(Not(Or(GetScriptedGui('edm_send_culture').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), GetScriptedGui('edm_there_culture').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))), 'EDM_ADVISER_CANNOT')]"
+									on_action = "[GetScriptedGui('edm_send_culture').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+
+								action_tooltip = {
+									visible = "[Cabinet.IsActive]"
+									click_type = left
+									click_mode = confirm
+									enabled = "[And(IsCabinetActionAllowed('promote_culture'), GetScriptedGui('edm_send_culture').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))]"
+									title = "promote_culture"
+									description = "EDM_ADVISER_BUSY"
+									conditions = "[GetCabinetActionTooltip('promote_culture')]"
+									conditions = "[MakeItFailIfLoc(GetScriptedGui('edm_there_culture').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), 'EDM_ADVISER_THERE')]"
+									conditions = "[MakeItFailIfLoc(Not(Or(GetScriptedGui('edm_send_culture').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End), GetScriptedGui('edm_there_culture').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End))), 'EDM_ADVISER_CANNOT')]"
+									on_action = "[GetScriptedGui('edm_send_culture').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+							}
+							blockoverride "edm_adviser_skill" {
+								text = "[Cabinet.GetCharacter.GetAbility('dip')]"
+							}
+							blockoverride "edm_adviser_skill_icon" {
+								texture = "gfx/interface/icons/text_icons/dip.dds"
+							}
+							blockoverride "edm_adviser_there" {
+								visible = "[GetScriptedGui('edm_there_culture').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)]"
+							}
+							blockoverride "edm_adviser_blocked" {
+								visible = "[Not(Or(And(IsCabinetActionAllowed('promote_culture'), GetScriptedGui('edm_send_culture').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)), GetScriptedGui('edm_there_culture').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_adviser', Cabinet.MakeScope).End)))]"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type edm_adviser_row = widget {
+		size = { 460 48 }
+		datacontext = "[Scope.GetCabinet]"
+
+		card_header_button_04 = {
+			size = { 100% 100% }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+
+			block "edm_adviser_action" {}
+		}
+
+		hbox = {
+			margin = { 12 0 }
+			spacing = 8
+			alwaystransparent = yes
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				alwaystransparent = yes
+
+				text_single = {
+					size = { 360 20 }
+					autoresize = no
+					fontsize_min = 11
+					alwaystransparent = yes
+					align = left|nobaseline
+					text = "[Cabinet.GetCharacter.GetNameWithNoTooltip]"
+				}
+
+				# What they do now
+				text_single = {
+					visible = "[Cabinet.IsActive]"
+					size = { 360 18 }
+					autoresize = no
+					fontsize = 13
+					fontsize_min = 10
+					alwaystransparent = yes
+					align = left|nobaseline
+					default_format = "#low"
+					text = "[Cabinet.GetAction.GetNameWithNoTooltip]"
+				}
+
+				text_single = {
+					visible = "[Not(Cabinet.IsActive)]"
+					size = { 360 18 }
+					autoresize = no
+					fontsize = 13
+					alwaystransparent = yes
+					align = left|nobaseline
+					default_format = "#G"
+					text = "EDM_ADVISER_IDLE"
+				}
+			}
+
+			text_single = {
+				alwaystransparent = yes
+				align = right|nobaseline
+				block "edm_adviser_skill" {}
+			}
+
+			icon = {
+				size = { 22 22 }
+				alwaystransparent = yes
+				block "edm_adviser_skill_icon" {}
+			}
+		}
+
+		# Green tint: already does it there
+		icon = {
+			block "edm_adviser_there" { visible = no }
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = color_light_green_texture
+			alpha = 0.15
+		}
+
+		icon = {
+			block "edm_adviser_blocked" { visible = no }
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = color_red_texture
+			alpha = 0.35
+		}
+	}
+
 	# Buttons below the lists, they open the game's own panels
 	type edm_bottom_button = button_regular {
 		layoutpolicy_horizontal = expanding
@@ -928,7 +1519,7 @@ window = {
 
 				window_header_alt = {
 					blockoverride "header_text" {
-						text = "[SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'army'), 'EDM_TAB_ARMY', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'navy'), 'EDM_TAB_NAVY', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'rgo'), 'EDM_TAB_RGO', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'towns'), 'EDM_TAB_TOWNS', 'EDM_TAB_BUILDINGS'))))]"
+						text = "[SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'army'), 'EDM_TAB_ARMY', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'navy'), 'EDM_TAB_NAVY', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'rgo'), 'EDM_TAB_RGO', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'towns'), 'EDM_TAB_TOWNS', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'provinces'), 'EDM_TAB_PROVINCES', 'EDM_TAB_BUILDINGS')))))]"
 					}
 					blockoverride "window_header_alt_color_texture" {
 						using = color_production_texture
@@ -1173,6 +1764,462 @@ window = {
 							on_action = "[OpenLateralView('town_rights')]"
 						}
 					}
+
+					# Provinces: choose a cabinet action, then a province
+					hbox = {
+						visible = "[GetVariableSystem.HasValue('edm_tab', 'provinces')]"
+						spacing = 4
+
+						edm_province_button = {
+							blockoverride "edm_province_button_action" {
+								action_tooltip = {
+									click_type = left
+									click_mode = single
+									title = "increase_control_province"
+									conditions = "[GetCabinetActionTooltip('increase_control_province')]"
+									on_action = "[GetVariableSystem.Set('edm_province_action', 'control')]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+							}
+							blockoverride "edm_province_button_icon" {
+								texture = "gfx/interface/icons/cabinet_actions/increase_control_province.dds"
+							}
+							blockoverride "edm_province_button_chosen" {
+								visible = "[Or(Not(GetVariableSystem.Exists('edm_province_action')), GetVariableSystem.HasValue('edm_province_action', 'control'))]"
+							}
+							blockoverride "edm_province_button_blocked" {
+								visible = "[Not(IsCabinetActionAllowed('increase_control_province'))]"
+							}
+						}
+						edm_province_button = {
+							blockoverride "edm_province_button_action" {
+								action_tooltip = {
+									click_type = left
+									click_mode = single
+									title = "develop_province"
+									conditions = "[GetCabinetActionTooltip('develop_province')]"
+									on_action = "[GetVariableSystem.Set('edm_province_action', 'develop')]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+							}
+							blockoverride "edm_province_button_icon" {
+								texture = "gfx/interface/icons/cabinet_actions/develop_province.dds"
+							}
+							blockoverride "edm_province_button_chosen" {
+								visible = "[GetVariableSystem.HasValue('edm_province_action', 'develop')]"
+							}
+							blockoverride "edm_province_button_blocked" {
+								visible = "[Not(IsCabinetActionAllowed('develop_province'))]"
+							}
+						}
+						edm_province_button = {
+							blockoverride "edm_province_button_action" {
+								action_tooltip = {
+									click_type = left
+									click_mode = single
+									title = "recovery_effort"
+									conditions = "[GetCabinetActionTooltip('recovery_effort')]"
+									on_action = "[GetVariableSystem.Set('edm_province_action', 'recover')]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+							}
+							blockoverride "edm_province_button_icon" {
+								texture = "gfx/interface/icons/cabinet_actions/recovery_effort.dds"
+							}
+							blockoverride "edm_province_button_chosen" {
+								visible = "[GetVariableSystem.HasValue('edm_province_action', 'recover')]"
+							}
+							blockoverride "edm_province_button_blocked" {
+								visible = "[Not(IsCabinetActionAllowed('recovery_effort'))]"
+							}
+						}
+						edm_province_button = {
+							blockoverride "edm_province_button_action" {
+								action_tooltip = {
+									click_type = left
+									click_mode = single
+									title = "integrate_province"
+									conditions = "[GetCabinetActionTooltip('integrate_province')]"
+									on_action = "[GetVariableSystem.Set('edm_province_action', 'integrate')]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+							}
+							blockoverride "edm_province_button_icon" {
+								texture = "gfx/interface/icons/cabinet_actions/integrate_province.dds"
+							}
+							blockoverride "edm_province_button_chosen" {
+								visible = "[GetVariableSystem.HasValue('edm_province_action', 'integrate')]"
+							}
+							blockoverride "edm_province_button_blocked" {
+								visible = "[Not(Or(IsCabinetActionAllowed('integrate_province'), IsCabinetActionAllowed('integrate_area')))]"
+							}
+						}
+						edm_province_button = {
+							blockoverride "edm_province_button_action" {
+								action_tooltip = {
+									click_type = left
+									click_mode = single
+									title = "promote_religion"
+									conditions = "[GetCabinetActionTooltip('promote_religion')]"
+									on_action = "[GetVariableSystem.Set('edm_province_action', 'religion')]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+							}
+							blockoverride "edm_province_button_icon" {
+								texture = "gfx/interface/icons/cabinet_actions/promote_religion.dds"
+							}
+							blockoverride "edm_province_button_chosen" {
+								visible = "[GetVariableSystem.HasValue('edm_province_action', 'religion')]"
+							}
+							blockoverride "edm_province_button_blocked" {
+								visible = "[Not(IsCabinetActionAllowed('promote_religion'))]"
+							}
+						}
+						edm_province_button = {
+							blockoverride "edm_province_button_action" {
+								action_tooltip = {
+									click_type = left
+									click_mode = single
+									title = "promote_culture"
+									conditions = "[GetCabinetActionTooltip('promote_culture')]"
+									on_action = "[GetVariableSystem.Set('edm_province_action', 'culture')]"
+									on_action = "[GetVariableSystem.Clear('edm_job')]"
+								}
+							}
+							blockoverride "edm_province_button_icon" {
+								texture = "gfx/interface/icons/cabinet_actions/promote_culture.dds"
+							}
+							blockoverride "edm_province_button_chosen" {
+								visible = "[GetVariableSystem.HasValue('edm_province_action', 'culture')]"
+							}
+							blockoverride "edm_province_button_blocked" {
+								visible = "[Not(Or(IsCabinetActionAllowed('promote_culture'), IsCabinetActionAllowed('assimilate_area')))]"
+							}
+						}
+					}
+
+					scrollbox = {
+						visible = "[GetVariableSystem.HasValue('edm_tab', 'provinces')]"
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+
+						blockoverride "scrollbox_content" {
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								ignoreinvisible = yes
+								max_update_rate = 4
+								visible = "[GetPlayer.MakeScope.GetVariable('edm_ready').IsSet]"
+
+								edm_province_section = {
+									visible = "[Or(Not(GetVariableSystem.Exists('edm_province_action')), GetVariableSystem.HasValue('edm_province_action', 'control'))]"
+									blockoverride "edm_province_title" {
+										text = "increase_control_province"
+									}
+									blockoverride "edm_province_value_title" {
+										text = "EDM_VALUE_CONTROL"
+									}
+									blockoverride "edm_province_rows" {
+										text_single = {
+											visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_provinces_control'))]"
+											text = "EDM_NO_PROVINCES"
+											default_format = "#low;italic"
+										}
+
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 524
+											addrow = 40
+											datamodel = "[GetPlayer.MakeScope.GetList('edm_provinces_control')]"
+
+											item = {
+												edm_province_row = {
+													blockoverride "edm_province_action" {
+														action_tooltip = {
+															click_type = left
+															click_mode = single
+															enabled = "[IsCabinetActionAllowed('increase_control_province')]"
+															title = "increase_control_province"
+															description = "[SelectLocalization(GetScriptedGui('edm_busy_control').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End), 'EDM_PICK_BUSY', 'EDM_PICK')]"
+															conditions = "[GetCabinetActionTooltip('increase_control_province')]"
+															on_action = "[GetScriptedGui('edm_pick_control').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End)]"
+															on_action = "[GetVariableSystem.Set('edm_job', 'control')]"
+														}
+													}
+													blockoverride "edm_province_busy" {
+														visible = "[GetScriptedGui('edm_busy_control').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End)]"
+													}
+													blockoverride "edm_province_value" {
+														raw_text = "[Province.GetAverageControl|%0]"
+													}
+												}
+											}
+										}
+									}
+								}
+
+								edm_province_section = {
+									visible = "[GetVariableSystem.HasValue('edm_province_action', 'develop')]"
+									blockoverride "edm_province_title" {
+										text = "develop_province"
+									}
+									blockoverride "edm_province_value_title" {
+										text = "EDM_VALUE_DEVELOP"
+									}
+									blockoverride "edm_province_rows" {
+										text_single = {
+											visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_provinces_develop'))]"
+											text = "EDM_NO_PROVINCES"
+											default_format = "#low;italic"
+										}
+
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 524
+											addrow = 40
+											datamodel = "[GetPlayer.MakeScope.GetList('edm_provinces_develop')]"
+
+											item = {
+												edm_province_row = {
+													blockoverride "edm_province_action" {
+														action_tooltip = {
+															click_type = left
+															click_mode = single
+															enabled = "[IsCabinetActionAllowed('develop_province')]"
+															title = "develop_province"
+															description = "[SelectLocalization(GetScriptedGui('edm_busy_develop').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End), 'EDM_PICK_BUSY', 'EDM_PICK')]"
+															conditions = "[GetCabinetActionTooltip('develop_province')]"
+															on_action = "[GetScriptedGui('edm_pick_develop').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End)]"
+															on_action = "[GetVariableSystem.Set('edm_job', 'develop')]"
+														}
+													}
+													blockoverride "edm_province_busy" {
+														visible = "[GetScriptedGui('edm_busy_develop').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End)]"
+													}
+													blockoverride "edm_province_value" {
+														raw_text = "[Province.GetAverageDevelopment|1]"
+													}
+												}
+											}
+										}
+									}
+								}
+
+								edm_province_section = {
+									visible = "[GetVariableSystem.HasValue('edm_province_action', 'recover')]"
+									blockoverride "edm_province_title" {
+										text = "recovery_effort"
+									}
+									blockoverride "edm_province_value_title" {
+										text = "EDM_VALUE_RECOVER"
+									}
+									blockoverride "edm_province_rows" {
+										text_single = {
+											visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_provinces_recover'))]"
+											text = "EDM_NO_PROVINCES"
+											default_format = "#low;italic"
+										}
+
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 524
+											addrow = 40
+											datamodel = "[GetPlayer.MakeScope.GetList('edm_provinces_recover')]"
+
+											item = {
+												edm_province_row = {
+													blockoverride "edm_province_action" {
+														action_tooltip = {
+															click_type = left
+															click_mode = single
+															enabled = "[IsCabinetActionAllowed('recovery_effort')]"
+															title = "recovery_effort"
+															description = "[SelectLocalization(GetScriptedGui('edm_busy_recover').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End), 'EDM_PICK_BUSY', 'EDM_PICK')]"
+															conditions = "[GetCabinetActionTooltip('recovery_effort')]"
+															on_action = "[GetScriptedGui('edm_pick_recover').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End)]"
+															on_action = "[GetVariableSystem.Set('edm_job', 'recover')]"
+														}
+													}
+													blockoverride "edm_province_busy" {
+														visible = "[GetScriptedGui('edm_busy_recover').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End)]"
+													}
+													blockoverride "edm_province_value" {
+														raw_text = "[Province.GetAverageProsperity|%0]"
+													}
+												}
+											}
+										}
+									}
+								}
+
+								edm_province_section = {
+									visible = "[GetVariableSystem.HasValue('edm_province_action', 'integrate')]"
+									blockoverride "edm_province_title" {
+										text = "integrate_province"
+									}
+									blockoverride "edm_province_value_title" {
+										text = "EDM_VALUE_INTEGRATE"
+									}
+									blockoverride "edm_province_rows" {
+										text_single = {
+											visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_provinces_integrate'))]"
+											text = "EDM_NO_PROVINCES"
+											default_format = "#low;italic"
+										}
+
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 524
+											addrow = 40
+											datamodel = "[GetPlayer.MakeScope.GetList('edm_provinces_integrate')]"
+
+											item = {
+												edm_province_row = {
+													blockoverride "edm_province_action" {
+														action_tooltip = {
+															click_type = left
+															click_mode = single
+															enabled = "[Or(IsCabinetActionAllowed('integrate_province'), IsCabinetActionAllowed('integrate_area'))]"
+															title = "integrate_province"
+															description = "[SelectLocalization(GetScriptedGui('edm_busy_integrate').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End), 'EDM_PICK_BUSY', 'EDM_PICK')]"
+															conditions = "[GetCabinetActionTooltip('integrate_province')]"
+															on_action = "[GetScriptedGui('edm_pick_integrate').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End)]"
+															on_action = "[GetVariableSystem.Set('edm_job', 'integrate')]"
+														}
+													}
+													blockoverride "edm_province_busy" {
+														visible = "[GetScriptedGui('edm_busy_integrate').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End)]"
+													}
+													blockoverride "edm_province_value" {
+														raw_text = "[Province.GetAverageIntegration|%0]"
+													}
+												}
+											}
+										}
+									}
+								}
+
+								edm_province_section = {
+									visible = "[GetVariableSystem.HasValue('edm_province_action', 'religion')]"
+									blockoverride "edm_province_title" {
+										text = "promote_religion"
+									}
+									blockoverride "edm_province_value_title" {
+										text = "EDM_VALUE_RELIGION"
+									}
+									blockoverride "edm_province_rows" {
+										text_single = {
+											visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_provinces_religion'))]"
+											text = "EDM_NO_PROVINCES"
+											default_format = "#low;italic"
+										}
+
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 524
+											addrow = 40
+											datamodel = "[GetPlayer.MakeScope.GetList('edm_provinces_religion')]"
+
+											item = {
+												edm_province_row = {
+													blockoverride "edm_province_action" {
+														action_tooltip = {
+															click_type = left
+															click_mode = single
+															enabled = "[Or(IsCabinetActionAllowed('promote_religion'), IsCabinetActionAllowed('establish_religious_court'))]"
+															title = "promote_religion"
+															description = "[SelectLocalization(GetScriptedGui('edm_busy_religion').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End), 'EDM_PICK_BUSY', 'EDM_PICK')]"
+															conditions = "[GetCabinetActionTooltip('promote_religion')]"
+															on_action = "[GetScriptedGui('edm_pick_religion').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End)]"
+															on_action = "[GetVariableSystem.Set('edm_job', 'religion')]"
+														}
+													}
+													blockoverride "edm_province_busy" {
+														visible = "[GetScriptedGui('edm_busy_religion').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End)]"
+													}
+													blockoverride "edm_province_value" {
+														raw_text = "[Province.GetReligionPercentage(Player.GetReligion.Self)|%0]"
+													}
+												}
+											}
+										}
+									}
+								}
+
+								edm_province_section = {
+									visible = "[GetVariableSystem.HasValue('edm_province_action', 'culture')]"
+									blockoverride "edm_province_title" {
+										text = "promote_culture"
+									}
+									blockoverride "edm_province_value_title" {
+										text = "EDM_VALUE_CULTURE"
+									}
+									blockoverride "edm_province_rows" {
+										text_single = {
+											visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_provinces_culture'))]"
+											text = "EDM_NO_PROVINCES"
+											default_format = "#low;italic"
+										}
+
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 524
+											addrow = 40
+											datamodel = "[GetPlayer.MakeScope.GetList('edm_provinces_culture')]"
+
+											item = {
+												edm_province_row = {
+													blockoverride "edm_province_action" {
+														action_tooltip = {
+															click_type = left
+															click_mode = single
+															enabled = "[IsCabinetActionAllowed('promote_culture')]"
+															title = "promote_culture"
+															description = "[SelectLocalization(GetScriptedGui('edm_busy_culture').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End), 'EDM_PICK_BUSY', 'EDM_PICK')]"
+															conditions = "[GetCabinetActionTooltip('promote_culture')]"
+															on_action = "[GetScriptedGui('edm_pick_culture').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End)]"
+															on_action = "[GetVariableSystem.Set('edm_job', 'culture')]"
+														}
+													}
+													blockoverride "edm_province_busy" {
+														visible = "[GetScriptedGui('edm_busy_culture').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('edm_listed_province', Province.MakeScope).End)]"
+													}
+													blockoverride "edm_province_value" {
+														raw_text = "[Province.GetCulturePercentage(Player.GetCulture.Self)|%0]"
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+
+					hbox = {
+						visible = "[GetVariableSystem.HasValue('edm_tab', 'provinces')]"
+						layoutpolicy_horizontal = expanding
+						spacing = 6
+
+						edm_bottom_button = {
+							text = "EDM_CABINET"
+							action_tooltip = {
+								click_type = left
+								click_mode = single
+								title = "EDM_OPEN_CABINET"
+								on_action = "[OpenLateralViewWithParams('government', 'tabcontent = cabinet')]"
+							}
+						}
+
+						edm_bottom_button = {
+							text = "EDM_RELIGION"
+							action_tooltip = {
+								click_type = left
+								click_mode = single
+								title = "EDM_RELIGION_TT"
+								on_action = "[OpenLateralView('country_religion')]"
+							}
+						}
+					}
 				}
 			}
 		}
@@ -1199,6 +2246,12 @@ window = {
 
 	edm_market_menu = {
 		visible = "[And3(GetVariableSystem.Exists('edm_market_list'), Or3(Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings')), GetVariableSystem.HasValue('edm_tab', 'rgo'), GetVariableSystem.HasValue('edm_tab', 'towns')), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
+		position = { 624 44 }
+		allow_outside = yes
+	}
+
+	edm_adviser_menu = {
+		visible = "[And4(GetVariableSystem.Exists('edm_job'), GetVariableSystem.HasValue('edm_tab', 'provinces'), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet, GetPlayer.MakeScope.GetVariable('edm_job_province').IsSet)]"
 		position = { 624 44 }
 		allow_outside = yes
 	}
@@ -1318,14 +2371,15 @@ window = {
 					action_tooltip = {
 						click_type = left
 						click_mode = single
-						title = "EDM_TAB_RELIGION"
-						on_action = "[GetVariableSystem.Clear('edm_open')]"
-						on_action = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-						on_action = "[OpenLateralView('country_religion')]"
+						title = "EDM_TAB_PROVINCES"
+						on_action = "[GetVariableSystem.Set('edm_tab', 'provinces')]"
 					}
 				}
+				blockoverride "edm_tab_selected" {
+					visible = "[GetVariableSystem.HasValue('edm_tab', 'provinces')]"
+				}
 				blockoverride "edm_tab_icon" {
-					texture = "gfx/interface/icons/flat_icons/religion_primary.dds"
+					texture = "gfx/interface/icons/flat_icons/tabicons/government.dds"
 				}
 			}
 		}
@@ -1349,6 +2403,7 @@ window = {
 				click_mode = single
 				title = "EDM_OPEN_TT"
 				on_action = "[GetVariableSystem.Set('edm_open', 'yes')]"
+				on_action = "[GetVariableSystem.Clear('edm_job')]"
 				on_action = "[GetVariableSystem.Clear('edm_market_list')]"
 				on_action = "[GetScriptedGui('edm_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			}
@@ -1425,6 +2480,7 @@ widget = {
 		input_action = "reorg_units"
 		on_input_action_shortcut = "[LeftView.Close]"
 		on_input_action_shortcut = "[GetVariableSystem.Set('edm_open', 'yes')]"
+		on_input_action_shortcut = "[GetVariableSystem.Clear('edm_job')]"
 		on_input_action_shortcut = "[GetVariableSystem.Clear('edm_market_list')]"
 		on_input_action_shortcut = "[GetScriptedGui('edm_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 		tooltip_enabled = no
