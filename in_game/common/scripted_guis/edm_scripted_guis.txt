@@ -17,6 +17,7 @@ edm_clear = {
 		edm_clear_places = yes
 		edm_clear_provinces = yes
 		edm_forget_adviser = yes
+		edm_clear_countries = yes
 	}
 }
 
@@ -301,5 +302,21 @@ edm_send_culture = {
 			edm_order_culture = yes
 			edm_forget_adviser = yes
 		}
+	}
+}
+
+# The country whose diplomatic actions are shown
+edm_pick_country = {
+	scope = country
+	saved_scopes = { edm_listed_country }
+	effect = {
+		set_variable = { name = edm_dip_country value = scope:edm_listed_country }
+	}
+}
+
+edm_forget_country = {
+	scope = country
+	effect = {
+		remove_variable = edm_dip_country
 	}
 }

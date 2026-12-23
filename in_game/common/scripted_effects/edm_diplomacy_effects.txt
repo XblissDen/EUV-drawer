@@ -1,0 +1,78 @@
+﻿# The diplomacy tab, work in progress: nobody calls edm_find_countries while the tab is closed. Countries by their relation to us, up to 40 of each kind, the strongest first.
+# var:edm_dip_country is the country whose actions are shown. Scope: country
+
+edm_clear_countries = {
+	clear_variable_list = edm_countries_neighbors
+	clear_variable_list = edm_countries_allies
+	clear_variable_list = edm_countries_subjects
+	clear_variable_list = edm_countries_rivals
+	clear_variable_list = edm_countries_powers
+	remove_variable = edm_dip_country
+}
+
+edm_find_countries = {
+	save_scope_as = edm_country
+	edm_clear_countries = yes
+
+	ordered_neighbor_country = {
+		order_by = great_power_score
+		max = 40
+		check_range_bounds = no
+		edm_list_country = { list = edm_countries_neighbors }
+	}
+
+	# Whoever stands by us: the overlord, partners in a union, allies
+	overlord ?= {
+		edm_list_country = { list = edm_countries_allies }
+	}
+	every_union_partner = {
+		edm_list_country = { list = edm_countries_allies }
+	}
+	ordered_known_country = {
+		limit = { is_allied_with = { target = scope:edm_country } }
+		order_by = great_power_score
+		max = 40
+		check_range_bounds = no
+		edm_list_country = { list = edm_countries_allies }
+	}
+
+	ordered_subject = {
+		order_by = great_power_score
+		max = 40
+		check_range_bounds = no
+		edm_list_country = { list = edm_countries_subjects }
+	}
+
+	# Enemies in a war first
+	ordered_enemy = {
+		order_by = great_power_score
+		max = 40
+		check_range_bounds = no
+		edm_list_country = { list = edm_countries_rivals }
+	}
+	every_rival = {
+		edm_list_country = { list = edm_countries_rivals }
+	}
+
+	ordered_known_country = {
+		limit = { is_great_power = yes }
+		order_by = great_power_score
+		max = 40
+		check_range_bounds = no
+		edm_list_country = { list = edm_countries_powers }
+	}
+}
+
+# Scope: the listed country
+edm_list_country = {
+	save_scope_as = edm_listed_country
+	scope:edm_country = {
+		if = {
+			limit = {
+				NOT = { this = scope:edm_listed_country }
+				NOT = { is_target_in_variable_list = { name = $list$ target = scope:edm_listed_country } }
+			}
+			add_to_variable_list = { name = $list$ target = scope:edm_listed_country }
+		}
+	}
+}
