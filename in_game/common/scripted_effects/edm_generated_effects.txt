@@ -8,20 +8,20 @@ edm_clear_lists = {
 	clear_variable_list = edm_navy
 	clear_variable_map = edm_price_factor
 	clear_variable_list = edm_other
-	clear_variable_list = edm_trade_category
+	clear_variable_list = edm_basic_industry_category
 	clear_variable_list = edm_government_category
 	clear_variable_list = edm_infrastructure_category
+	clear_variable_list = edm_trade_category
 	clear_variable_list = edm_military_category
 	clear_variable_list = edm_naval_category
 	clear_variable_list = edm_defense_category
 	clear_variable_list = edm_weapons_industry_category
-	clear_variable_list = edm_basic_industry_category
-	clear_variable_list = edm_village_category
+	clear_variable_list = edm_consumer_goods_category
 	clear_variable_list = edm_rgo_building_category
 	clear_variable_list = edm_rgo_enhancement_category
-	clear_variable_list = edm_consumer_goods_category
-	clear_variable_list = edm_religious_category
 	clear_variable_list = edm_cultural_category
+	clear_variable_list = edm_village_category
+	clear_variable_list = edm_religious_category
 	clear_variable_list = edm_colonial_category
 }
 
@@ -39,266 +39,176 @@ edm_fill_lists = {
 		}
 	}
 
-	# trade_category
+	# basic_industry_category
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:llotja_seda } }
-		remove_list_variable = { name = edm_other target = building_type:llotja_seda }
-		add_to_variable_list = { name = edm_trade_category target = building_type:llotja_seda }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:mason } }
+		remove_list_variable = { name = edm_other target = building_type:mason }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:mason }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:wisselbank } }
-		remove_list_variable = { name = edm_other target = building_type:wisselbank }
-		add_to_variable_list = { name = edm_trade_category target = building_type:wisselbank }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tar_kiln } }
+		remove_list_variable = { name = edm_other target = building_type:tar_kiln }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tar_kiln }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:riksbank } }
-		remove_list_variable = { name = edm_other target = building_type:riksbank }
-		add_to_variable_list = { name = edm_trade_category target = building_type:riksbank }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:dyes_guild } }
+		remove_list_variable = { name = edm_other target = building_type:dyes_guild }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:dyes_guild }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:archive_of_the_indies } }
-		remove_list_variable = { name = edm_other target = building_type:archive_of_the_indies }
-		add_to_variable_list = { name = edm_trade_category target = building_type:archive_of_the_indies }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:dyes_workshop } }
+		remove_list_variable = { name = edm_other target = building_type:dyes_workshop }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:dyes_workshop }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:chi_macau_port } }
-		remove_list_variable = { name = edm_other target = building_type:chi_macau_port }
-		add_to_variable_list = { name = edm_trade_category target = building_type:chi_macau_port }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:dyesworks } }
+		remove_list_variable = { name = edm_other target = building_type:dyesworks }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:dyesworks }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:dutch_trade_outpost } }
-		remove_list_variable = { name = edm_other target = building_type:dutch_trade_outpost }
-		add_to_variable_list = { name = edm_trade_category target = building_type:dutch_trade_outpost }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:dyes_mill } }
+		remove_list_variable = { name = edm_other target = building_type:dyes_mill }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:dyes_mill }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:rahdar } }
-		remove_list_variable = { name = edm_other target = building_type:rahdar }
-		add_to_variable_list = { name = edm_trade_category target = building_type:rahdar }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:glass_guild } }
+		remove_list_variable = { name = edm_other target = building_type:glass_guild }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:glass_guild }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:ori_portuguese_quarters } }
-		remove_list_variable = { name = edm_other target = building_type:ori_portuguese_quarters }
-		add_to_variable_list = { name = edm_trade_category target = building_type:ori_portuguese_quarters }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:glass_workshop } }
+		remove_list_variable = { name = edm_other target = building_type:glass_workshop }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:glass_workshop }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:usa_national_bank } }
-		remove_list_variable = { name = edm_other target = building_type:usa_national_bank }
-		add_to_variable_list = { name = edm_trade_category target = building_type:usa_national_bank }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:glassworks } }
+		remove_list_variable = { name = edm_other target = building_type:glassworks }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:glassworks }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:usa_national_mint } }
-		remove_list_variable = { name = edm_other target = building_type:usa_national_mint }
-		add_to_variable_list = { name = edm_trade_category target = building_type:usa_national_mint }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:glass_mill } }
+		remove_list_variable = { name = edm_other target = building_type:glass_mill }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:glass_mill }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:sie_sienese_port } }
-		remove_list_variable = { name = edm_other target = building_type:sie_sienese_port }
-		add_to_variable_list = { name = edm_trade_category target = building_type:sie_sienese_port }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tannery } }
+		remove_list_variable = { name = edm_other target = building_type:tannery }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tannery }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:cas_royal_mint_of_segovia } }
-		remove_list_variable = { name = edm_other target = building_type:cas_royal_mint_of_segovia }
-		add_to_variable_list = { name = edm_trade_category target = building_type:cas_royal_mint_of_segovia }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tanning_workshop } }
+		remove_list_variable = { name = edm_other target = building_type:tanning_workshop }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tanning_workshop }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trade_office } }
-		remove_list_variable = { name = edm_other target = building_type:trade_office }
-		add_to_variable_list = { name = edm_trade_category target = building_type:trade_office }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tannery_manufactory } }
+		remove_list_variable = { name = edm_other target = building_type:tannery_manufactory }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tannery_manufactory }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:entrepot } }
-		remove_list_variable = { name = edm_other target = building_type:entrepot }
-		add_to_variable_list = { name = edm_trade_category target = building_type:entrepot }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tannery_mill } }
+		remove_list_variable = { name = edm_other target = building_type:tannery_mill }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tannery_mill }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trading_hub } }
-		remove_list_variable = { name = edm_other target = building_type:trading_hub }
-		add_to_variable_list = { name = edm_trade_category target = building_type:trading_hub }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:paper_guild } }
+		remove_list_variable = { name = edm_other target = building_type:paper_guild }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:paper_guild }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:customs_house } }
-		remove_list_variable = { name = edm_other target = building_type:customs_house }
-		add_to_variable_list = { name = edm_trade_category target = building_type:customs_house }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:paper_workshop } }
+		remove_list_variable = { name = edm_other target = building_type:paper_workshop }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:paper_workshop }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:stock_exchange } }
-		remove_list_variable = { name = edm_other target = building_type:stock_exchange }
-		add_to_variable_list = { name = edm_trade_category target = building_type:stock_exchange }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:paper_manufactory } }
+		remove_list_variable = { name = edm_other target = building_type:paper_manufactory }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:paper_manufactory }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:clearing_house } }
-		remove_list_variable = { name = edm_other target = building_type:clearing_house }
-		add_to_variable_list = { name = edm_trade_category target = building_type:clearing_house }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:paper_mill } }
+		remove_list_variable = { name = edm_other target = building_type:paper_mill }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:paper_mill }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:market_warehouse } }
-		remove_list_variable = { name = edm_other target = building_type:market_warehouse }
-		add_to_variable_list = { name = edm_trade_category target = building_type:market_warehouse }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:pottery_guild } }
+		remove_list_variable = { name = edm_other target = building_type:pottery_guild }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:pottery_guild }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:funduq } }
-		remove_list_variable = { name = edm_other target = building_type:funduq }
-		add_to_variable_list = { name = edm_trade_category target = building_type:funduq }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:pottery_workshop } }
+		remove_list_variable = { name = edm_other target = building_type:pottery_workshop }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:pottery_workshop }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:black_market } }
-		remove_list_variable = { name = edm_other target = building_type:black_market }
-		add_to_variable_list = { name = edm_trade_category target = building_type:black_market }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:pottery_manufactory } }
+		remove_list_variable = { name = edm_other target = building_type:pottery_manufactory }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:pottery_manufactory }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:smuggler_cove } }
-		remove_list_variable = { name = edm_other target = building_type:smuggler_cove }
-		add_to_variable_list = { name = edm_trade_category target = building_type:smuggler_cove }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:saltpeter_guild } }
+		remove_list_variable = { name = edm_other target = building_type:saltpeter_guild }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:saltpeter_guild }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:marketplace } }
-		remove_list_variable = { name = edm_other target = building_type:marketplace }
-		add_to_variable_list = { name = edm_trade_category target = building_type:marketplace }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:saltpeter_workshop } }
+		remove_list_variable = { name = edm_other target = building_type:saltpeter_workshop }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:saltpeter_workshop }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:merchants_quarters } }
-		remove_list_variable = { name = edm_other target = building_type:merchants_quarters }
-		add_to_variable_list = { name = edm_trade_category target = building_type:merchants_quarters }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:putrefaction_works } }
+		remove_list_variable = { name = edm_other target = building_type:putrefaction_works }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:putrefaction_works }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:grand_marketplace } }
-		remove_list_variable = { name = edm_other target = building_type:grand_marketplace }
-		add_to_variable_list = { name = edm_trade_category target = building_type:grand_marketplace }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:putrefaction_mill } }
+		remove_list_variable = { name = edm_other target = building_type:putrefaction_mill }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:putrefaction_mill }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:commerce_center } }
-		remove_list_variable = { name = edm_other target = building_type:commerce_center }
-		add_to_variable_list = { name = edm_trade_category target = building_type:commerce_center }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tools_guild } }
+		remove_list_variable = { name = edm_other target = building_type:tools_guild }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tools_guild }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:port_authority } }
-		remove_list_variable = { name = edm_other target = building_type:port_authority }
-		add_to_variable_list = { name = edm_trade_category target = building_type:port_authority }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tools_workshop } }
+		remove_list_variable = { name = edm_other target = building_type:tools_workshop }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tools_workshop }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trade_company_headquarters } }
-		remove_list_variable = { name = edm_other target = building_type:trade_company_headquarters }
-		add_to_variable_list = { name = edm_trade_category target = building_type:trade_company_headquarters }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:iron_foundry } }
+		remove_list_variable = { name = edm_other target = building_type:iron_foundry }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:iron_foundry }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trade_company_garrison } }
-		remove_list_variable = { name = edm_other target = building_type:trade_company_garrison }
-		add_to_variable_list = { name = edm_trade_category target = building_type:trade_company_garrison }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:iron_mill } }
+		remove_list_variable = { name = edm_other target = building_type:iron_mill }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:iron_mill }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trade_company_harbor } }
-		remove_list_variable = { name = edm_other target = building_type:trade_company_harbor }
-		add_to_variable_list = { name = edm_trade_category target = building_type:trade_company_harbor }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:apothecary } }
+		remove_list_variable = { name = edm_other target = building_type:apothecary }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:apothecary }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trade_company_local_venture } }
-		remove_list_variable = { name = edm_other target = building_type:trade_company_local_venture }
-		add_to_variable_list = { name = edm_trade_category target = building_type:trade_company_local_venture }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:steel_mill } }
+		remove_list_variable = { name = edm_other target = building_type:steel_mill }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:steel_mill }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trade_company_foreign_influence } }
-		remove_list_variable = { name = edm_other target = building_type:trade_company_foreign_influence }
-		add_to_variable_list = { name = edm_trade_category target = building_type:trade_company_foreign_influence }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:rural_glassmaker } }
+		remove_list_variable = { name = edm_other target = building_type:rural_glassmaker }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:rural_glassmaker }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trade_company_governance } }
-		remove_list_variable = { name = edm_other target = building_type:trade_company_governance }
-		add_to_variable_list = { name = edm_trade_category target = building_type:trade_company_governance }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tatara } }
+		remove_list_variable = { name = edm_other target = building_type:tatara }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tatara }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:hanseatic_kontor } }
-		remove_list_variable = { name = edm_other target = building_type:hanseatic_kontor }
-		add_to_variable_list = { name = edm_trade_category target = building_type:hanseatic_kontor }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:hanseatic_town_hall } }
-		remove_list_variable = { name = edm_other target = building_type:hanseatic_town_hall }
-		add_to_variable_list = { name = edm_trade_category target = building_type:hanseatic_town_hall }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:fondaco } }
-		remove_list_variable = { name = edm_other target = building_type:fondaco }
-		add_to_variable_list = { name = edm_trade_category target = building_type:fondaco }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:banking_office } }
-		remove_list_variable = { name = edm_other target = building_type:banking_office }
-		add_to_variable_list = { name = edm_trade_category target = building_type:banking_office }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tribes_of_galway } }
-		remove_list_variable = { name = edm_other target = building_type:tribes_of_galway }
-		add_to_variable_list = { name = edm_trade_category target = building_type:tribes_of_galway }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:caravanserai } }
-		remove_list_variable = { name = edm_other target = building_type:caravanserai }
-		add_to_variable_list = { name = edm_trade_category target = building_type:caravanserai }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:caravan_stop } }
-		remove_list_variable = { name = edm_other target = building_type:caravan_stop }
-		add_to_variable_list = { name = edm_trade_category target = building_type:caravan_stop }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:maghreb_palm_irrigation } }
-		remove_list_variable = { name = edm_other target = building_type:maghreb_palm_irrigation }
-		add_to_variable_list = { name = edm_trade_category target = building_type:maghreb_palm_irrigation }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:venetian_quarter } }
-		remove_list_variable = { name = edm_other target = building_type:venetian_quarter }
-		add_to_variable_list = { name = edm_trade_category target = building_type:venetian_quarter }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:galata } }
-		remove_list_variable = { name = edm_other target = building_type:galata }
-		add_to_variable_list = { name = edm_trade_category target = building_type:galata }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monument_llotja_de_mar_barcelona } }
-		remove_list_variable = { name = edm_other target = building_type:monument_llotja_de_mar_barcelona }
-		add_to_variable_list = { name = edm_trade_category target = building_type:monument_llotja_de_mar_barcelona }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monument_sa_llotja_de_palma } }
-		remove_list_variable = { name = edm_other target = building_type:monument_sa_llotja_de_palma }
-		add_to_variable_list = { name = edm_trade_category target = building_type:monument_sa_llotja_de_palma }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monument_consulado_de_bilbao } }
-		remove_list_variable = { name = edm_other target = building_type:monument_consulado_de_bilbao }
-		add_to_variable_list = { name = edm_trade_category target = building_type:monument_consulado_de_bilbao }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trans_saharan_trade_outposts } }
-		remove_list_variable = { name = edm_other target = building_type:trans_saharan_trade_outposts }
-		add_to_variable_list = { name = edm_trade_category target = building_type:trans_saharan_trade_outposts }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:por_feitoria } }
-		remove_list_variable = { name = edm_other target = building_type:por_feitoria }
-		add_to_variable_list = { name = edm_trade_category target = building_type:por_feitoria }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:por_trading_post } }
-		remove_list_variable = { name = edm_other target = building_type:por_trading_post }
-		add_to_variable_list = { name = edm_trade_category target = building_type:por_trading_post }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:german_river_toll_castle } }
-		remove_list_variable = { name = edm_other target = building_type:german_river_toll_castle }
-		add_to_variable_list = { name = edm_trade_category target = building_type:german_river_toll_castle }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:german_mountain_toll_castle } }
-		remove_list_variable = { name = edm_other target = building_type:german_mountain_toll_castle }
-		add_to_variable_list = { name = edm_trade_category target = building_type:german_mountain_toll_castle }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:al_qaysariyya_market } }
-		remove_list_variable = { name = edm_other target = building_type:al_qaysariyya_market }
-		add_to_variable_list = { name = edm_trade_category target = building_type:al_qaysariyya_market }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:clan_shipyards } }
+		remove_list_variable = { name = edm_other target = building_type:clan_shipyards }
+		add_to_variable_list = { name = edm_basic_industry_category target = building_type:clan_shipyards }
 	}
 
 	# government_category
@@ -748,6 +658,268 @@ edm_fill_lists = {
 		limit = { is_target_in_variable_list = { name = edm_other target = building_type:fulani_cattle_rearing_pen } }
 		remove_list_variable = { name = edm_other target = building_type:fulani_cattle_rearing_pen }
 		add_to_variable_list = { name = edm_infrastructure_category target = building_type:fulani_cattle_rearing_pen }
+	}
+
+	# trade_category
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:llotja_seda } }
+		remove_list_variable = { name = edm_other target = building_type:llotja_seda }
+		add_to_variable_list = { name = edm_trade_category target = building_type:llotja_seda }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:wisselbank } }
+		remove_list_variable = { name = edm_other target = building_type:wisselbank }
+		add_to_variable_list = { name = edm_trade_category target = building_type:wisselbank }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:riksbank } }
+		remove_list_variable = { name = edm_other target = building_type:riksbank }
+		add_to_variable_list = { name = edm_trade_category target = building_type:riksbank }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:archive_of_the_indies } }
+		remove_list_variable = { name = edm_other target = building_type:archive_of_the_indies }
+		add_to_variable_list = { name = edm_trade_category target = building_type:archive_of_the_indies }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:chi_macau_port } }
+		remove_list_variable = { name = edm_other target = building_type:chi_macau_port }
+		add_to_variable_list = { name = edm_trade_category target = building_type:chi_macau_port }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:dutch_trade_outpost } }
+		remove_list_variable = { name = edm_other target = building_type:dutch_trade_outpost }
+		add_to_variable_list = { name = edm_trade_category target = building_type:dutch_trade_outpost }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:rahdar } }
+		remove_list_variable = { name = edm_other target = building_type:rahdar }
+		add_to_variable_list = { name = edm_trade_category target = building_type:rahdar }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:ori_portuguese_quarters } }
+		remove_list_variable = { name = edm_other target = building_type:ori_portuguese_quarters }
+		add_to_variable_list = { name = edm_trade_category target = building_type:ori_portuguese_quarters }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:usa_national_bank } }
+		remove_list_variable = { name = edm_other target = building_type:usa_national_bank }
+		add_to_variable_list = { name = edm_trade_category target = building_type:usa_national_bank }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:usa_national_mint } }
+		remove_list_variable = { name = edm_other target = building_type:usa_national_mint }
+		add_to_variable_list = { name = edm_trade_category target = building_type:usa_national_mint }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:sie_sienese_port } }
+		remove_list_variable = { name = edm_other target = building_type:sie_sienese_port }
+		add_to_variable_list = { name = edm_trade_category target = building_type:sie_sienese_port }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:cas_royal_mint_of_segovia } }
+		remove_list_variable = { name = edm_other target = building_type:cas_royal_mint_of_segovia }
+		add_to_variable_list = { name = edm_trade_category target = building_type:cas_royal_mint_of_segovia }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trade_office } }
+		remove_list_variable = { name = edm_other target = building_type:trade_office }
+		add_to_variable_list = { name = edm_trade_category target = building_type:trade_office }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:entrepot } }
+		remove_list_variable = { name = edm_other target = building_type:entrepot }
+		add_to_variable_list = { name = edm_trade_category target = building_type:entrepot }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trading_hub } }
+		remove_list_variable = { name = edm_other target = building_type:trading_hub }
+		add_to_variable_list = { name = edm_trade_category target = building_type:trading_hub }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:customs_house } }
+		remove_list_variable = { name = edm_other target = building_type:customs_house }
+		add_to_variable_list = { name = edm_trade_category target = building_type:customs_house }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:stock_exchange } }
+		remove_list_variable = { name = edm_other target = building_type:stock_exchange }
+		add_to_variable_list = { name = edm_trade_category target = building_type:stock_exchange }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:clearing_house } }
+		remove_list_variable = { name = edm_other target = building_type:clearing_house }
+		add_to_variable_list = { name = edm_trade_category target = building_type:clearing_house }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:market_warehouse } }
+		remove_list_variable = { name = edm_other target = building_type:market_warehouse }
+		add_to_variable_list = { name = edm_trade_category target = building_type:market_warehouse }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:funduq } }
+		remove_list_variable = { name = edm_other target = building_type:funduq }
+		add_to_variable_list = { name = edm_trade_category target = building_type:funduq }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:black_market } }
+		remove_list_variable = { name = edm_other target = building_type:black_market }
+		add_to_variable_list = { name = edm_trade_category target = building_type:black_market }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:smuggler_cove } }
+		remove_list_variable = { name = edm_other target = building_type:smuggler_cove }
+		add_to_variable_list = { name = edm_trade_category target = building_type:smuggler_cove }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:marketplace } }
+		remove_list_variable = { name = edm_other target = building_type:marketplace }
+		add_to_variable_list = { name = edm_trade_category target = building_type:marketplace }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:merchants_quarters } }
+		remove_list_variable = { name = edm_other target = building_type:merchants_quarters }
+		add_to_variable_list = { name = edm_trade_category target = building_type:merchants_quarters }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:grand_marketplace } }
+		remove_list_variable = { name = edm_other target = building_type:grand_marketplace }
+		add_to_variable_list = { name = edm_trade_category target = building_type:grand_marketplace }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:commerce_center } }
+		remove_list_variable = { name = edm_other target = building_type:commerce_center }
+		add_to_variable_list = { name = edm_trade_category target = building_type:commerce_center }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:port_authority } }
+		remove_list_variable = { name = edm_other target = building_type:port_authority }
+		add_to_variable_list = { name = edm_trade_category target = building_type:port_authority }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trade_company_headquarters } }
+		remove_list_variable = { name = edm_other target = building_type:trade_company_headquarters }
+		add_to_variable_list = { name = edm_trade_category target = building_type:trade_company_headquarters }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trade_company_garrison } }
+		remove_list_variable = { name = edm_other target = building_type:trade_company_garrison }
+		add_to_variable_list = { name = edm_trade_category target = building_type:trade_company_garrison }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trade_company_harbor } }
+		remove_list_variable = { name = edm_other target = building_type:trade_company_harbor }
+		add_to_variable_list = { name = edm_trade_category target = building_type:trade_company_harbor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trade_company_local_venture } }
+		remove_list_variable = { name = edm_other target = building_type:trade_company_local_venture }
+		add_to_variable_list = { name = edm_trade_category target = building_type:trade_company_local_venture }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trade_company_foreign_influence } }
+		remove_list_variable = { name = edm_other target = building_type:trade_company_foreign_influence }
+		add_to_variable_list = { name = edm_trade_category target = building_type:trade_company_foreign_influence }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trade_company_governance } }
+		remove_list_variable = { name = edm_other target = building_type:trade_company_governance }
+		add_to_variable_list = { name = edm_trade_category target = building_type:trade_company_governance }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:hanseatic_kontor } }
+		remove_list_variable = { name = edm_other target = building_type:hanseatic_kontor }
+		add_to_variable_list = { name = edm_trade_category target = building_type:hanseatic_kontor }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:hanseatic_town_hall } }
+		remove_list_variable = { name = edm_other target = building_type:hanseatic_town_hall }
+		add_to_variable_list = { name = edm_trade_category target = building_type:hanseatic_town_hall }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:fondaco } }
+		remove_list_variable = { name = edm_other target = building_type:fondaco }
+		add_to_variable_list = { name = edm_trade_category target = building_type:fondaco }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:banking_office } }
+		remove_list_variable = { name = edm_other target = building_type:banking_office }
+		add_to_variable_list = { name = edm_trade_category target = building_type:banking_office }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tribes_of_galway } }
+		remove_list_variable = { name = edm_other target = building_type:tribes_of_galway }
+		add_to_variable_list = { name = edm_trade_category target = building_type:tribes_of_galway }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:caravanserai } }
+		remove_list_variable = { name = edm_other target = building_type:caravanserai }
+		add_to_variable_list = { name = edm_trade_category target = building_type:caravanserai }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:caravan_stop } }
+		remove_list_variable = { name = edm_other target = building_type:caravan_stop }
+		add_to_variable_list = { name = edm_trade_category target = building_type:caravan_stop }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:maghreb_palm_irrigation } }
+		remove_list_variable = { name = edm_other target = building_type:maghreb_palm_irrigation }
+		add_to_variable_list = { name = edm_trade_category target = building_type:maghreb_palm_irrigation }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:venetian_quarter } }
+		remove_list_variable = { name = edm_other target = building_type:venetian_quarter }
+		add_to_variable_list = { name = edm_trade_category target = building_type:venetian_quarter }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:galata } }
+		remove_list_variable = { name = edm_other target = building_type:galata }
+		add_to_variable_list = { name = edm_trade_category target = building_type:galata }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monument_llotja_de_mar_barcelona } }
+		remove_list_variable = { name = edm_other target = building_type:monument_llotja_de_mar_barcelona }
+		add_to_variable_list = { name = edm_trade_category target = building_type:monument_llotja_de_mar_barcelona }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monument_sa_llotja_de_palma } }
+		remove_list_variable = { name = edm_other target = building_type:monument_sa_llotja_de_palma }
+		add_to_variable_list = { name = edm_trade_category target = building_type:monument_sa_llotja_de_palma }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monument_consulado_de_bilbao } }
+		remove_list_variable = { name = edm_other target = building_type:monument_consulado_de_bilbao }
+		add_to_variable_list = { name = edm_trade_category target = building_type:monument_consulado_de_bilbao }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:trans_saharan_trade_outposts } }
+		remove_list_variable = { name = edm_other target = building_type:trans_saharan_trade_outposts }
+		add_to_variable_list = { name = edm_trade_category target = building_type:trans_saharan_trade_outposts }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:por_feitoria } }
+		remove_list_variable = { name = edm_other target = building_type:por_feitoria }
+		add_to_variable_list = { name = edm_trade_category target = building_type:por_feitoria }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:por_trading_post } }
+		remove_list_variable = { name = edm_other target = building_type:por_trading_post }
+		add_to_variable_list = { name = edm_trade_category target = building_type:por_trading_post }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:german_river_toll_castle } }
+		remove_list_variable = { name = edm_other target = building_type:german_river_toll_castle }
+		add_to_variable_list = { name = edm_trade_category target = building_type:german_river_toll_castle }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:german_mountain_toll_castle } }
+		remove_list_variable = { name = edm_other target = building_type:german_mountain_toll_castle }
+		add_to_variable_list = { name = edm_trade_category target = building_type:german_mountain_toll_castle }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:al_qaysariyya_market } }
+		remove_list_variable = { name = edm_other target = building_type:al_qaysariyya_market }
+		add_to_variable_list = { name = edm_trade_category target = building_type:al_qaysariyya_market }
 	}
 
 	# military_category
@@ -1333,304 +1505,6 @@ edm_fill_lists = {
 		add_to_variable_list = { name = edm_weapons_industry_category target = building_type:weapon_factory }
 	}
 
-	# basic_industry_category
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:mason } }
-		remove_list_variable = { name = edm_other target = building_type:mason }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:mason }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tar_kiln } }
-		remove_list_variable = { name = edm_other target = building_type:tar_kiln }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tar_kiln }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:dyes_guild } }
-		remove_list_variable = { name = edm_other target = building_type:dyes_guild }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:dyes_guild }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:dyes_workshop } }
-		remove_list_variable = { name = edm_other target = building_type:dyes_workshop }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:dyes_workshop }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:dyesworks } }
-		remove_list_variable = { name = edm_other target = building_type:dyesworks }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:dyesworks }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:dyes_mill } }
-		remove_list_variable = { name = edm_other target = building_type:dyes_mill }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:dyes_mill }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:glass_guild } }
-		remove_list_variable = { name = edm_other target = building_type:glass_guild }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:glass_guild }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:glass_workshop } }
-		remove_list_variable = { name = edm_other target = building_type:glass_workshop }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:glass_workshop }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:glassworks } }
-		remove_list_variable = { name = edm_other target = building_type:glassworks }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:glassworks }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:glass_mill } }
-		remove_list_variable = { name = edm_other target = building_type:glass_mill }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:glass_mill }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tannery } }
-		remove_list_variable = { name = edm_other target = building_type:tannery }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tannery }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tanning_workshop } }
-		remove_list_variable = { name = edm_other target = building_type:tanning_workshop }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tanning_workshop }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tannery_manufactory } }
-		remove_list_variable = { name = edm_other target = building_type:tannery_manufactory }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tannery_manufactory }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tannery_mill } }
-		remove_list_variable = { name = edm_other target = building_type:tannery_mill }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tannery_mill }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:paper_guild } }
-		remove_list_variable = { name = edm_other target = building_type:paper_guild }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:paper_guild }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:paper_workshop } }
-		remove_list_variable = { name = edm_other target = building_type:paper_workshop }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:paper_workshop }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:paper_manufactory } }
-		remove_list_variable = { name = edm_other target = building_type:paper_manufactory }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:paper_manufactory }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:paper_mill } }
-		remove_list_variable = { name = edm_other target = building_type:paper_mill }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:paper_mill }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:pottery_guild } }
-		remove_list_variable = { name = edm_other target = building_type:pottery_guild }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:pottery_guild }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:pottery_workshop } }
-		remove_list_variable = { name = edm_other target = building_type:pottery_workshop }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:pottery_workshop }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:pottery_manufactory } }
-		remove_list_variable = { name = edm_other target = building_type:pottery_manufactory }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:pottery_manufactory }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:saltpeter_guild } }
-		remove_list_variable = { name = edm_other target = building_type:saltpeter_guild }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:saltpeter_guild }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:saltpeter_workshop } }
-		remove_list_variable = { name = edm_other target = building_type:saltpeter_workshop }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:saltpeter_workshop }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:putrefaction_works } }
-		remove_list_variable = { name = edm_other target = building_type:putrefaction_works }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:putrefaction_works }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:putrefaction_mill } }
-		remove_list_variable = { name = edm_other target = building_type:putrefaction_mill }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:putrefaction_mill }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tools_guild } }
-		remove_list_variable = { name = edm_other target = building_type:tools_guild }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tools_guild }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tools_workshop } }
-		remove_list_variable = { name = edm_other target = building_type:tools_workshop }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tools_workshop }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:iron_foundry } }
-		remove_list_variable = { name = edm_other target = building_type:iron_foundry }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:iron_foundry }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:iron_mill } }
-		remove_list_variable = { name = edm_other target = building_type:iron_mill }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:iron_mill }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:apothecary } }
-		remove_list_variable = { name = edm_other target = building_type:apothecary }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:apothecary }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:steel_mill } }
-		remove_list_variable = { name = edm_other target = building_type:steel_mill }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:steel_mill }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:rural_glassmaker } }
-		remove_list_variable = { name = edm_other target = building_type:rural_glassmaker }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:rural_glassmaker }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tatara } }
-		remove_list_variable = { name = edm_other target = building_type:tatara }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:tatara }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:clan_shipyards } }
-		remove_list_variable = { name = edm_other target = building_type:clan_shipyards }
-		add_to_variable_list = { name = edm_basic_industry_category target = building_type:clan_shipyards }
-	}
-
-	# village_category
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:fishing_village } }
-		remove_list_variable = { name = edm_other target = building_type:fishing_village }
-		add_to_variable_list = { name = edm_village_category target = building_type:fishing_village }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:farming_village } }
-		remove_list_variable = { name = edm_other target = building_type:farming_village }
-		add_to_variable_list = { name = edm_village_category target = building_type:farming_village }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:forest_village } }
-		remove_list_variable = { name = edm_other target = building_type:forest_village }
-		add_to_variable_list = { name = edm_village_category target = building_type:forest_village }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:market_village } }
-		remove_list_variable = { name = edm_other target = building_type:market_village }
-		add_to_variable_list = { name = edm_village_category target = building_type:market_village }
-	}
-
-	# rgo_building_category
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:horse_breeders } }
-		remove_list_variable = { name = edm_other target = building_type:horse_breeders }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:horse_breeders }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:stone_quarry } }
-		remove_list_variable = { name = edm_other target = building_type:stone_quarry }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:stone_quarry }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:lumber_mill } }
-		remove_list_variable = { name = edm_other target = building_type:lumber_mill }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:lumber_mill }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:fiber_crops_farm } }
-		remove_list_variable = { name = edm_other target = building_type:fiber_crops_farm }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:fiber_crops_farm }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:sand_pit } }
-		remove_list_variable = { name = edm_other target = building_type:sand_pit }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:sand_pit }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:bog_iron_smelter } }
-		remove_list_variable = { name = edm_other target = building_type:bog_iron_smelter }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:bog_iron_smelter }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:clay_pit } }
-		remove_list_variable = { name = edm_other target = building_type:clay_pit }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:clay_pit }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:salt_collector } }
-		remove_list_variable = { name = edm_other target = building_type:salt_collector }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:salt_collector }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:fruit_orchard } }
-		remove_list_variable = { name = edm_other target = building_type:fruit_orchard }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:fruit_orchard }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:schwaz_mine } }
-		remove_list_variable = { name = edm_other target = building_type:schwaz_mine }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:schwaz_mine }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:charcoal_maker } }
-		remove_list_variable = { name = edm_other target = building_type:charcoal_maker }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:charcoal_maker }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:improved_charcoal_maker } }
-		remove_list_variable = { name = edm_other target = building_type:improved_charcoal_maker }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:improved_charcoal_maker }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:elephant_hunting_grounds } }
-		remove_list_variable = { name = edm_other target = building_type:elephant_hunting_grounds }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:elephant_hunting_grounds }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:sheep_farms } }
-		remove_list_variable = { name = edm_other target = building_type:sheep_farms }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:sheep_farms }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:shoen } }
-		remove_list_variable = { name = edm_other target = building_type:shoen }
-		add_to_variable_list = { name = edm_rgo_building_category target = building_type:shoen }
-	}
-
-	# rgo_enhancement_category
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:mercury_patio } }
-		remove_list_variable = { name = edm_other target = building_type:mercury_patio }
-		add_to_variable_list = { name = edm_rgo_enhancement_category target = building_type:mercury_patio }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:windmill } }
-		remove_list_variable = { name = edm_other target = building_type:windmill }
-		add_to_variable_list = { name = edm_rgo_enhancement_category target = building_type:windmill }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:local_smelters } }
-		remove_list_variable = { name = edm_other target = building_type:local_smelters }
-		add_to_variable_list = { name = edm_rgo_enhancement_category target = building_type:local_smelters }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:sawmill } }
-		remove_list_variable = { name = edm_other target = building_type:sawmill }
-		add_to_variable_list = { name = edm_rgo_enhancement_category target = building_type:sawmill }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:pomor_outpost } }
-		remove_list_variable = { name = edm_other target = building_type:pomor_outpost }
-		add_to_variable_list = { name = edm_rgo_enhancement_category target = building_type:pomor_outpost }
-	}
-
 	# consumer_goods_category
 	if = {
 		limit = { is_target_in_variable_list = { name = edm_other target = building_type:brewery } }
@@ -1813,151 +1687,108 @@ edm_fill_lists = {
 		add_to_variable_list = { name = edm_consumer_goods_category target = building_type:pounamou_carver }
 	}
 
-	# religious_category
+	# rgo_building_category
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:great_madrasa } }
-		remove_list_variable = { name = edm_other target = building_type:great_madrasa }
-		add_to_variable_list = { name = edm_religious_category target = building_type:great_madrasa }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:horse_breeders } }
+		remove_list_variable = { name = edm_other target = building_type:horse_breeders }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:horse_breeders }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tibetan_great_monastery } }
-		remove_list_variable = { name = edm_other target = building_type:tibetan_great_monastery }
-		add_to_variable_list = { name = edm_religious_category target = building_type:tibetan_great_monastery }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:stone_quarry } }
+		remove_list_variable = { name = edm_other target = building_type:stone_quarry }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:stone_quarry }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:great_temple_of_tenochtitlan } }
-		remove_list_variable = { name = edm_other target = building_type:great_temple_of_tenochtitlan }
-		add_to_variable_list = { name = edm_religious_category target = building_type:great_temple_of_tenochtitlan }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:lumber_mill } }
+		remove_list_variable = { name = edm_other target = building_type:lumber_mill }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:lumber_mill }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:ranganathaswamy_temple_building } }
-		remove_list_variable = { name = edm_other target = building_type:ranganathaswamy_temple_building }
-		add_to_variable_list = { name = edm_religious_category target = building_type:ranganathaswamy_temple_building }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:fiber_crops_farm } }
+		remove_list_variable = { name = edm_other target = building_type:fiber_crops_farm }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:fiber_crops_farm }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:venkateswara_temple } }
-		remove_list_variable = { name = edm_other target = building_type:venkateswara_temple }
-		add_to_variable_list = { name = edm_religious_category target = building_type:venkateswara_temple }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:sand_pit } }
+		remove_list_variable = { name = edm_other target = building_type:sand_pit }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:sand_pit }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:magistrato_alla_sanita } }
-		remove_list_variable = { name = edm_other target = building_type:magistrato_alla_sanita }
-		add_to_variable_list = { name = edm_religious_category target = building_type:magistrato_alla_sanita }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:bog_iron_smelter } }
+		remove_list_variable = { name = edm_other target = building_type:bog_iron_smelter }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:bog_iron_smelter }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:wat_chaiwatthanaram_temple_building } }
-		remove_list_variable = { name = edm_other target = building_type:wat_chaiwatthanaram_temple_building }
-		add_to_variable_list = { name = edm_religious_category target = building_type:wat_chaiwatthanaram_temple_building }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:clay_pit } }
+		remove_list_variable = { name = edm_other target = building_type:clay_pit }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:clay_pit }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:debere_meshwae } }
-		remove_list_variable = { name = edm_other target = building_type:debere_meshwae }
-		add_to_variable_list = { name = edm_religious_category target = building_type:debere_meshwae }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:salt_collector } }
+		remove_list_variable = { name = edm_other target = building_type:salt_collector }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:salt_collector }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:charite_of_berlin } }
-		remove_list_variable = { name = edm_other target = building_type:charite_of_berlin }
-		add_to_variable_list = { name = edm_religious_category target = building_type:charite_of_berlin }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:fruit_orchard } }
+		remove_list_variable = { name = edm_other target = building_type:fruit_orchard }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:fruit_orchard }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monastery } }
-		remove_list_variable = { name = edm_other target = building_type:monastery }
-		add_to_variable_list = { name = edm_religious_category target = building_type:monastery }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:schwaz_mine } }
+		remove_list_variable = { name = edm_other target = building_type:schwaz_mine }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:schwaz_mine }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:madrasa } }
-		remove_list_variable = { name = edm_other target = building_type:madrasa }
-		add_to_variable_list = { name = edm_religious_category target = building_type:madrasa }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:charcoal_maker } }
+		remove_list_variable = { name = edm_other target = building_type:charcoal_maker }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:charcoal_maker }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:sufi_lodge } }
-		remove_list_variable = { name = edm_other target = building_type:sufi_lodge }
-		add_to_variable_list = { name = edm_religious_category target = building_type:sufi_lodge }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:improved_charcoal_maker } }
+		remove_list_variable = { name = edm_other target = building_type:improved_charcoal_maker }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:improved_charcoal_maker }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:orthodox_monastery } }
-		remove_list_variable = { name = edm_other target = building_type:orthodox_monastery }
-		add_to_variable_list = { name = edm_religious_category target = building_type:orthodox_monastery }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:elephant_hunting_grounds } }
+		remove_list_variable = { name = edm_other target = building_type:elephant_hunting_grounds }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:elephant_hunting_grounds }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:miaphysite_monastery } }
-		remove_list_variable = { name = edm_other target = building_type:miaphysite_monastery }
-		add_to_variable_list = { name = edm_religious_category target = building_type:miaphysite_monastery }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:sheep_farms } }
+		remove_list_variable = { name = edm_other target = building_type:sheep_farms }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:sheep_farms }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:lutheran_preachers } }
-		remove_list_variable = { name = edm_other target = building_type:lutheran_preachers }
-		add_to_variable_list = { name = edm_religious_category target = building_type:lutheran_preachers }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:shoen } }
+		remove_list_variable = { name = edm_other target = building_type:shoen }
+		add_to_variable_list = { name = edm_rgo_building_category target = building_type:shoen }
+	}
+
+	# rgo_enhancement_category
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:mercury_patio } }
+		remove_list_variable = { name = edm_other target = building_type:mercury_patio }
+		add_to_variable_list = { name = edm_rgo_enhancement_category target = building_type:mercury_patio }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:calvinist_preachers } }
-		remove_list_variable = { name = edm_other target = building_type:calvinist_preachers }
-		add_to_variable_list = { name = edm_religious_category target = building_type:calvinist_preachers }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:windmill } }
+		remove_list_variable = { name = edm_other target = building_type:windmill }
+		add_to_variable_list = { name = edm_rgo_enhancement_category target = building_type:windmill }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:temple } }
-		remove_list_variable = { name = edm_other target = building_type:temple }
-		add_to_variable_list = { name = edm_religious_category target = building_type:temple }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:local_smelters } }
+		remove_list_variable = { name = edm_other target = building_type:local_smelters }
+		add_to_variable_list = { name = edm_rgo_enhancement_category target = building_type:local_smelters }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:order_stronghold } }
-		remove_list_variable = { name = edm_other target = building_type:order_stronghold }
-		add_to_variable_list = { name = edm_religious_category target = building_type:order_stronghold }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:sawmill } }
+		remove_list_variable = { name = edm_other target = building_type:sawmill }
+		add_to_variable_list = { name = edm_rgo_enhancement_category target = building_type:sawmill }
 	}
 	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:order_commandery } }
-		remove_list_variable = { name = edm_other target = building_type:order_commandery }
-		add_to_variable_list = { name = edm_religious_category target = building_type:order_commandery }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:seat_of_cardinal } }
-		remove_list_variable = { name = edm_other target = building_type:seat_of_cardinal }
-		add_to_variable_list = { name = edm_religious_category target = building_type:seat_of_cardinal }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:clan_family_shrine } }
-		remove_list_variable = { name = edm_other target = building_type:clan_family_shrine }
-		add_to_variable_list = { name = edm_religious_category target = building_type:clan_family_shrine }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:great_hill_complex } }
-		remove_list_variable = { name = edm_other target = building_type:great_hill_complex }
-		add_to_variable_list = { name = edm_religious_category target = building_type:great_hill_complex }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:gurgaddi } }
-		remove_list_variable = { name = edm_other target = building_type:gurgaddi }
-		add_to_variable_list = { name = edm_religious_category target = building_type:gurgaddi }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:sufi_mosque } }
-		remove_list_variable = { name = edm_other target = building_type:sufi_mosque }
-		add_to_variable_list = { name = edm_religious_category target = building_type:sufi_mosque }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:wali_songo_shrine } }
-		remove_list_variable = { name = edm_other target = building_type:wali_songo_shrine }
-		add_to_variable_list = { name = edm_religious_category target = building_type:wali_songo_shrine }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monument_bou_inania_madrasa } }
-		remove_list_variable = { name = edm_other target = building_type:monument_bou_inania_madrasa }
-		add_to_variable_list = { name = edm_religious_category target = building_type:monument_bou_inania_madrasa }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monument_great_mosque_algiers } }
-		remove_list_variable = { name = edm_other target = building_type:monument_great_mosque_algiers }
-		add_to_variable_list = { name = edm_religious_category target = building_type:monument_great_mosque_algiers }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monument_kairouan_mosque } }
-		remove_list_variable = { name = edm_other target = building_type:monument_kairouan_mosque }
-		add_to_variable_list = { name = edm_religious_category target = building_type:monument_kairouan_mosque }
-	}
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monument_qarawiyyin } }
-		remove_list_variable = { name = edm_other target = building_type:monument_qarawiyyin }
-		add_to_variable_list = { name = edm_religious_category target = building_type:monument_qarawiyyin }
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:pomor_outpost } }
+		remove_list_variable = { name = edm_other target = building_type:pomor_outpost }
+		add_to_variable_list = { name = edm_rgo_enhancement_category target = building_type:pomor_outpost }
 	}
 
 	# cultural_category
@@ -2305,6 +2136,175 @@ edm_fill_lists = {
 		limit = { is_target_in_variable_list = { name = edm_other target = building_type:gymnasium_building } }
 		remove_list_variable = { name = edm_other target = building_type:gymnasium_building }
 		add_to_variable_list = { name = edm_cultural_category target = building_type:gymnasium_building }
+	}
+
+	# village_category
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:fishing_village } }
+		remove_list_variable = { name = edm_other target = building_type:fishing_village }
+		add_to_variable_list = { name = edm_village_category target = building_type:fishing_village }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:farming_village } }
+		remove_list_variable = { name = edm_other target = building_type:farming_village }
+		add_to_variable_list = { name = edm_village_category target = building_type:farming_village }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:forest_village } }
+		remove_list_variable = { name = edm_other target = building_type:forest_village }
+		add_to_variable_list = { name = edm_village_category target = building_type:forest_village }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:market_village } }
+		remove_list_variable = { name = edm_other target = building_type:market_village }
+		add_to_variable_list = { name = edm_village_category target = building_type:market_village }
+	}
+
+	# religious_category
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:great_madrasa } }
+		remove_list_variable = { name = edm_other target = building_type:great_madrasa }
+		add_to_variable_list = { name = edm_religious_category target = building_type:great_madrasa }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:tibetan_great_monastery } }
+		remove_list_variable = { name = edm_other target = building_type:tibetan_great_monastery }
+		add_to_variable_list = { name = edm_religious_category target = building_type:tibetan_great_monastery }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:great_temple_of_tenochtitlan } }
+		remove_list_variable = { name = edm_other target = building_type:great_temple_of_tenochtitlan }
+		add_to_variable_list = { name = edm_religious_category target = building_type:great_temple_of_tenochtitlan }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:ranganathaswamy_temple_building } }
+		remove_list_variable = { name = edm_other target = building_type:ranganathaswamy_temple_building }
+		add_to_variable_list = { name = edm_religious_category target = building_type:ranganathaswamy_temple_building }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:venkateswara_temple } }
+		remove_list_variable = { name = edm_other target = building_type:venkateswara_temple }
+		add_to_variable_list = { name = edm_religious_category target = building_type:venkateswara_temple }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:magistrato_alla_sanita } }
+		remove_list_variable = { name = edm_other target = building_type:magistrato_alla_sanita }
+		add_to_variable_list = { name = edm_religious_category target = building_type:magistrato_alla_sanita }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:wat_chaiwatthanaram_temple_building } }
+		remove_list_variable = { name = edm_other target = building_type:wat_chaiwatthanaram_temple_building }
+		add_to_variable_list = { name = edm_religious_category target = building_type:wat_chaiwatthanaram_temple_building }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:debere_meshwae } }
+		remove_list_variable = { name = edm_other target = building_type:debere_meshwae }
+		add_to_variable_list = { name = edm_religious_category target = building_type:debere_meshwae }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:charite_of_berlin } }
+		remove_list_variable = { name = edm_other target = building_type:charite_of_berlin }
+		add_to_variable_list = { name = edm_religious_category target = building_type:charite_of_berlin }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monastery } }
+		remove_list_variable = { name = edm_other target = building_type:monastery }
+		add_to_variable_list = { name = edm_religious_category target = building_type:monastery }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:madrasa } }
+		remove_list_variable = { name = edm_other target = building_type:madrasa }
+		add_to_variable_list = { name = edm_religious_category target = building_type:madrasa }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:sufi_lodge } }
+		remove_list_variable = { name = edm_other target = building_type:sufi_lodge }
+		add_to_variable_list = { name = edm_religious_category target = building_type:sufi_lodge }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:orthodox_monastery } }
+		remove_list_variable = { name = edm_other target = building_type:orthodox_monastery }
+		add_to_variable_list = { name = edm_religious_category target = building_type:orthodox_monastery }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:miaphysite_monastery } }
+		remove_list_variable = { name = edm_other target = building_type:miaphysite_monastery }
+		add_to_variable_list = { name = edm_religious_category target = building_type:miaphysite_monastery }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:lutheran_preachers } }
+		remove_list_variable = { name = edm_other target = building_type:lutheran_preachers }
+		add_to_variable_list = { name = edm_religious_category target = building_type:lutheran_preachers }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:calvinist_preachers } }
+		remove_list_variable = { name = edm_other target = building_type:calvinist_preachers }
+		add_to_variable_list = { name = edm_religious_category target = building_type:calvinist_preachers }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:temple } }
+		remove_list_variable = { name = edm_other target = building_type:temple }
+		add_to_variable_list = { name = edm_religious_category target = building_type:temple }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:order_stronghold } }
+		remove_list_variable = { name = edm_other target = building_type:order_stronghold }
+		add_to_variable_list = { name = edm_religious_category target = building_type:order_stronghold }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:order_commandery } }
+		remove_list_variable = { name = edm_other target = building_type:order_commandery }
+		add_to_variable_list = { name = edm_religious_category target = building_type:order_commandery }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:seat_of_cardinal } }
+		remove_list_variable = { name = edm_other target = building_type:seat_of_cardinal }
+		add_to_variable_list = { name = edm_religious_category target = building_type:seat_of_cardinal }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:clan_family_shrine } }
+		remove_list_variable = { name = edm_other target = building_type:clan_family_shrine }
+		add_to_variable_list = { name = edm_religious_category target = building_type:clan_family_shrine }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:great_hill_complex } }
+		remove_list_variable = { name = edm_other target = building_type:great_hill_complex }
+		add_to_variable_list = { name = edm_religious_category target = building_type:great_hill_complex }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:gurgaddi } }
+		remove_list_variable = { name = edm_other target = building_type:gurgaddi }
+		add_to_variable_list = { name = edm_religious_category target = building_type:gurgaddi }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:sufi_mosque } }
+		remove_list_variable = { name = edm_other target = building_type:sufi_mosque }
+		add_to_variable_list = { name = edm_religious_category target = building_type:sufi_mosque }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:wali_songo_shrine } }
+		remove_list_variable = { name = edm_other target = building_type:wali_songo_shrine }
+		add_to_variable_list = { name = edm_religious_category target = building_type:wali_songo_shrine }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monument_bou_inania_madrasa } }
+		remove_list_variable = { name = edm_other target = building_type:monument_bou_inania_madrasa }
+		add_to_variable_list = { name = edm_religious_category target = building_type:monument_bou_inania_madrasa }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monument_great_mosque_algiers } }
+		remove_list_variable = { name = edm_other target = building_type:monument_great_mosque_algiers }
+		add_to_variable_list = { name = edm_religious_category target = building_type:monument_great_mosque_algiers }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monument_kairouan_mosque } }
+		remove_list_variable = { name = edm_other target = building_type:monument_kairouan_mosque }
+		add_to_variable_list = { name = edm_religious_category target = building_type:monument_kairouan_mosque }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:monument_qarawiyyin } }
+		remove_list_variable = { name = edm_other target = building_type:monument_qarawiyyin }
+		add_to_variable_list = { name = edm_religious_category target = building_type:monument_qarawiyyin }
 	}
 
 	# colonial_category
@@ -10085,20 +10085,20 @@ edm_fill_lists = {
 
 # Scope: country, see edm_market_effects.txt
 edm_sort_buildings = {
-	edm_sort_list = { list = edm_trade_category }
+	edm_sort_list = { list = edm_basic_industry_category }
 	edm_sort_list = { list = edm_government_category }
 	edm_sort_list = { list = edm_infrastructure_category }
+	edm_sort_list = { list = edm_trade_category }
 	edm_sort_list = { list = edm_military_category }
 	edm_sort_list = { list = edm_naval_category }
 	edm_sort_list = { list = edm_defense_category }
 	edm_sort_list = { list = edm_weapons_industry_category }
-	edm_sort_list = { list = edm_basic_industry_category }
-	edm_sort_list = { list = edm_village_category }
+	edm_sort_list = { list = edm_consumer_goods_category }
 	edm_sort_list = { list = edm_rgo_building_category }
 	edm_sort_list = { list = edm_rgo_enhancement_category }
-	edm_sort_list = { list = edm_consumer_goods_category }
-	edm_sort_list = { list = edm_religious_category }
 	edm_sort_list = { list = edm_cultural_category }
+	edm_sort_list = { list = edm_village_category }
+	edm_sort_list = { list = edm_religious_category }
 	edm_sort_list = { list = edm_colonial_category }
 	edm_sort_list = { list = edm_other }
 }
@@ -10106,13 +10106,6 @@ edm_sort_buildings = {
 # d009_across_the_pillars: runs only with this DLC. Without it the game notes unknown names in error.log when it loads this file, which
 # is harmless. Kept in effects of its own so that nothing else can be affected.
 edm_add_d009_across_the_pillars = {
-	# trade_category
-	if = {
-		limit = { is_target_in_variable_list = { name = edm_other target = building_type:saharan_trade_house } }
-		remove_list_variable = { name = edm_other target = building_type:saharan_trade_house }
-		add_to_variable_list = { name = edm_trade_category target = building_type:saharan_trade_house }
-	}
-
 	# government_category
 	if = {
 		limit = { is_target_in_variable_list = { name = edm_other target = building_type:qadi_office } }
@@ -10123,6 +10116,13 @@ edm_add_d009_across_the_pillars = {
 		limit = { is_target_in_variable_list = { name = edm_other target = building_type:italian_court_building } }
 		remove_list_variable = { name = edm_other target = building_type:italian_court_building }
 		add_to_variable_list = { name = edm_government_category target = building_type:italian_court_building }
+	}
+
+	# trade_category
+	if = {
+		limit = { is_target_in_variable_list = { name = edm_other target = building_type:saharan_trade_house } }
+		remove_list_variable = { name = edm_other target = building_type:saharan_trade_house }
+		add_to_variable_list = { name = edm_trade_category target = building_type:saharan_trade_house }
 	}
 
 	# military_category

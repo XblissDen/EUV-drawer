@@ -34,8 +34,8 @@ const modFiles = base => MOD_DIRS.flatMap(d => listFiles(path.join(base, d)).map
 // Script has no "category of this building type" trigger, so the category lists come from the game files.
 // They are shown in two columns, like in EU4, split so that both come out about equally tall.
 const COLUMNS = [
-  ['trade', 'government', 'infrastructure', 'military', 'naval', 'defense', 'weapons_industry', 'basic_industry'],
-  ['village', 'rgo_building', 'rgo_enhancement', 'consumer_goods', 'religious', 'cultural', 'colonial', 'estate'],
+  ['basic_industry', 'government', 'infrastructure', 'trade', 'military', 'naval', 'defense', 'weapons_industry'],
+  ['consumer_goods', 'rgo_building', 'rgo_enhancement', 'cultural', 'village', 'religious', 'colonial', 'estate'],
 ].map(column => column.map(c => `${c}_category`));
 const CATEGORIES = COLUMNS.flat();
 
