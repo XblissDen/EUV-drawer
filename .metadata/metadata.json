@@ -1,10 +1,10 @@
 {
-	"name": "Drawer: EU4-style Build Menu",
+	"name": "EU4-style Quick Menu",
 	"id": "eu5_drawer",
-	"version": "0.16.3",
+	"version": "1.0.0",
 	"game_id": "eu5",
 	"supported_game_version": "1.4.*",
-	"short_description": "Press B for one menu with buildings, armies, ships, diplomacy and more.",
+	"short_description": "Press B for one menu with buildings, raw goods, armies, ships, towns and provinces, like in EU4.",
 	"tags": [
 		"User Interface",
 		"Utilities"

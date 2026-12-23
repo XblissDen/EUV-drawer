@@ -2,7 +2,7 @@
  # Copy of the English texts. To translate: remove this line, then edit the texts.
  EDM_OTHER_BUILDINGS: "Other buildings"
  EDM_PRICE_NOTE: "Prices are for your capital and differ between markets"
- EDM_OPEN_TT: "Open the build menu"
+ EDM_OPEN_TT: "Open the quick menu"
  EDM_TAB_ARMY: "Army"
  EDM_TAB_NAVY: "Navy"
  EDM_TAB_DIPLOMACY: "Diplomacy"
