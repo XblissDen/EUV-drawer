@@ -17,7 +17,7 @@ edm_clear = {
 	}
 }
 
-# Market filter of the buildings and raw goods tabs
+# Market filter of the buildings, raw goods and towns tabs
 edm_choose_market = {
 	scope = country
 	saved_scopes = { edm_new_market }

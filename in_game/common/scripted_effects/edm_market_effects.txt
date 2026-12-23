@@ -1,4 +1,4 @@
-﻿# The market filter of the buildings and raw goods tabs. Scope of all effects: country
+﻿# The market filter of the buildings, raw goods and towns tabs. Scope of all effects: country
 #   edm_markets  list of markets the country has locations in, the capital's market first
 #   edm_market   the chosen market, not set means "all markets"
 #   edm_place    where prices are shown for a building that has no suitable location
@@ -97,6 +97,7 @@ edm_clear_places = {
 	clear_variable_map = edm_no_place
 	clear_variable_list = edm_to_measure
 	edm_clear_goods = yes
+	edm_clear_towns = yes
 	remove_variable = edm_measuring
 	remove_variable = edm_spots
 	remove_variable = edm_place
@@ -137,6 +138,7 @@ edm_update_places = {
 	}
 
 	edm_find_goods = yes
+	edm_find_towns = yes
 
 	if = {
 		limit = {

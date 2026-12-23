@@ -1,5 +1,5 @@
 ﻿# EU4-style build menu: the window, its tabs and the hotkey.
-# State lives in the GUI variables 'edm_open' and 'edm_tab' (buildings by default, army, navy, rgo). The window steps aside while a left panel is shown
+# State lives in the GUI variables 'edm_open' and 'edm_tab' (buildings by default, army, navy, rgo, towns). The window steps aside while a left panel is shown
 # (for example the "pick a location" panel) and comes back when that panel closes.
 
 types edm_types
@@ -577,6 +577,159 @@ types edm_types
 		}
 	}
 
+	# A group of locations on the towns tab
+	type edm_town_section = vbox {
+		layoutpolicy_horizontal = expanding
+		using = bg_paper_card
+
+		widget = {
+			layoutpolicy_horizontal = expanding
+			size = { -1 26 }
+			using = bg_card_header_01
+
+			text_single = {
+				block "edm_town_title" {}
+				parentanchor = vcenter|left
+				position = { 10 0 }
+				size = { 500 22 }
+				autoresize = no
+				align = left|nobaseline
+				fontsize = 15
+				default_format = "#subtle_name"
+			}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			margin = { 6 4 }
+
+			block "edm_town_rows" {}
+		}
+	}
+
+	type edm_town_row = widget {
+		size = { 524 40 }
+		datacontext = "[Scope.GetLocation]"
+
+		card_header_button_04 = {
+			size = { 100% 100% }
+
+			block "edm_town_action" {}
+
+			action_tooltip = {
+				click_type = right
+				click_mode = single
+				title = "GO_TO_LOCATION"
+				on_action = "[PanToLocation(Location.Self)]"
+			}
+		}
+
+		hbox = {
+			margin = { 8 0 }
+			spacing = 8
+			alwaystransparent = yes
+
+			icon = {
+				size = { 28 28 }
+				alwaystransparent = yes
+				texture = "[Location.GetRankIcon]"
+			}
+
+			text_single = {
+				maximumsize = { 200 -1 }
+				fontsize_min = 11
+				alwaystransparent = yes
+				align = left|nobaseline
+				text = "[Location.GetNameWithNoTooltip]"
+			}
+
+			expand = {}
+
+			text_single = {
+				size = { 90 20 }
+				autoresize = no
+				alwaystransparent = yes
+				align = right|nobaseline
+				fontsize = 14
+				raw_text = "[Location.GetTotalPopulation]@population!"
+			}
+
+			text_single = {
+				size = { 70 20 }
+				autoresize = no
+				alwaystransparent = yes
+				align = right|nobaseline
+				fontsize = 14
+				raw_text = "[Location.GetControl|%0]@control!"
+			}
+
+			block "edm_town_price" {}
+		}
+
+		# Red tint: not possible right now, the tooltip tells why
+		icon = {
+			block "edm_town_blocked" { visible = no }
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = color_red_texture
+			alpha = 0.35
+		}
+	}
+
+	type edm_town_upgrade_row = edm_town_row {
+		blockoverride "edm_town_action" {
+			# The game asks for a confirmation here too
+			action_tooltip = {
+				click_type = left
+				click_mode = confirm
+				enabled = "[Location.CanUpgradeRank]"
+				title = "[Location.GetUpgradeRankName]"
+				cost = "[Location.GetUpgradeRankPrice]"
+				description = "[Location.GetUpgradeRankDescription]"
+				effects = "[Location.GetUpgradeRankEffects]"
+				conditions = "[Location.GetUpgradeRankConditions]"
+				on_action = "[UpgradeLocationRank(Location.Self)]"
+			}
+
+			tooltipwidget = {
+				using = location_rank_tooltip
+			}
+		}
+
+		blockoverride "edm_town_price" {
+			text_single = {
+				size = { 90 20 }
+				autoresize = no
+				alwaystransparent = yes
+				align = right|nobaseline
+				fontsize_min = 10
+				raw_text = "[Location.GetUpgradeRankPrice]"
+			}
+		}
+
+		blockoverride "edm_town_blocked" {
+			visible = "[Not(Location.CanUpgradeRank)]"
+		}
+	}
+
+	type edm_town_rights_row = edm_town_row {
+		blockoverride "edm_town_action" {
+			action_tooltip = {
+				click_type = left
+				click_mode = single
+				enabled = "[ShowGrantLocationTownRights(Location.Self)]"
+				title = "GRANT_NEW_TOWN_RIGHTS"
+				on_action = "[GrantLocationTownRights(Location.Self)]"
+			}
+
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+
+		blockoverride "edm_town_blocked" {
+			visible = "[Not(ShowGrantLocationTownRights(Location.Self))]"
+		}
+	}
+
 	# Buttons below the lists, they open the game's own panels
 	type edm_bottom_button = button_regular {
 		layoutpolicy_horizontal = expanding
@@ -775,7 +928,7 @@ window = {
 
 				window_header_alt = {
 					blockoverride "header_text" {
-						text = "[SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'army'), 'EDM_TAB_ARMY', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'navy'), 'EDM_TAB_NAVY', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'rgo'), 'EDM_TAB_RGO', 'EDM_TAB_BUILDINGS')))]"
+						text = "[SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'army'), 'EDM_TAB_ARMY', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'navy'), 'EDM_TAB_NAVY', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'rgo'), 'EDM_TAB_RGO', SelectLocalization(GetVariableSystem.HasValue('edm_tab', 'towns'), 'EDM_TAB_TOWNS', 'EDM_TAB_BUILDINGS'))))]"
 					}
 					blockoverride "window_header_alt_color_texture" {
 						using = color_production_texture
@@ -848,9 +1001,9 @@ window = {
 						}
 					}
 
-					# Buildings and raw goods share the market filter
+					# Buildings, raw goods and towns share the market filter
 					edm_market_filter = {
-						visible = "[And(Or(Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings')), GetVariableSystem.HasValue('edm_tab', 'rgo')), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
+						visible = "[And(Or3(Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings')), GetVariableSystem.HasValue('edm_tab', 'rgo'), GetVariableSystem.HasValue('edm_tab', 'towns')), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
 					}
 
 					scrollbox = {
@@ -910,6 +1063,116 @@ window = {
 							on_action = "[OpenLateralView('goods_production')]"
 						}
 					}
+
+					# Towns
+					scrollbox = {
+						visible = "[GetVariableSystem.HasValue('edm_tab', 'towns')]"
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+
+						blockoverride "scrollbox_content" {
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								ignoreinvisible = yes
+								spacing = 6
+								max_update_rate = 4
+								visible = "[GetPlayer.MakeScope.GetVariable('edm_ready').IsSet]"
+
+								text_single = {
+									visible = "[And4(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_megalopolises')), IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_cities')), IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_towns')), IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_free_rights')))]"
+									text = "EDM_NO_TOWNS"
+									default_format = "#low;italic"
+								}
+
+								edm_town_section = {
+									visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_megalopolises')))]"
+									blockoverride "edm_town_title" {
+										text = "EDM_NEW_MEGALOPOLISES"
+									}
+									blockoverride "edm_town_rows" {
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 524
+											addrow = 44
+											datamodel = "[GetPlayer.MakeScope.GetList('edm_new_megalopolises')]"
+
+											item = {
+												edm_town_upgrade_row = {}
+											}
+										}
+									}
+								}
+
+								edm_town_section = {
+									visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_cities')))]"
+									blockoverride "edm_town_title" {
+										text = "EDM_NEW_CITIES"
+									}
+									blockoverride "edm_town_rows" {
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 524
+											addrow = 44
+											datamodel = "[GetPlayer.MakeScope.GetList('edm_new_cities')]"
+
+											item = {
+												edm_town_upgrade_row = {}
+											}
+										}
+									}
+								}
+
+								edm_town_section = {
+									visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_free_rights')))]"
+									blockoverride "edm_town_title" {
+										text = "EDM_FREE_RIGHTS"
+									}
+									blockoverride "edm_town_rows" {
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 524
+											addrow = 44
+											datamodel = "[GetPlayer.MakeScope.GetList('edm_free_rights')]"
+
+											item = {
+												edm_town_rights_row = {}
+											}
+										}
+									}
+								}
+
+								edm_town_section = {
+									visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_towns')))]"
+									blockoverride "edm_town_title" {
+										text = "EDM_NEW_TOWNS"
+									}
+									blockoverride "edm_town_rows" {
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 524
+											addrow = 44
+											datamodel = "[GetPlayer.MakeScope.GetList('edm_new_towns')]"
+
+											item = {
+												edm_town_upgrade_row = {}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+
+					edm_bottom_button = {
+						visible = "[GetVariableSystem.HasValue('edm_tab', 'towns')]"
+						text = "EDM_ALL_TOWNS"
+						action_tooltip = {
+							click_type = left
+							click_mode = single
+							title = "EDM_ALL_TOWNS_TT"
+							on_action = "[OpenLateralView('town_rights')]"
+						}
+					}
 				}
 			}
 		}
@@ -935,7 +1198,7 @@ window = {
 	}
 
 	edm_market_menu = {
-		visible = "[And3(GetVariableSystem.Exists('edm_market_list'), Or(Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings')), GetVariableSystem.HasValue('edm_tab', 'rgo')), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
+		visible = "[And3(GetVariableSystem.Exists('edm_market_list'), Or3(Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings')), GetVariableSystem.HasValue('edm_tab', 'rgo'), GetVariableSystem.HasValue('edm_tab', 'towns')), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
 		position = { 624 44 }
 		allow_outside = yes
 	}
@@ -1039,10 +1302,11 @@ window = {
 						click_type = left
 						click_mode = single
 						title = "EDM_TAB_TOWNS"
-						on_action = "[GetVariableSystem.Clear('edm_open')]"
-						on_action = "[GetScriptedGui('edm_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-						on_action = "[OpenLateralView('town_rights')]"
+						on_action = "[GetVariableSystem.Set('edm_tab', 'towns')]"
 					}
+				}
+				blockoverride "edm_tab_selected" {
+					visible = "[GetVariableSystem.HasValue('edm_tab', 'towns')]"
 				}
 				blockoverride "edm_tab_icon" {
 					texture = "gfx/interface/icons/flat_icons/building_default.dds"

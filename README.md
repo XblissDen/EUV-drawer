@@ -6,6 +6,7 @@ Works with any set of mods and in any playset position: it only adds its own fil
 Buildings, raw goods (RGO), land units and ships are picked right in the menu; the other tabs open the game's own panels.
 Buildings and raw goods show their price and the monthly income of one more level in your best location for them. The market filter
 at the top limits this, and the places offered for building, to one market.
+The towns tab lists the locations that can become a town or a city, and those with room for urban rights.
 Buildings and units from DLC are listed if you own it, but the mod needs no DLC. Units from other mods are not listed (use the "Templates and all units"
 button for them); their buildings are under "Other buildings".
 
@@ -25,7 +26,7 @@ The repository root is the mod itself, so most files can be edited directly:
 - `main_menu/localization/` - texts; English and Russian are written by hand
 
 `tools/build.mjs` (needs Node.js and the game) generates the rest: the `edm_generated_*` files with the building
-categories and unit lists, and copies of the English texts for untranslated languages. It also checks the mod for mistakes.
+categories, unit lists and the conditions for towns, and copies of the English texts for untranslated languages. It also checks the mod for mistakes.
 
 - Check and regenerate: `node tools/build.mjs`
 - Same, then copy to the game's mod folder: `node tools/build.mjs --install`

@@ -23,3 +23,8 @@ edm_is_in_chosen_market = {
 		market ?= scope:edm_chosen_market
 	}
 }
+
+edm_has_room_for_town_rights = {
+	NOT = { location_rank = location_rank:rural_settlement }
+	has_max_town_rights = no
+}

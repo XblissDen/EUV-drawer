@@ -1,0 +1,41 @@
+﻿# The towns tab: own locations (of the chosen market) that can get a higher rank or urban rights. Up to 30 of each kind.
+# The conditions come from the game's files, see edm_generated_triggers.txt.
+
+edm_clear_towns = {
+	clear_variable_list = edm_new_megalopolises
+	clear_variable_list = edm_new_cities
+	clear_variable_list = edm_new_towns
+	clear_variable_list = edm_free_rights
+}
+
+# Uses scope:edm_country and scope:edm_chosen_market from edm_update_places
+edm_find_towns = {
+	edm_list_towns = { who = edm_can_become_megalopolis list = edm_new_megalopolises }
+	edm_list_towns = { who = edm_can_become_city list = edm_new_cities }
+	edm_list_towns = { who = edm_can_become_town list = edm_new_towns }
+	if = {
+		limit = { modifier:can_grant_town_rights = yes }
+		edm_list_towns = { who = edm_has_room_for_town_rights list = edm_free_rights }
+	}
+}
+
+edm_list_towns = {
+	ordered_owned_location = {
+		limit = {
+			edm_is_in_chosen_market = yes
+			$who$ = yes
+		}
+		# Many people under good control first. Without any control the population alone decides.
+		order_by = {
+			value = local_control
+			add = 0.01
+			multiply = population
+		}
+		max = 30
+		check_range_bounds = no
+		save_scope_as = edm_listed_place
+		scope:edm_country = {
+			add_to_variable_list = { name = $list$ target = scope:edm_listed_place }
+		}
+	}
+}
