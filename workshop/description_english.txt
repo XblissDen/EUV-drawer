@@ -11,6 +11,9 @@ Missing the EU4 menu that opened with [b]B[/b], also known as the macrobuilder? 
 [/list]
 Buildings, raw goods and towns can be limited to one market with the filter at the top.
 
+[h2]Future updates[/h2]
+The current tabs will keep improving to become even handier and more useful. New tabs are planned too, where they make sense.
+
 [h2]How to open it[/h2]
 Press [b]B[/b] or click the small button at the left edge of the screen. The key follows the game's "Reorganize units" binding. With units selected, it still reorganizes them.
 
