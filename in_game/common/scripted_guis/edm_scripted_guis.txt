@@ -268,15 +268,13 @@ edm_send_religion = {
 	saved_scopes = { edm_adviser }
 	is_shown = {
 		edm_can_send_adviser = { who = edm_province_has_other_religions works = edm_works_on_religion }
-		# Only those of our own faith convert others
-		scope:edm_adviser.cabinet_member ?= { religion = root.religion }
+		edm_adviser_may_convert = yes
 	}
 	effect = {
 		if = {
 			limit = {
 				edm_can_send_adviser = { who = edm_province_has_other_religions works = edm_works_on_religion }
-				# Only those of our own faith convert others
-				scope:edm_adviser.cabinet_member ?= { religion = root.religion }
+				edm_adviser_may_convert = yes
 			}
 			edm_replace_worker = { works = edm_works_on_religion }
 			edm_order_religion = yes

@@ -3,13 +3,13 @@
 # nothing there either, and edm_can_send_adviser checks the same conditions.
 # Scope: country, scope:edm_adviser is the cabinet seat, var:edm_job_province the province.
 
+# Lists every cabinet seat: like in the cabinet itself, a seat nobody is appointed to can be given a job too.
 # works: a trigger edm_works_on_*
 edm_list_advisers = {
 	edm_forget_adviser = yes
 	set_variable = { name = edm_job_province value = scope:edm_listed_province }
 	save_scope_as = edm_country
 	every_cabinet = {
-		limit = { exists = cabinet_member }
 		save_scope_as = edm_listed_adviser
 		scope:edm_country = {
 			add_to_variable_list = { name = edm_advisers target = scope:edm_listed_adviser }

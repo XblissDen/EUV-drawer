@@ -141,13 +141,24 @@ edm_adviser_is_there = {
 	scope:edm_adviser = { $works$ = yes }
 }
 
+# Only those of our own faith convert others. An empty seat has no faith to be wrong
+edm_adviser_may_convert = {
+	save_temporary_scope_as = edm_country
+	scope:edm_adviser = {
+		trigger_if = {
+			limit = { exists = cabinet_member }
+			cabinet_member = { religion = scope:edm_country.religion }
+		}
+	}
+}
+
 # Can scope:edm_adviser be sent to var:edm_job_province? Everything the game asks for besides what IsCabinetActionAllowed
-# answers in the window: the seat is taken and the province needs it. Somebody else there is replaced, see edm_send_*.
+# answers in the window: the province needs it. The seat may be empty, the game allows that as well. Somebody else there is
+# replaced, see edm_send_*.
 edm_can_send_adviser = {
 	exists = scope:edm_adviser
 	has_variable = edm_job_province
 	save_temporary_scope_as = edm_country
-	scope:edm_adviser = { exists = cabinet_member }
 	var:edm_job_province = {
 		save_temporary_scope_as = edm_listed_province
 		$who$ = yes

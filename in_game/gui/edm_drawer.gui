@@ -940,7 +940,10 @@ types edm_types
 
 				text_single = {
 					visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_advisers'))]"
-					text = "EDM_NO_ADVISERS"
+					size = { 460 24 }
+					autoresize = no
+					align = center|nobaseline
+					text = "CABINETS_SCROLL_LIST_EMPTY"
 					default_format = "#low;italic"
 				}
 
@@ -1286,12 +1289,25 @@ types edm_types
 				alwaystransparent = yes
 
 				text_single = {
+					visible = "[Cabinet.IsCharacterSet]"
 					size = { 360 20 }
 					autoresize = no
 					fontsize_min = 11
 					alwaystransparent = yes
 					align = left|nobaseline
 					text = "[Cabinet.GetCharacter.GetNameWithNoTooltip]"
+				}
+
+				# Nobody is appointed, the seat can work all the same
+				text_single = {
+					visible = "[Not(Cabinet.IsCharacterSet)]"
+					size = { 360 20 }
+					autoresize = no
+					fontsize_min = 11
+					alwaystransparent = yes
+					align = left|nobaseline
+					default_format = "#low;italic"
+					text = "EMPTY_CABINET_SLOT"
 				}
 
 				# What they do now
@@ -1320,9 +1336,18 @@ types edm_types
 			}
 
 			text_single = {
+				visible = "[Cabinet.IsCharacterSet]"
 				alwaystransparent = yes
 				align = right|nobaseline
 				block "edm_adviser_skill" {}
+			}
+
+			text_single = {
+				visible = "[Not(Cabinet.IsCharacterSet)]"
+				alwaystransparent = yes
+				align = right|nobaseline
+				default_format = "#low"
+				raw_text = "0"
 			}
 
 			icon = {

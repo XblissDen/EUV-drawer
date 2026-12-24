@@ -21,6 +21,7 @@ Press [b]B[/b] or click the small button at the left edge of the screen. The key
 [list]
 [*]Made for EU5 1.4.
 [*]Only adds its own files and replaces none of the game's, so it should work with other mods and in any playset position.
+[*]Tested together with Glorp UI.
 [*]Can be added to a running campaign.
 [*]Needs no DLC. Buildings and units from DLC you own are listed too.
 [*]Buildings from other mods appear under "Other buildings". Units from other mods are not listed, use the "Templates and all units" button for them.
