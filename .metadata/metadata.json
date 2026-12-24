@@ -1,7 +1,7 @@
 {
 	"name": "Quick Menu (EU4-style Macrobuilder)",
 	"id": "eu5_drawer",
-	"version": "1.0.5",
+	"version": "1.0.6",
 	"game_id": "eu5",
 	"supported_game_version": "1.4.*",
 	"short_description": "Press B for one menu with buildings, raw goods, armies, ships, towns and provinces, like in EU4.",

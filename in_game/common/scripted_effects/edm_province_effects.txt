@@ -1,4 +1,4 @@
-﻿# The provinces tab: own provinces a cabinet action is worth it for, up to 40 for every action. Those a cabinet
+﻿# The provinces tab: own provinces a cabinet action is worth it for. The window shows the first 40, a search looks at all of them. Those a cabinet
 # member already works on come first, then the best ones, or the order chosen by a click on a column title.
 # Scope of all effects: country
 
@@ -138,7 +138,7 @@ edm_find_provinces_for = {
 				add = 1000000
 			}
 		}
-		max = 40
+		max = 1000
 		check_range_bounds = no
 		edm_list_province = { list = edm_provinces_$job$ }
 	}

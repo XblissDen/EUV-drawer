@@ -1,6 +1,7 @@
 ﻿# EU4-style build menu: the window, its tabs and the hotkey.
 # State lives in the GUI variables 'edm_open' and 'edm_tab' (buildings by default, army, navy, rgo, towns, provinces,
-# diplomacy), and in 'edm_province_action' and 'edm_dip_group' on the last two tabs. The window steps aside while a left panel is shown
+# diplomacy), and in 'edm_province_action' and 'edm_dip_group' on the last two tabs. 'edm_search_<tab>' is the text in the
+# search box of a tab in lower case. The window steps aside while a left panel is shown
 # (for example the "pick a location" panel) and comes back when that panel closes.
 
 # The arrow itself is black: golden, white and glowing when the list is sorted by it
@@ -29,6 +30,16 @@ types edm_types
 
 		edm_building_cell_content = {
 			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_best_place', BuildingType.MakeScope).GetLocation]"
+		}
+
+		edm_search_mark = {
+			visible = "[Not(StringIsEmpty(GetVariableSystem.Get('edm_search_buildings')))]"
+			blockoverride "edm_search_miss" {
+				visible = "[Not(Or3(StringContains(ToLowerCase(Localize('EDM_BUILDING_NAME')), GetVariableSystem.Get('edm_search_buildings')), StringContains(Localize('EDM_BUILDING_NAME'), Localize('EDM_SEARCH_BUILDINGS')), StringContains(BuildingType.GetName, GetVariableSystem.Get('edm_search_buildings'))))]"
+			}
+			blockoverride "edm_search_hit" {
+				visible = "[Or3(StringContains(ToLowerCase(Localize('EDM_BUILDING_NAME')), GetVariableSystem.Get('edm_search_buildings')), StringContains(Localize('EDM_BUILDING_NAME'), Localize('EDM_SEARCH_BUILDINGS')), StringContains(BuildingType.GetName, GetVariableSystem.Get('edm_search_buildings')))]"
+			}
 		}
 	}
 
@@ -216,6 +227,16 @@ types edm_types
 		edm_goods_cell_content = {
 			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap('edm_best_place', Goods.MakeScope).GetLocation]"
 		}
+
+		edm_search_mark = {
+			visible = "[Not(StringIsEmpty(GetVariableSystem.Get('edm_search_rgo')))]"
+			blockoverride "edm_search_miss" {
+				visible = "[Not(Or3(StringContains(ToLowerCase(Localize(Goods.GetKey)), GetVariableSystem.Get('edm_search_rgo')), StringContains(Localize(Goods.GetKey), Localize('EDM_SEARCH_RGO')), StringContains(Goods.GetKey, GetVariableSystem.Get('edm_search_rgo'))))]"
+			}
+			blockoverride "edm_search_hit" {
+				visible = "[Or3(StringContains(ToLowerCase(Localize(Goods.GetKey)), GetVariableSystem.Get('edm_search_rgo')), StringContains(Localize(Goods.GetKey), Localize('EDM_SEARCH_RGO')), StringContains(Goods.GetKey, GetVariableSystem.Get('edm_search_rgo')))]"
+			}
+		}
 	}
 
 	type edm_goods_cell_content = widget {
@@ -315,6 +336,67 @@ types edm_types
 			using = color_red_texture
 			alpha = 0.35
 		}
+	}
+
+	# A search in the grids of buildings and raw goods: a golden frame around what is found, the rest is darkened.
+	# A condition gets no plain name from a building type or a good, only a text does. BuildingType.GetName brings the
+	# name in the game's files as well.
+	type edm_search_mark = widget {
+		size = { 100% 100% }
+		alwaystransparent = yes
+
+		icon = {
+			block "edm_search_miss" {}
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = color_black_texture
+			alpha = 0.7
+		}
+
+		icon = {
+			block "edm_search_hit" {}
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = color_bone_texture
+			alpha = 0.15
+		}
+
+		icon = {
+			block "edm_search_hit" {}
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = tile_frame_squared_texture
+			using = color_new_gold
+		}
+	}
+
+	# The search box of a tab. Set "edm_search_input" and "edm_search_clear"
+	type edm_search_box = widget {
+		layoutpolicy_horizontal = expanding
+		size = { -1 32 }
+
+		hbox = {
+			spacing = 6
+			margin = { 4 0 }
+
+			icon = {
+				size = { 20 20 }
+				alwaystransparent = yes
+				texture = "gfx/interface/icons/flat_icons/search_icon.dds"
+				using = color_bone
+			}
+
+			editbox_single = {
+				block "edm_search_input" {}
+			}
+
+			block "edm_search_clear" {}
+		}
+	}
+
+	type edm_nothing_found = text_single {
+		text = "EDM_NOTHING_FOUND"
+		default_format = "#low;italic"
 	}
 
 	# Previous or next market, looks like the arrows of the game's own market filter
@@ -603,6 +685,7 @@ types edm_types
 				click_mode = single
 				title = "EDM_OPEN_TT"
 				on_action = "[GetVariableSystem.Set('edm_open', 'yes')]"
+				on_action = "[GetVariableSystem.Set('edm_opened', 'yes')]"
 				on_action = "[GetVariableSystem.Clear('edm_job')]"
 				on_action = "[GetVariableSystem.Clear('edm_market_list')]"
 				on_action = "[GetScriptedGui('edm_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
@@ -646,7 +729,7 @@ types edm_types
 	# A card of a location: rank and name, below them people, control and the price of the next rank or the urban rights.
 	# The numbers are inside the button, so a click on them works like one on the card.
 	type edm_town_card = widget {
-		size = { 260 52 }
+		block "edm_town_card_size" { size = { 260 52 } }
 		datacontext = "[Scope.GetLocation]"
 
 		card_header_button_04 = {
@@ -815,6 +898,49 @@ types edm_types
 					}
 					edm_free_right = {
 						visible = "[And(LessThan_int32(Add_int32(GetDataModelSize(Location.GetTownRights), '(int32)2'), Location.GetPossibleTownRights), LessThan_int32(Location.GetPossibleTownRights, '(int32)4'))]"
+					}
+				}
+			}
+		}
+	}
+
+	# One of the lists of the towns tab during a search: a location a line, the title only if something is found
+	type edm_town_found = vbox {
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+
+		widget = {
+			visible = "[GreaterThan_int32(PdxGuiWidget.AccessParent.FindChild('edm_found').CountVisibleChildren, '(int32)0')]"
+			layoutpolicy_horizontal = expanding
+			size = { -1 30 }
+
+			text_single = {
+				block "edm_town_title" {}
+				parentanchor = vcenter|left
+				position = { 10 0 }
+				size = { 500 22 }
+				autoresize = no
+				align = left|nobaseline
+				fontsize = 15
+				default_format = "#subtle_name"
+			}
+		}
+
+		dynamicgridbox = {
+			name = "edm_found"
+			block "edm_town_list" {}
+
+			item = {
+				widget = {
+					size = { 540 56 }
+					datacontext = "[Scope.GetLocation]"
+					visible = "[Or(StringContains(ToLowerCase(Location.GetNameWithNoTooltip), GetVariableSystem.Get('edm_search_towns')), Or(StringContains(Location.GetTag, GetVariableSystem.Get('edm_search_towns')), StringContains(Location.GetNameWithNoTooltip, Localize('EDM_SEARCH_TOWNS'))))]"
+
+					block "edm_town_found_card" {
+						edm_town_upgrade_card = {
+							blockoverride "edm_town_card_size" { size = { 540 52 } }
+							blockoverride "edm_town_name_size" { size = { 460 20 } }
+						}
 					}
 				}
 			}
@@ -1051,12 +1177,14 @@ types edm_types
 	}
 
 	# The numbers show by location what they are made of. They are inside the button, so a click on them chooses the province too
+	# Without a search the list shows the first 40
 	type edm_province_row = widget {
-		size = { 524 36 }
+		size = { 524 40 }
 		datacontext = "[Scope.GetProvince]"
+		visible = "[And(Or(LessThan_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)40'), Not(StringIsEmpty(GetVariableSystem.Get('edm_search_provinces')))), Or(StringContains(ToLowerCase(Province.GetNameWithNoTooltip), GetVariableSystem.Get('edm_search_provinces')), Or(StringContains(ToLowerCase(Province.GetCapital.GetNameWithNoTooltip), GetVariableSystem.Get('edm_search_provinces')), Or(StringContains(Province.GetCapital.GetTag, GetVariableSystem.Get('edm_search_provinces')), Or(StringContains(Province.GetNameWithNoTooltip, Localize('EDM_SEARCH_PROVINCES')), StringContains(Province.GetCapital.GetNameWithNoTooltip, Localize('EDM_SEARCH_PROVINCES')))))))]"
 
 		card_header_button_04 = {
-			size = { 100% 100% }
+			size = { 100% 36 }
 			tooltipwidget = { BasicFunctionalTooltip = {} }
 
 			block "edm_province_action" {}
@@ -2076,6 +2204,27 @@ window = {
 	movable = no
 	visible = "[And3(GetPlayer.IsValid, GetVariableSystem.Exists('edm_open'), Not(LeftView.IsShown))]"
 
+	# Opened anew: forget the searches. They stay when the window only stepped aside for a left panel
+	widget = {
+		size = { 0 0 }
+		visible_at_creation = no
+		visible = "[GetVariableSystem.Exists('edm_opened')]"
+
+		state = {
+			name = _show
+			duration = 0.01
+			on_finish = "[PdxClearEditBoxText(PdxGuiWidget.AccessParent.FindChild('edm_search_buildings'))]"
+			on_finish = "[GetVariableSystem.Clear('edm_search_buildings')]"
+			on_finish = "[PdxClearEditBoxText(PdxGuiWidget.AccessParent.FindChild('edm_search_rgo'))]"
+			on_finish = "[GetVariableSystem.Clear('edm_search_rgo')]"
+			on_finish = "[PdxClearEditBoxText(PdxGuiWidget.AccessParent.FindChild('edm_search_towns'))]"
+			on_finish = "[GetVariableSystem.Clear('edm_search_towns')]"
+			on_finish = "[PdxClearEditBoxText(PdxGuiWidget.AccessParent.FindChild('edm_search_provinces'))]"
+			on_finish = "[GetVariableSystem.Clear('edm_search_provinces')]"
+			on_finish = "[GetVariableSystem.Clear('edm_opened')]"
+		}
+	}
+
 	vbox = {
 		using = lateralview_margins
 
@@ -2168,6 +2317,84 @@ window = {
 						visible = "[And(Or3(Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings')), GetVariableSystem.HasValue('edm_tab', 'rgo'), GetVariableSystem.HasValue('edm_tab', 'towns')), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
 					}
 
+					edm_search_box = {
+						visible = "[And(Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings')), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
+						blockoverride "edm_search_input" {
+							name = "edm_search_buildings"
+							ontextedited = "[GetVariableSystem.Set('edm_search_buildings', ToLowerCase(GetTextFromSelfOrAnyChildEditbox(PdxGuiWidget.Self)))]"
+							ontextchanged = "[GetVariableSystem.Set('edm_search_buildings', ToLowerCase(GetTextFromSelfOrAnyChildEditbox(PdxGuiWidget.Self)))]"
+						}
+						blockoverride "edm_search_clear" {
+							ui_direction_button = {
+								visible = "[Not(StringIsEmpty(GetVariableSystem.Get('edm_search_buildings')))]"
+								size = { 22 22 }
+								blockoverride "button_texture" {
+									texture = "gfx/interface/buttons/flats/clean_text.dds"
+								}
+								tooltipwidget = { BasicFunctionalTooltip = {} }
+								action_tooltip = {
+									click_type = left
+									click_mode = single
+									title = "SEARCHBAR_CLEAR_TEXT"
+									on_action = "[PdxClearEditBoxText(PdxGuiWidget.AccessParent.FindChild('edm_search_buildings'))]"
+									on_action = "[GetVariableSystem.Clear('edm_search_buildings')]"
+								}
+							}
+						}
+					}
+
+					edm_search_box = {
+						visible = "[And(GetVariableSystem.HasValue('edm_tab', 'rgo'), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
+						blockoverride "edm_search_input" {
+							name = "edm_search_rgo"
+							ontextedited = "[GetVariableSystem.Set('edm_search_rgo', ToLowerCase(GetTextFromSelfOrAnyChildEditbox(PdxGuiWidget.Self)))]"
+							ontextchanged = "[GetVariableSystem.Set('edm_search_rgo', ToLowerCase(GetTextFromSelfOrAnyChildEditbox(PdxGuiWidget.Self)))]"
+						}
+						blockoverride "edm_search_clear" {
+							ui_direction_button = {
+								visible = "[Not(StringIsEmpty(GetVariableSystem.Get('edm_search_rgo')))]"
+								size = { 22 22 }
+								blockoverride "button_texture" {
+									texture = "gfx/interface/buttons/flats/clean_text.dds"
+								}
+								tooltipwidget = { BasicFunctionalTooltip = {} }
+								action_tooltip = {
+									click_type = left
+									click_mode = single
+									title = "SEARCHBAR_CLEAR_TEXT"
+									on_action = "[PdxClearEditBoxText(PdxGuiWidget.AccessParent.FindChild('edm_search_rgo'))]"
+									on_action = "[GetVariableSystem.Clear('edm_search_rgo')]"
+								}
+							}
+						}
+					}
+
+					edm_search_box = {
+						visible = "[And(GetVariableSystem.HasValue('edm_tab', 'towns'), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
+						blockoverride "edm_search_input" {
+							name = "edm_search_towns"
+							ontextedited = "[GetVariableSystem.Set('edm_search_towns', ToLowerCase(GetTextFromSelfOrAnyChildEditbox(PdxGuiWidget.Self)))]"
+							ontextchanged = "[GetVariableSystem.Set('edm_search_towns', ToLowerCase(GetTextFromSelfOrAnyChildEditbox(PdxGuiWidget.Self)))]"
+						}
+						blockoverride "edm_search_clear" {
+							ui_direction_button = {
+								visible = "[Not(StringIsEmpty(GetVariableSystem.Get('edm_search_towns')))]"
+								size = { 22 22 }
+								blockoverride "button_texture" {
+									texture = "gfx/interface/buttons/flats/clean_text.dds"
+								}
+								tooltipwidget = { BasicFunctionalTooltip = {} }
+								action_tooltip = {
+									click_type = left
+									click_mode = single
+									title = "SEARCHBAR_CLEAR_TEXT"
+									on_action = "[PdxClearEditBoxText(PdxGuiWidget.AccessParent.FindChild('edm_search_towns'))]"
+									on_action = "[GetVariableSystem.Clear('edm_search_towns')]"
+								}
+							}
+						}
+					}
+
 					scrollbox = {
 						visible = "[Or(Not(GetVariableSystem.Exists('edm_tab')), GetVariableSystem.HasValue('edm_tab', 'buildings'))]"
 						layoutpolicy_horizontal = expanding
@@ -2247,7 +2474,7 @@ window = {
 								}
 
 								edm_town_section = {
-									visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_towns')))]"
+									visible = "[And(Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_towns'))), StringIsEmpty(GetVariableSystem.Get('edm_search_towns')))]"
 									blockoverride "edm_town_title" {
 										text = "TOWN_RIGHTS_TEXT"
 									}
@@ -2268,7 +2495,7 @@ window = {
 								}
 
 								edm_town_section = {
-									visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_megalopolises')))]"
+									visible = "[And(Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_megalopolises'))), StringIsEmpty(GetVariableSystem.Get('edm_search_towns')))]"
 									blockoverride "edm_town_title" {
 										text = "EDM_NEW_MEGALOPOLISES"
 									}
@@ -2279,7 +2506,7 @@ window = {
 											datamodel_wrap = 2
 											addcolumn = 264
 											addrow = 56
-											datamodel = "[GetPlayer.MakeScope.GetList('edm_new_megalopolises')]"
+											datamodel = "[DataModelFirst(GetPlayer.MakeScope.GetList('edm_new_megalopolises'), '(int32)30')]"
 
 											item = {
 												edm_town_upgrade_card = {}
@@ -2289,7 +2516,7 @@ window = {
 								}
 
 								edm_town_section = {
-									visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_cities')))]"
+									visible = "[And(Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_cities'))), StringIsEmpty(GetVariableSystem.Get('edm_search_towns')))]"
 									blockoverride "edm_town_title" {
 										text = "EDM_NEW_CITIES"
 									}
@@ -2300,7 +2527,7 @@ window = {
 											datamodel_wrap = 2
 											addcolumn = 264
 											addrow = 56
-											datamodel = "[GetPlayer.MakeScope.GetList('edm_new_cities')]"
+											datamodel = "[DataModelFirst(GetPlayer.MakeScope.GetList('edm_new_cities'), '(int32)30')]"
 
 											item = {
 												edm_town_upgrade_card = {}
@@ -2310,7 +2537,7 @@ window = {
 								}
 
 								edm_town_section = {
-									visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_towns')))]"
+									visible = "[And(Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_towns'))), StringIsEmpty(GetVariableSystem.Get('edm_search_towns')))]"
 									blockoverride "edm_town_title" {
 										text = "EDM_NEW_TOWNS"
 									}
@@ -2321,12 +2548,55 @@ window = {
 											datamodel_wrap = 2
 											addcolumn = 264
 											addrow = 56
-											datamodel = "[GetPlayer.MakeScope.GetList('edm_new_towns')]"
+											datamodel = "[DataModelFirst(GetPlayer.MakeScope.GetList('edm_new_towns'), '(int32)30')]"
 
 											item = {
 												edm_town_upgrade_card = {}
 											}
 										}
+									}
+								}
+
+								# Results of the search
+								vbox = {
+									visible = "[Not(StringIsEmpty(GetVariableSystem.Get('edm_search_towns')))]"
+									layoutpolicy_horizontal = expanding
+									ignoreinvisible = yes
+
+									vbox = {
+										name = "edm_results"
+										layoutpolicy_horizontal = expanding
+										ignoreinvisible = yes
+
+										edm_town_found = {
+											blockoverride "edm_town_title" { text = "TOWN_RIGHTS_TEXT" }
+											blockoverride "edm_town_list" { datamodel = "[GetPlayer.MakeScope.GetList('edm_towns')]" }
+											blockoverride "edm_town_found_card" {
+												edm_town_rights_card = {
+													blockoverride "edm_town_card_size" { size = { 540 52 } }
+													blockoverride "edm_town_name_size" { size = { 440 20 } }
+												}
+											}
+										}
+
+										edm_town_found = {
+											blockoverride "edm_town_title" { text = "EDM_NEW_MEGALOPOLISES" }
+											blockoverride "edm_town_list" { datamodel = "[GetPlayer.MakeScope.GetList('edm_new_megalopolises')]" }
+										}
+
+										edm_town_found = {
+											blockoverride "edm_town_title" { text = "EDM_NEW_CITIES" }
+											blockoverride "edm_town_list" { datamodel = "[GetPlayer.MakeScope.GetList('edm_new_cities')]" }
+										}
+
+										edm_town_found = {
+											blockoverride "edm_town_title" { text = "EDM_NEW_TOWNS" }
+											blockoverride "edm_town_list" { datamodel = "[GetPlayer.MakeScope.GetList('edm_new_towns')]" }
+										}
+									}
+
+									edm_nothing_found = {
+										visible = "[LessThan_float(PdxGuiWidget.AccessParent.FindChild('edm_results').GetSizeY, '(float)5.0')]"
 									}
 								}
 							}
@@ -2484,6 +2754,32 @@ window = {
 						}
 					}
 
+					edm_search_box = {
+						visible = "[And(GetVariableSystem.HasValue('edm_tab', 'provinces'), GetPlayer.MakeScope.GetVariable('edm_ready').IsSet)]"
+						blockoverride "edm_search_input" {
+							name = "edm_search_provinces"
+							ontextedited = "[GetVariableSystem.Set('edm_search_provinces', ToLowerCase(GetTextFromSelfOrAnyChildEditbox(PdxGuiWidget.Self)))]"
+							ontextchanged = "[GetVariableSystem.Set('edm_search_provinces', ToLowerCase(GetTextFromSelfOrAnyChildEditbox(PdxGuiWidget.Self)))]"
+						}
+						blockoverride "edm_search_clear" {
+							ui_direction_button = {
+								visible = "[Not(StringIsEmpty(GetVariableSystem.Get('edm_search_provinces')))]"
+								size = { 22 22 }
+								blockoverride "button_texture" {
+									texture = "gfx/interface/buttons/flats/clean_text.dds"
+								}
+								tooltipwidget = { BasicFunctionalTooltip = {} }
+								action_tooltip = {
+									click_type = left
+									click_mode = single
+									title = "SEARCHBAR_CLEAR_TEXT"
+									on_action = "[PdxClearEditBoxText(PdxGuiWidget.AccessParent.FindChild('edm_search_provinces'))]"
+									on_action = "[GetVariableSystem.Clear('edm_search_provinces')]"
+								}
+							}
+						}
+					}
+
 					scrollbox = {
 						visible = "[GetVariableSystem.HasValue('edm_tab', 'provinces')]"
 						layoutpolicy_horizontal = expanding
@@ -2544,10 +2840,12 @@ window = {
 											default_format = "#low;italic"
 										}
 
-										fixedgridbox = {
-											layoutpolicy_horizontal = expanding
-											addcolumn = 524
-											addrow = 40
+										edm_nothing_found = {
+											visible = "[And(Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_provinces_control'))), EqualTo_int32(PdxGuiWidget.AccessParent.FindChild('edm_found').CountVisibleChildren, '(int32)0'))]"
+										}
+
+										dynamicgridbox = {
+											name = "edm_found"
 											datamodel = "[GetPlayer.MakeScope.GetList('edm_provinces_control')]"
 
 											item = {
@@ -2625,10 +2923,12 @@ window = {
 											default_format = "#low;italic"
 										}
 
-										fixedgridbox = {
-											layoutpolicy_horizontal = expanding
-											addcolumn = 524
-											addrow = 40
+										edm_nothing_found = {
+											visible = "[And(Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_provinces_develop'))), EqualTo_int32(PdxGuiWidget.AccessParent.FindChild('edm_found').CountVisibleChildren, '(int32)0'))]"
+										}
+
+										dynamicgridbox = {
+											name = "edm_found"
 											datamodel = "[GetPlayer.MakeScope.GetList('edm_provinces_develop')]"
 
 											item = {
@@ -2719,10 +3019,12 @@ window = {
 											default_format = "#low;italic"
 										}
 
-										fixedgridbox = {
-											layoutpolicy_horizontal = expanding
-											addcolumn = 524
-											addrow = 40
+										edm_nothing_found = {
+											visible = "[And(Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_provinces_recover'))), EqualTo_int32(PdxGuiWidget.AccessParent.FindChild('edm_found').CountVisibleChildren, '(int32)0'))]"
+										}
+
+										dynamicgridbox = {
+											name = "edm_found"
 											datamodel = "[GetPlayer.MakeScope.GetList('edm_provinces_recover')]"
 
 											item = {
@@ -2813,10 +3115,12 @@ window = {
 											default_format = "#low;italic"
 										}
 
-										fixedgridbox = {
-											layoutpolicy_horizontal = expanding
-											addcolumn = 524
-											addrow = 40
+										edm_nothing_found = {
+											visible = "[And(Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_provinces_integrate'))), EqualTo_int32(PdxGuiWidget.AccessParent.FindChild('edm_found').CountVisibleChildren, '(int32)0'))]"
+										}
+
+										dynamicgridbox = {
+											name = "edm_found"
 											datamodel = "[GetPlayer.MakeScope.GetList('edm_provinces_integrate')]"
 
 											item = {
@@ -2907,10 +3211,12 @@ window = {
 											default_format = "#low;italic"
 										}
 
-										fixedgridbox = {
-											layoutpolicy_horizontal = expanding
-											addcolumn = 524
-											addrow = 40
+										edm_nothing_found = {
+											visible = "[And(Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_provinces_religion'))), EqualTo_int32(PdxGuiWidget.AccessParent.FindChild('edm_found').CountVisibleChildren, '(int32)0'))]"
+										}
+
+										dynamicgridbox = {
+											name = "edm_found"
 											datamodel = "[GetPlayer.MakeScope.GetList('edm_provinces_religion')]"
 
 											item = {
@@ -3001,10 +3307,12 @@ window = {
 											default_format = "#low;italic"
 										}
 
-										fixedgridbox = {
-											layoutpolicy_horizontal = expanding
-											addcolumn = 524
-											addrow = 40
+										edm_nothing_found = {
+											visible = "[And(Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_provinces_culture'))), EqualTo_int32(PdxGuiWidget.AccessParent.FindChild('edm_found').CountVisibleChildren, '(int32)0'))]"
+										}
+
+										dynamicgridbox = {
+											name = "edm_found"
 											datamodel = "[GetPlayer.MakeScope.GetList('edm_provinces_culture')]"
 
 											item = {
@@ -3614,6 +3922,7 @@ widget = {
 		input_action = "reorg_units"
 		on_input_action_shortcut = "[LeftView.Close]"
 		on_input_action_shortcut = "[GetVariableSystem.Set('edm_open', 'yes')]"
+		on_input_action_shortcut = "[GetVariableSystem.Set('edm_opened', 'yes')]"
 		on_input_action_shortcut = "[GetVariableSystem.Clear('edm_job')]"
 		on_input_action_shortcut = "[GetVariableSystem.Clear('edm_market_list')]"
 		on_input_action_shortcut = "[GetScriptedGui('edm_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"

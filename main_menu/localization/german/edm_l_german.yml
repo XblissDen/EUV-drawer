@@ -40,6 +40,13 @@
  EDM_VALUE_RELIGION: "Our religion"
  EDM_VALUE_CULTURE: "Our culture"
  EDM_NO_PROVINCES: "No province needs this"
+ EDM_NOTHING_FOUND: "Nothing found"
+ EDM_BUILDING_NAME: "[BuildingType.GetNameWithNoTooltip]"
+ # The text of a search with a capital first letter, so that names in other alphabets are found as well
+ EDM_SEARCH_BUILDINGS: "[GetVariableSystem.Get('edm_search_buildings')|U]"
+ EDM_SEARCH_RGO: "[GetVariableSystem.Get('edm_search_rgo')|U]"
+ EDM_SEARCH_TOWNS: "[GetVariableSystem.Get('edm_search_towns')|U]"
+ EDM_SEARCH_PROVINCES: "[GetVariableSystem.Get('edm_search_provinces')|U]"
  EDM_SORT_TT: "Sort by this column. First click: from the highest to the lowest. Second: from the lowest to the highest. Third: the usual order again, where this is worth it most comes first.\nProvinces somebody already works on always stay on top."
  EDM_CABINET: "Cabinet"
  EDM_OPEN_CABINET: "Open the cabinet"

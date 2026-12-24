@@ -39,6 +39,13 @@
  EDM_VALUE_RELIGION: "Наша религия"
  EDM_VALUE_CULTURE: "Наша культура"
  EDM_NO_PROVINCES: "Ни одной провинции это не нужно"
+ EDM_NOTHING_FOUND: "Ничего не найдено"
+ EDM_BUILDING_NAME: "[BuildingType.GetNameWithNoTooltip]"
+ # The text of a search with a capital first letter, so that names in other alphabets are found as well
+ EDM_SEARCH_BUILDINGS: "[GetVariableSystem.Get('edm_search_buildings')|U]"
+ EDM_SEARCH_RGO: "[GetVariableSystem.Get('edm_search_rgo')|U]"
+ EDM_SEARCH_TOWNS: "[GetVariableSystem.Get('edm_search_towns')|U]"
+ EDM_SEARCH_PROVINCES: "[GetVariableSystem.Get('edm_search_provinces')|U]"
  EDM_SORT_TT: "Сортировка по этому столбцу. Первый клик: от большего к меньшему. Второй: от меньшего к большему. Третий: снова обычный порядок, сначала те, где это выгоднее всего.\nПровинции, где уже идёт работа, всегда сверху."
  EDM_CABINET: "Кабинет"
  EDM_OPEN_CABINET: "Открыть кабинет"

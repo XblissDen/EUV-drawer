@@ -9,7 +9,7 @@ Missing the EU4 menu that opened with [b]B[/b], also known as the [url=https://e
 [*][b]Provinces:[/b] where control, development, recovery, integration, conversion or assimilation is worth it most. Choose a cabinet member and send them there without leaving the menu. A red "!" tells you that a province needs recovery or integration and nobody works on it.
 [*][b]Diplomacy:[/b] work in progress, closed for now.
 [/list]
-Buildings, raw goods and towns can be limited to one market with the filter at the top.
+Buildings, raw goods and towns can be limited to one market with the filter at the top. These tabs and the provinces have a search by name.
 
 [h2]Future updates[/h2]
 The current tabs will keep improving to become even handier and more useful. New tabs are planned too, where they make sense.
