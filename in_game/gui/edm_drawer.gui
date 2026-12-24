@@ -902,6 +902,7 @@ types edm_types
 		}
 	}
 
+	# The numbers show by location what they are made of. They are inside the button, so a click on them chooses the province too
 	type edm_province_row = widget {
 		size = { 524 36 }
 		datacontext = "[Scope.GetProvince]"
@@ -918,59 +919,57 @@ types edm_types
 				title = "GO_TO_LOCATION"
 				on_action = "[PanToLocation(Province.GetCapital.Self)]"
 			}
-		}
 
-		# Green tint: a cabinet member already works on it
-		icon = {
-			block "edm_province_busy" { visible = no }
-			size = { 100% 100% }
-			alwaystransparent = yes
-			using = color_light_green_texture
-			alpha = 0.15
-		}
-
-		hbox = {
-			margin = { 12 0 }
-			ignoreinvisible = yes
-			spacing = 8
-			alwaystransparent = yes
-
-			text_single = {
-				maximumsize = { 200 -1 }
-				fontsize_min = 11
-				alwaystransparent = yes
-				align = left|nobaseline
-				text = "[Province.GetNameWithNoTooltip]"
-			}
-
-			text_single = {
+			# Green tint: a cabinet member already works on it
+			icon = {
 				block "edm_province_busy" { visible = no }
-				maximumsize = { 80 -1 }
-				fontsize = 14
-				fontsize_min = 10
+				size = { 100% 100% }
 				alwaystransparent = yes
-				align = left|nobaseline
-				default_format = "#G"
-				text = "EDM_BUSY"
+				using = color_light_green_texture
+				alpha = 0.15
 			}
 
-			expand = {}
+			hbox = {
+				margin = { 12 0 }
+				ignoreinvisible = yes
+				spacing = 8
 
-			text_single = {
-				size = { 100 20 }
-				autoresize = no
-				alwaystransparent = yes
-				align = right|nobaseline
-				fontsize = 14
-				raw_text = "[Province.GetTotalPopulation]@population!"
-			}
+				text_single = {
+					maximumsize = { 200 -1 }
+					fontsize_min = 11
+					alwaystransparent = yes
+					align = left|nobaseline
+					text = "[Province.GetNameWithNoTooltip]"
+				}
 
-			text_single = {
-				size = { 80 20 }
-				autoresize = no
-				alwaystransparent = yes
-				align = right|nobaseline
-				block "edm_province_value" {}
+				text_single = {
+					block "edm_province_busy" { visible = no }
+					maximumsize = { 80 -1 }
+					fontsize = 14
+					fontsize_min = 10
+					alwaystransparent = yes
+					align = left|nobaseline
+					default_format = "#G"
+					text = "EDM_BUSY"
+				}
+
+				expand = {}
+
+				text_single = {
+					size = { 100 20 }
+					autoresize = no
+					align = right|nobaseline
+					fontsize = 14
+					raw_text = "[Province.GetTotalPopulation]@population!"
+					tooltipwidget = { using = province_population_tooltip }
+				}
+
+				text_single = {
+					size = { 80 20 }
+					autoresize = no
+					align = right|nobaseline
+					block "edm_province_value" {}
+				}
 			}
 		}
 	}
@@ -2414,6 +2413,7 @@ window = {
 													}
 													blockoverride "edm_province_value" {
 														raw_text = "[Province.GetAverageControl|%0]"
+														tooltipwidget = { using = province_control_tooltip }
 													}
 												}
 											}
@@ -2494,6 +2494,20 @@ window = {
 													}
 													blockoverride "edm_province_value" {
 														raw_text = "[Province.GetAverageDevelopment|1]"
+														tooltipwidget = {
+															SimpleContextualStringPairTooltipType = {
+																blockoverride "title_icon" {
+																	icon = {
+																		using = tooltip_title_icon_size
+																		texture = "gfx/interface/icons/location_icons/development.dds"
+																	}
+																}
+																blockoverride "concept_link" {
+																	text = "[development|e]"
+																}
+																lowpriotextcontext = "[Province.GetAverageDevelopmentInfo]"
+															}
+														}
 													}
 												}
 											}
@@ -2574,6 +2588,20 @@ window = {
 													}
 													blockoverride "edm_province_value" {
 														raw_text = "[Province.GetAverageProsperity|%0]"
+														tooltipwidget = {
+															SimpleContextualStringPairTooltipType = {
+																blockoverride "title_icon" {
+																	icon = {
+																		using = tooltip_title_icon_size
+																		texture = "gfx/interface/icons/location_icons/prosperity.dds"
+																	}
+																}
+																blockoverride "concept_link" {
+																	text = "[prosperity|e]"
+																}
+																lowpriotextcontext = "[Province.GetAverageProsperityInfo]"
+															}
+														}
 													}
 												}
 											}
@@ -2654,6 +2682,20 @@ window = {
 													}
 													blockoverride "edm_province_value" {
 														raw_text = "[Province.GetAverageIntegration|%0]"
+														tooltipwidget = {
+															SimpleContextualStringPairTooltipType = {
+																blockoverride "title_icon" {
+																	icon = {
+																		using = tooltip_title_icon_size
+																		texture = "gfx/interface/icons/integration_levels/conquered.dds"
+																	}
+																}
+																blockoverride "concept_link" {
+																	text = "[integration|e]"
+																}
+																lowpriotextcontext = "[Province.GetAverageIntegrationInfo]"
+															}
+														}
 													}
 												}
 											}
@@ -2734,6 +2776,20 @@ window = {
 													}
 													blockoverride "edm_province_value" {
 														raw_text = "[Province.GetReligionPercentage(Player.GetReligion.Self)|%0]"
+														tooltipwidget = {
+															SimpleContextualStringPairTooltipType = {
+																blockoverride "title_icon" {
+																	icon = {
+																		using = tooltip_title_icon_size
+																		texture = "[GetReligionIcon(Player.GetReligion.Self)]"
+																	}
+																}
+																blockoverride "concept_link" {
+																	text = "[religion|e]"
+																}
+																lowpriotextcontext = "[Province.GetReligionPercentageInfo(Player.GetReligion.Self)]"
+															}
+														}
 													}
 												}
 											}
@@ -2814,6 +2870,20 @@ window = {
 													}
 													blockoverride "edm_province_value" {
 														raw_text = "[Province.GetCulturePercentage(Player.GetCulture.Self)|%0]"
+														tooltipwidget = {
+															SimpleContextualStringPairTooltipType = {
+																blockoverride "title_icon" {
+																	icon = {
+																		using = tooltip_title_icon_size
+																		texture = "gfx/interface/icons/location_icons/culture.dds"
+																	}
+																}
+																blockoverride "concept_link" {
+																	text = "[culture|e]"
+																}
+																lowpriotextcontext = "[Province.GetOurPrimaryCulturePercentageInfo(Player.GetCulture.Self)]"
+															}
+														}
 													}
 												}
 											}
