@@ -1,5 +1,5 @@
 ﻿# The provinces tab: own provinces a cabinet action is worth it for, up to 40 for every action. Those a cabinet
-# member already works on come first, then the best ones.
+# member already works on come first, then the best ones, or the order chosen by a click on a column title.
 # Scope of all effects: country
 
 edm_clear_provinces = {
@@ -13,158 +13,156 @@ edm_clear_provinces = {
 
 edm_find_provinces = {
 	save_scope_as = edm_country
-	edm_clear_provinces = yes
+	edm_find_provinces_control = yes
+	edm_find_provinces_develop = yes
+	edm_find_provinces_recover = yes
+	edm_find_provinces_integrate = yes
+	edm_find_provinces_religion = yes
+	edm_find_provinces_culture = yes
+}
 
-	# Wealth out of reach: the game sorts by the same when control is to be increased
-	ordered_province = {
-		limit = {
-			save_temporary_scope_as = edm_listed_province
-			OR = {
-				edm_province_lacks_control = yes
-				scope:edm_country = { any_cabinet = { edm_works_on_control = yes } }
-			}
-		}
-		order_by = {
-			value = province_location_wealth
-			subtract = province_tax_base
-			if = {
-				limit = {
-					save_temporary_scope_as = edm_listed_province
-					scope:edm_country = { any_cabinet = { edm_works_on_control = yes } }
-				}
-				add = 1000000
-			}
-		}
-		max = 40
-		check_range_bounds = no
-		edm_list_province = { list = edm_provinces_control }
+# The effects below use scope:edm_country
+
+# Wealth out of reach: the game sorts by the same when control is to be increased
+edm_find_provinces_control = {
+	edm_find_provinces_for = {
+		job = control
+		needs = edm_province_lacks_control
+		from = province_location_wealth
+		less = province_tax_base
+		times = 1
+		column = province_average_control
 	}
+}
 
-	# Many people under good control
-	ordered_province = {
-		limit = {
-			save_temporary_scope_as = edm_listed_province
-			OR = {
-				edm_province_can_develop = yes
-				scope:edm_country = { any_cabinet = { edm_works_on_develop = yes } }
-			}
-		}
-		order_by = {
-			value = population
-			multiply = province_average_control
-			if = {
-				limit = {
-					save_temporary_scope_as = edm_listed_province
-					scope:edm_country = { any_cabinet = { edm_works_on_develop = yes } }
-				}
-				add = 1000000
-			}
-		}
-		max = 40
-		check_range_bounds = no
-		edm_list_province = { list = edm_provinces_develop }
+# Many people under good control
+edm_find_provinces_develop = {
+	edm_find_provinces_for = {
+		job = develop
+		needs = edm_province_can_develop
+		from = population
+		less = 0
+		times = province_average_control
+		column = province_average_development
 	}
+}
 
-	# The least prosperous
+# The least prosperous
+edm_find_provinces_recover = {
+	edm_find_provinces_for = {
+		job = recover
+		needs = edm_province_needs_recovery
+		from = 0
+		less = province_prosperity
+		times = 1
+		column = province_prosperity
+	}
+}
+
+# The most people
+edm_find_provinces_integrate = {
+	edm_find_provinces_for = {
+		job = integrate
+		needs = edm_province_not_integrated
+		from = population
+		less = 0
+		times = 1
+		column = province_average_integration
+	}
+}
+
+# The most people of other religions
+edm_find_provinces_religion = {
+	edm_find_provinces_for = {
+		job = religion
+		needs = edm_province_has_other_religions
+		from = 1
+		less = edm_share_of_our_religion
+		times = population
+		column = edm_share_of_our_religion
+	}
+}
+
+# The most people of other cultures
+edm_find_provinces_culture = {
+	edm_find_provinces_for = {
+		job = culture
+		needs = edm_province_has_other_cultures
+		from = 1
+		less = edm_share_of_our_culture
+		times = population
+		column = edm_share_of_our_culture
+	}
+}
+
+# job: the list and the edm_works_on_* trigger, needs: which provinces are worth it
+# The best have the highest (from - less) * times. column: what the list shows beside the population
+edm_find_provinces_for = {
+	clear_variable_list = edm_provinces_$job$
 	ordered_province = {
 		limit = {
 			save_temporary_scope_as = edm_listed_province
 			OR = {
-				edm_province_needs_recovery = yes
-				scope:edm_country = { any_cabinet = { edm_works_on_recover = yes } }
+				$needs$ = yes
+				scope:edm_country = { any_cabinet = { edm_works_on_$job$ = yes } }
 			}
 		}
 		order_by = {
 			value = 0
-			subtract = province_prosperity
+			if = {
+				limit = { scope:edm_country = { has_variable = edm_people_falling_$job$ } }
+				add = population
+			}
+			else_if = {
+				limit = { scope:edm_country = { has_variable = edm_people_rising_$job$ } }
+				subtract = population
+			}
+			else_if = {
+				limit = { scope:edm_country = { has_variable = edm_value_falling_$job$ } }
+				add = $column$
+			}
+			else_if = {
+				limit = { scope:edm_country = { has_variable = edm_value_rising_$job$ } }
+				subtract = $column$
+			}
+			else = {
+				add = $from$
+				subtract = $less$
+				multiply = $times$
+			}
 			if = {
 				limit = {
 					save_temporary_scope_as = edm_listed_province
-					scope:edm_country = { any_cabinet = { edm_works_on_recover = yes } }
+					scope:edm_country = { any_cabinet = { edm_works_on_$job$ = yes } }
 				}
 				add = 1000000
 			}
 		}
 		max = 40
 		check_range_bounds = no
-		edm_list_province = { list = edm_provinces_recover }
+		edm_list_province = { list = edm_provinces_$job$ }
 	}
+}
 
-	# The most people
-	ordered_province = {
-		limit = {
-			save_temporary_scope_as = edm_listed_province
-			OR = {
-				edm_province_not_integrated = yes
-				scope:edm_country = { any_cabinet = { edm_works_on_integrate = yes } }
-			}
-		}
-		order_by = {
-			value = population
-			if = {
-				limit = {
-					save_temporary_scope_as = edm_listed_province
-					scope:edm_country = { any_cabinet = { edm_works_on_integrate = yes } }
-				}
-				add = 1000000
-			}
-		}
-		max = 40
-		check_range_bounds = no
-		edm_list_province = { list = edm_provinces_integrate }
+# A click on a column title: the highest first, the next click the lowest first, one more the best ones first again.
+# by, other: people or value, the two columns of the list
+edm_sort_provinces = {
+	if = {
+		limit = { has_variable = edm_$by$_falling_$job$ }
+		remove_variable = edm_$by$_falling_$job$
+		set_variable = { name = edm_$by$_rising_$job$ value = yes }
 	}
-
-	# The most people of other religions
-	ordered_province = {
-		limit = {
-			save_temporary_scope_as = edm_listed_province
-			OR = {
-				edm_province_has_other_religions = yes
-				scope:edm_country = { any_cabinet = { edm_works_on_religion = yes } }
-			}
-		}
-		order_by = {
-			value = 1
-			subtract = "religion_percentage(scope:edm_country.religion)"
-			multiply = population
-			if = {
-				limit = {
-					save_temporary_scope_as = edm_listed_province
-					scope:edm_country = { any_cabinet = { edm_works_on_religion = yes } }
-				}
-				add = 1000000
-			}
-		}
-		max = 40
-		check_range_bounds = no
-		edm_list_province = { list = edm_provinces_religion }
+	else_if = {
+		limit = { has_variable = edm_$by$_rising_$job$ }
+		remove_variable = edm_$by$_rising_$job$
 	}
-
-	# The most people of other cultures
-	ordered_province = {
-		limit = {
-			save_temporary_scope_as = edm_listed_province
-			OR = {
-				edm_province_has_other_cultures = yes
-				scope:edm_country = { any_cabinet = { edm_works_on_culture = yes } }
-			}
-		}
-		order_by = {
-			value = 1
-			subtract = "culture_percentage(scope:edm_country.culture)"
-			multiply = population
-			if = {
-				limit = {
-					save_temporary_scope_as = edm_listed_province
-					scope:edm_country = { any_cabinet = { edm_works_on_culture = yes } }
-				}
-				add = 1000000
-			}
-		}
-		max = 40
-		check_range_bounds = no
-		edm_list_province = { list = edm_provinces_culture }
+	else = {
+		remove_variable = edm_$other$_falling_$job$
+		remove_variable = edm_$other$_rising_$job$
+		set_variable = { name = edm_$by$_falling_$job$ value = yes }
 	}
+	save_scope_as = edm_country
+	edm_find_provinces_$job$ = yes
 }
 
 # Scope: province

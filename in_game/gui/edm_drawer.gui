@@ -3,6 +3,23 @@
 # diplomacy), and in 'edm_province_action' and 'edm_dip_group' on the last two tabs. The window steps aside while a left panel is shown
 # (for example the "pick a location" panel) and comes back when that panel closes.
 
+# The arrow itself is black: golden, white and glowing when the list is sorted by it
+template edm_sort_arrow_color {
+	modify_texture = {
+		using = color_bone_texture
+	}
+	modify_texture = {
+		block "edm_sort_chosen" { visible = no }
+		using = color_white_texture
+	}
+	glow = {
+		block "edm_sort_chosen" { visible = no }
+		glow_radius = 3
+		color = { 1.0 0.85 0.55 1.0 }
+		alpha = 0.6
+	}
+}
+
 types edm_types
 {
 	# Prices and income are for the best location of the building, see edm_market_effects.txt
@@ -807,7 +824,7 @@ types edm_types
 				block "edm_province_title" {}
 				parentanchor = vcenter|left
 				position = { 10 0 }
-				size = { 340 22 }
+				block "edm_province_title_size" { size = { 340 22 } }
 				autoresize = no
 				align = left|nobaseline
 				fontsize = 15
@@ -815,16 +832,18 @@ types edm_types
 				default_format = "#subtle_name"
 			}
 
-			text_single = {
-				block "edm_province_value_title" {}
-				parentanchor = vcenter|right
-				position = { -14 0 }
-				size = { 160 22 }
-				autoresize = no
-				align = right|nobaseline
-				fontsize = 14
-				fontsize_min = 11
-				default_format = "#subtle_name"
+			block "edm_province_titles" {
+				text_single = {
+					block "edm_province_value_title" {}
+					parentanchor = vcenter|right
+					position = { -14 0 }
+					size = { 160 22 }
+					autoresize = no
+					align = right|nobaseline
+					fontsize = 14
+					fontsize_min = 11
+					default_format = "#subtle_name"
+				}
 			}
 		}
 
@@ -834,6 +853,52 @@ types edm_types
 			margin = { 6 4 }
 
 			block "edm_province_rows" {}
+		}
+	}
+
+	# Icon of a column in the lists of provinces, a click sorts by it, see edm_sort_provinces
+	type edm_sort_button = card_header_button_04 {
+		size = { 60 24 }
+		tooltipwidget = { BasicFunctionalTooltip = {} }
+
+		block "edm_sort_action" {}
+
+		# Golden tint: sorted by this
+		icon = {
+			block "edm_sort_chosen" { visible = no }
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = color_bone_texture
+			alpha = 0.2
+		}
+
+		icon = {
+			size = { 20 20 }
+			position = { 10 2 }
+			alwaystransparent = yes
+			block "edm_sort_icon" {}
+		}
+
+		# Only the arrow of the present order stays when the list is sorted by this
+		icon = {
+			block "edm_sort_up" {}
+			size = { 10 10 }
+			position = { 40 2 }
+			alwaystransparent = yes
+			texture = "gfx/interface/icons/flat_icons/arrow_sortby.dds"
+			texture_density = 2
+			using = edm_sort_arrow_color
+		}
+
+		icon = {
+			block "edm_sort_down" {}
+			size = { 10 10 }
+			position = { 40 12 }
+			alwaystransparent = yes
+			texture = "gfx/interface/icons/flat_icons/arrow_sortby.dds"
+			texture_density = 2
+			mirror = vertical
+			using = edm_sort_arrow_color
 		}
 	}
 
@@ -2281,8 +2346,41 @@ window = {
 									blockoverride "edm_province_title" {
 										text = "increase_control_province"
 									}
-									blockoverride "edm_province_value_title" {
-										text = "EDM_VALUE_CONTROL"
+									blockoverride "edm_province_title_size" { size = { 350 22 } }
+									blockoverride "edm_province_titles" {
+										edm_sort_button = {
+											position = { 370 1 }
+											blockoverride "edm_sort_icon" { texture = "gfx/interface/icons/resources/total_population.dds" }
+											blockoverride "edm_sort_action" {
+												action_tooltip = {
+													click_type = left
+													click_mode = single
+													title = "game_concept_population"
+													description = "EDM_SORT_TT"
+													on_action = "[GetScriptedGui('edm_sort_people_control').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+												}
+											}
+											blockoverride "edm_sort_chosen" { visible = "[Or(GetPlayer.MakeScope.GetVariable('edm_people_falling_control').IsSet, GetPlayer.MakeScope.GetVariable('edm_people_rising_control').IsSet)]" }
+											blockoverride "edm_sort_up" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_people_falling_control').IsSet)]" }
+											blockoverride "edm_sort_down" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_people_rising_control').IsSet)]" }
+										}
+
+										edm_sort_button = {
+											position = { 464 1 }
+											blockoverride "edm_sort_icon" { texture = "gfx/interface/icons/location_icons/control.dds" }
+											blockoverride "edm_sort_action" {
+												action_tooltip = {
+													click_type = left
+													click_mode = single
+													title = "EDM_VALUE_CONTROL"
+													description = "EDM_SORT_TT"
+													on_action = "[GetScriptedGui('edm_sort_value_control').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+												}
+											}
+											blockoverride "edm_sort_chosen" { visible = "[Or(GetPlayer.MakeScope.GetVariable('edm_value_falling_control').IsSet, GetPlayer.MakeScope.GetVariable('edm_value_rising_control').IsSet)]" }
+											blockoverride "edm_sort_up" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_value_falling_control').IsSet)]" }
+											blockoverride "edm_sort_down" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_value_rising_control').IsSet)]" }
+										}
 									}
 									blockoverride "edm_province_rows" {
 										text_single = {
@@ -2328,8 +2426,41 @@ window = {
 									blockoverride "edm_province_title" {
 										text = "develop_province"
 									}
-									blockoverride "edm_province_value_title" {
-										text = "EDM_VALUE_DEVELOP"
+									blockoverride "edm_province_title_size" { size = { 350 22 } }
+									blockoverride "edm_province_titles" {
+										edm_sort_button = {
+											position = { 370 1 }
+											blockoverride "edm_sort_icon" { texture = "gfx/interface/icons/resources/total_population.dds" }
+											blockoverride "edm_sort_action" {
+												action_tooltip = {
+													click_type = left
+													click_mode = single
+													title = "game_concept_population"
+													description = "EDM_SORT_TT"
+													on_action = "[GetScriptedGui('edm_sort_people_develop').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+												}
+											}
+											blockoverride "edm_sort_chosen" { visible = "[Or(GetPlayer.MakeScope.GetVariable('edm_people_falling_develop').IsSet, GetPlayer.MakeScope.GetVariable('edm_people_rising_develop').IsSet)]" }
+											blockoverride "edm_sort_up" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_people_falling_develop').IsSet)]" }
+											blockoverride "edm_sort_down" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_people_rising_develop').IsSet)]" }
+										}
+
+										edm_sort_button = {
+											position = { 464 1 }
+											blockoverride "edm_sort_icon" { texture = "gfx/interface/icons/location_icons/development.dds" }
+											blockoverride "edm_sort_action" {
+												action_tooltip = {
+													click_type = left
+													click_mode = single
+													title = "EDM_VALUE_DEVELOP"
+													description = "EDM_SORT_TT"
+													on_action = "[GetScriptedGui('edm_sort_value_develop').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+												}
+											}
+											blockoverride "edm_sort_chosen" { visible = "[Or(GetPlayer.MakeScope.GetVariable('edm_value_falling_develop').IsSet, GetPlayer.MakeScope.GetVariable('edm_value_rising_develop').IsSet)]" }
+											blockoverride "edm_sort_up" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_value_falling_develop').IsSet)]" }
+											blockoverride "edm_sort_down" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_value_rising_develop').IsSet)]" }
+										}
 									}
 									blockoverride "edm_province_rows" {
 										text_single = {
@@ -2375,8 +2506,41 @@ window = {
 									blockoverride "edm_province_title" {
 										text = "recovery_effort"
 									}
-									blockoverride "edm_province_value_title" {
-										text = "EDM_VALUE_RECOVER"
+									blockoverride "edm_province_title_size" { size = { 350 22 } }
+									blockoverride "edm_province_titles" {
+										edm_sort_button = {
+											position = { 370 1 }
+											blockoverride "edm_sort_icon" { texture = "gfx/interface/icons/resources/total_population.dds" }
+											blockoverride "edm_sort_action" {
+												action_tooltip = {
+													click_type = left
+													click_mode = single
+													title = "game_concept_population"
+													description = "EDM_SORT_TT"
+													on_action = "[GetScriptedGui('edm_sort_people_recover').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+												}
+											}
+											blockoverride "edm_sort_chosen" { visible = "[Or(GetPlayer.MakeScope.GetVariable('edm_people_falling_recover').IsSet, GetPlayer.MakeScope.GetVariable('edm_people_rising_recover').IsSet)]" }
+											blockoverride "edm_sort_up" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_people_falling_recover').IsSet)]" }
+											blockoverride "edm_sort_down" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_people_rising_recover').IsSet)]" }
+										}
+
+										edm_sort_button = {
+											position = { 464 1 }
+											blockoverride "edm_sort_icon" { texture = "gfx/interface/icons/location_icons/prosperity.dds" }
+											blockoverride "edm_sort_action" {
+												action_tooltip = {
+													click_type = left
+													click_mode = single
+													title = "EDM_VALUE_RECOVER"
+													description = "EDM_SORT_TT"
+													on_action = "[GetScriptedGui('edm_sort_value_recover').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+												}
+											}
+											blockoverride "edm_sort_chosen" { visible = "[Or(GetPlayer.MakeScope.GetVariable('edm_value_falling_recover').IsSet, GetPlayer.MakeScope.GetVariable('edm_value_rising_recover').IsSet)]" }
+											blockoverride "edm_sort_up" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_value_falling_recover').IsSet)]" }
+											blockoverride "edm_sort_down" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_value_rising_recover').IsSet)]" }
+										}
 									}
 									blockoverride "edm_province_rows" {
 										text_single = {
@@ -2422,8 +2586,41 @@ window = {
 									blockoverride "edm_province_title" {
 										text = "integrate_province"
 									}
-									blockoverride "edm_province_value_title" {
-										text = "EDM_VALUE_INTEGRATE"
+									blockoverride "edm_province_title_size" { size = { 350 22 } }
+									blockoverride "edm_province_titles" {
+										edm_sort_button = {
+											position = { 370 1 }
+											blockoverride "edm_sort_icon" { texture = "gfx/interface/icons/resources/total_population.dds" }
+											blockoverride "edm_sort_action" {
+												action_tooltip = {
+													click_type = left
+													click_mode = single
+													title = "game_concept_population"
+													description = "EDM_SORT_TT"
+													on_action = "[GetScriptedGui('edm_sort_people_integrate').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+												}
+											}
+											blockoverride "edm_sort_chosen" { visible = "[Or(GetPlayer.MakeScope.GetVariable('edm_people_falling_integrate').IsSet, GetPlayer.MakeScope.GetVariable('edm_people_rising_integrate').IsSet)]" }
+											blockoverride "edm_sort_up" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_people_falling_integrate').IsSet)]" }
+											blockoverride "edm_sort_down" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_people_rising_integrate').IsSet)]" }
+										}
+
+										edm_sort_button = {
+											position = { 464 1 }
+											blockoverride "edm_sort_icon" { texture = "gfx/interface/icons/flat_icons/integration_status.dds" }
+											blockoverride "edm_sort_action" {
+												action_tooltip = {
+													click_type = left
+													click_mode = single
+													title = "EDM_VALUE_INTEGRATE"
+													description = "EDM_SORT_TT"
+													on_action = "[GetScriptedGui('edm_sort_value_integrate').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+												}
+											}
+											blockoverride "edm_sort_chosen" { visible = "[Or(GetPlayer.MakeScope.GetVariable('edm_value_falling_integrate').IsSet, GetPlayer.MakeScope.GetVariable('edm_value_rising_integrate').IsSet)]" }
+											blockoverride "edm_sort_up" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_value_falling_integrate').IsSet)]" }
+											blockoverride "edm_sort_down" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_value_rising_integrate').IsSet)]" }
+										}
 									}
 									blockoverride "edm_province_rows" {
 										text_single = {
@@ -2469,8 +2666,41 @@ window = {
 									blockoverride "edm_province_title" {
 										text = "promote_religion"
 									}
-									blockoverride "edm_province_value_title" {
-										text = "EDM_VALUE_RELIGION"
+									blockoverride "edm_province_title_size" { size = { 350 22 } }
+									blockoverride "edm_province_titles" {
+										edm_sort_button = {
+											position = { 370 1 }
+											blockoverride "edm_sort_icon" { texture = "gfx/interface/icons/resources/total_population.dds" }
+											blockoverride "edm_sort_action" {
+												action_tooltip = {
+													click_type = left
+													click_mode = single
+													title = "game_concept_population"
+													description = "EDM_SORT_TT"
+													on_action = "[GetScriptedGui('edm_sort_people_religion').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+												}
+											}
+											blockoverride "edm_sort_chosen" { visible = "[Or(GetPlayer.MakeScope.GetVariable('edm_people_falling_religion').IsSet, GetPlayer.MakeScope.GetVariable('edm_people_rising_religion').IsSet)]" }
+											blockoverride "edm_sort_up" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_people_falling_religion').IsSet)]" }
+											blockoverride "edm_sort_down" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_people_rising_religion').IsSet)]" }
+										}
+
+										edm_sort_button = {
+											position = { 464 1 }
+											blockoverride "edm_sort_icon" { texture = "gfx/interface/icons/flat_icons/religion_primary.dds" }
+											blockoverride "edm_sort_action" {
+												action_tooltip = {
+													click_type = left
+													click_mode = single
+													title = "EDM_VALUE_RELIGION"
+													description = "EDM_SORT_TT"
+													on_action = "[GetScriptedGui('edm_sort_value_religion').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+												}
+											}
+											blockoverride "edm_sort_chosen" { visible = "[Or(GetPlayer.MakeScope.GetVariable('edm_value_falling_religion').IsSet, GetPlayer.MakeScope.GetVariable('edm_value_rising_religion').IsSet)]" }
+											blockoverride "edm_sort_up" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_value_falling_religion').IsSet)]" }
+											blockoverride "edm_sort_down" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_value_rising_religion').IsSet)]" }
+										}
 									}
 									blockoverride "edm_province_rows" {
 										text_single = {
@@ -2516,8 +2746,41 @@ window = {
 									blockoverride "edm_province_title" {
 										text = "promote_culture"
 									}
-									blockoverride "edm_province_value_title" {
-										text = "EDM_VALUE_CULTURE"
+									blockoverride "edm_province_title_size" { size = { 350 22 } }
+									blockoverride "edm_province_titles" {
+										edm_sort_button = {
+											position = { 370 1 }
+											blockoverride "edm_sort_icon" { texture = "gfx/interface/icons/resources/total_population.dds" }
+											blockoverride "edm_sort_action" {
+												action_tooltip = {
+													click_type = left
+													click_mode = single
+													title = "game_concept_population"
+													description = "EDM_SORT_TT"
+													on_action = "[GetScriptedGui('edm_sort_people_culture').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+												}
+											}
+											blockoverride "edm_sort_chosen" { visible = "[Or(GetPlayer.MakeScope.GetVariable('edm_people_falling_culture').IsSet, GetPlayer.MakeScope.GetVariable('edm_people_rising_culture').IsSet)]" }
+											blockoverride "edm_sort_up" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_people_falling_culture').IsSet)]" }
+											blockoverride "edm_sort_down" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_people_rising_culture').IsSet)]" }
+										}
+
+										edm_sort_button = {
+											position = { 464 1 }
+											blockoverride "edm_sort_icon" { texture = "gfx/interface/icons/location_icons/culture.dds" }
+											blockoverride "edm_sort_action" {
+												action_tooltip = {
+													click_type = left
+													click_mode = single
+													title = "EDM_VALUE_CULTURE"
+													description = "EDM_SORT_TT"
+													on_action = "[GetScriptedGui('edm_sort_value_culture').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+												}
+											}
+											blockoverride "edm_sort_chosen" { visible = "[Or(GetPlayer.MakeScope.GetVariable('edm_value_falling_culture').IsSet, GetPlayer.MakeScope.GetVariable('edm_value_rising_culture').IsSet)]" }
+											blockoverride "edm_sort_up" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_value_falling_culture').IsSet)]" }
+											blockoverride "edm_sort_down" { visible = "[Not(GetPlayer.MakeScope.GetVariable('edm_value_rising_culture').IsSet)]" }
+										}
 									}
 									blockoverride "edm_province_rows" {
 										text_single = {

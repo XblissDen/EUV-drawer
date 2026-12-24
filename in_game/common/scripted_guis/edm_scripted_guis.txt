@@ -1,5 +1,5 @@
-﻿# Rebuilds the lists when the menu opens, clears them when it closes. Only the chosen market and the last known incomes
-# (edm_last_score) are left in saves.
+﻿# Rebuilds the lists when the menu opens, clears them when it closes. Only the chosen market, the chosen order of
+# provinces and the last known incomes (edm_last_score) are left in saves.
 edm_refresh = {
 	scope = country
 	effect = {
@@ -93,6 +93,67 @@ edm_measure_again = {
 			edm_update_places = yes
 		}
 	}
+}
+
+# Titles of the two columns on the provinces tab, for every job
+edm_sort_people_control = {
+	scope = country
+	effect = { edm_sort_provinces = { job = control by = people other = value } }
+}
+
+edm_sort_value_control = {
+	scope = country
+	effect = { edm_sort_provinces = { job = control by = value other = people } }
+}
+
+edm_sort_people_develop = {
+	scope = country
+	effect = { edm_sort_provinces = { job = develop by = people other = value } }
+}
+
+edm_sort_value_develop = {
+	scope = country
+	effect = { edm_sort_provinces = { job = develop by = value other = people } }
+}
+
+edm_sort_people_recover = {
+	scope = country
+	effect = { edm_sort_provinces = { job = recover by = people other = value } }
+}
+
+edm_sort_value_recover = {
+	scope = country
+	effect = { edm_sort_provinces = { job = recover by = value other = people } }
+}
+
+edm_sort_people_integrate = {
+	scope = country
+	effect = { edm_sort_provinces = { job = integrate by = people other = value } }
+}
+
+edm_sort_value_integrate = {
+	scope = country
+	effect = { edm_sort_provinces = { job = integrate by = value other = people } }
+}
+
+edm_sort_people_religion = {
+	scope = country
+	effect = { edm_sort_provinces = { job = religion by = people other = value } }
+}
+
+edm_sort_value_religion = {
+	scope = country
+	effect = { edm_sort_provinces = { job = religion by = value other = people } }
+}
+
+edm_sort_people_culture = {
+	scope = country
+	effect = { edm_sort_provinces = { job = culture by = people other = value } }
+}
+
+edm_sort_value_culture = {
+	scope = country
+	effect = { edm_sort_provinces = { job = culture by = value other = people } }
 }
 
 # For every job on the provinces tab:

@@ -1,0 +1,10 @@
+﻿# Scope: province, uses scope:edm_country. They have names because an effect cannot be given a quoted value as a parameter,
+# see edm_find_provinces_for.
+
+edm_share_of_our_religion = {
+	value = "religion_percentage(scope:edm_country.religion)"
+}
+
+edm_share_of_our_culture = {
+	value = "culture_percentage(scope:edm_country.culture)"
+}
