@@ -643,8 +643,10 @@ types edm_types
 		}
 	}
 
-	type edm_town_row = widget {
-		size = { 524 40 }
+	# A card of a location: rank and name, below them people, control and the price of the next rank or the urban rights.
+	# The numbers are inside the button, so a click on them works like one on the card.
+	type edm_town_card = widget {
+		size = { 260 52 }
 		datacontext = "[Scope.GetLocation]"
 
 		card_header_button_04 = {
@@ -658,61 +660,63 @@ types edm_types
 				title = "GO_TO_LOCATION"
 				on_action = "[PanToLocation(Location.Self)]"
 			}
-		}
-
-		hbox = {
-			margin = { 8 0 }
-			spacing = 8
-			alwaystransparent = yes
 
 			icon = {
 				size = { 28 28 }
+				parentanchor = vcenter|left
+				position = { 8 0 }
 				alwaystransparent = yes
 				texture = "[Location.GetRankIcon]"
 			}
 
 			text_single = {
-				maximumsize = { 200 -1 }
-				fontsize_min = 11
+				block "edm_town_name_size" { size = { 206 20 } }
+				position = { 42 5 }
+				autoresize = no
 				alwaystransparent = yes
 				align = left|nobaseline
+				fontsize = 15
+				fontsize_min = 11
+				elide = right
 				text = "[Location.GetNameWithNoTooltip]"
 			}
 
-			expand = {}
-
 			text_single = {
-				size = { 90 20 }
+				size = { 68 18 }
+				position = { 42 27 }
 				autoresize = no
-				alwaystransparent = yes
-				align = right|nobaseline
-				fontsize = 14
+				align = left|nobaseline
+				fontsize = 13
+				fontsize_min = 10
 				raw_text = "[Location.GetTotalPopulation]@population!"
+				tooltipwidget = { using = population_location_tooltip }
 			}
 
 			text_single = {
-				size = { 70 20 }
+				size = { 56 18 }
+				position = { 112 27 }
 				autoresize = no
-				alwaystransparent = yes
-				align = right|nobaseline
-				fontsize = 14
+				align = left|nobaseline
+				fontsize = 13
+				fontsize_min = 10
 				raw_text = "[Location.GetControl|%0]@control!"
+				tooltipwidget = { using = location_control_tooltip }
 			}
 
-			block "edm_town_price" {}
-		}
+			block "edm_town_extra" {}
 
-		# Red tint: not possible right now, the tooltip tells why
-		icon = {
-			block "edm_town_blocked" { visible = no }
-			size = { 100% 100% }
-			alwaystransparent = yes
-			using = color_red_texture
-			alpha = 0.35
+			# Red tint: not possible right now, the tooltip tells why
+			icon = {
+				block "edm_town_blocked" { visible = no }
+				size = { 100% 100% }
+				alwaystransparent = yes
+				using = color_red_texture
+				alpha = 0.35
+			}
 		}
 	}
 
-	type edm_town_upgrade_row = edm_town_row {
+	type edm_town_upgrade_card = edm_town_card {
 		blockoverride "edm_town_action" {
 			# The game asks for a confirmation here too
 			action_tooltip = {
@@ -732,12 +736,15 @@ types edm_types
 			}
 		}
 
-		blockoverride "edm_town_price" {
+		blockoverride "edm_town_extra" {
 			text_single = {
-				size = { 90 20 }
+				size = { 80 18 }
+				parentanchor = top|right
+				position = { -8 27 }
 				autoresize = no
 				alwaystransparent = yes
 				align = right|nobaseline
+				fontsize = 14
 				fontsize_min = 10
 				raw_text = "[Location.GetUpgradeRankPrice]"
 			}
@@ -748,21 +755,162 @@ types edm_types
 		}
 	}
 
-	type edm_town_rights_row = edm_town_row {
+	# Every town and city: how many of its places for urban rights are taken, the rights themselves and the free places
+	type edm_town_rights_card = edm_town_card {
 		blockoverride "edm_town_action" {
 			action_tooltip = {
+				visible = "[LessThan_int32(GetDataModelSize(Location.GetTownRights), Location.GetPossibleTownRights)]"
 				click_type = left
 				click_mode = single
 				enabled = "[ShowGrantLocationTownRights(Location.Self)]"
 				title = "GRANT_NEW_TOWN_RIGHTS"
+				conditions = "[AddLocalizationIf(Not(ShowGrantLocationTownRights(Location.Self)), 'TWR_NOT_CAPABLE')]"
 				on_action = "[GrantLocationTownRights(Location.Self)]"
 			}
 
 			tooltipwidget = { BasicFunctionalTooltip = {} }
 		}
 
-		blockoverride "edm_town_blocked" {
+		blockoverride "edm_town_name_size" { size = { 170 20 } }
+
+		blockoverride "edm_town_extra" {
+			text_single = {
+				size = { 36 20 }
+				parentanchor = top|right
+				position = { -8 5 }
+				autoresize = no
+				align = right|nobaseline
+				fontsize = 14
+				raw_text = "[GetDataModelSize(Location.GetTownRights)]/[Location.GetPossibleTownRights]"
+				tooltipwidget = { using = location_town_rights_tooltip }
+			}
+
+			widget = {
+				size = { 84 22 }
+				parentanchor = top|right
+				position = { -8 25 }
+
+				hbox = {
+					parentanchor = vcenter|right
+					ignoreinvisible = yes
+					spacing = 2
+
+					expand = {}
+
+					edm_town_rights_icons = {
+						visible = "[Not(LessThan_int32(GetDataModelSize(Location.GetTownRights), Location.GetPossibleTownRights))]"
+						blockoverride "edm_town_rights_size" { maximumsize = { 70 22 } }
+					}
+
+					edm_town_rights_icons = {
+						visible = "[And(DataModelHasItems(Location.GetTownRights), LessThan_int32(GetDataModelSize(Location.GetTownRights), Location.GetPossibleTownRights))]"
+					}
+
+					# Free places. Where there may be more than three rights, one of these stands for all
+					edm_free_right = {
+						visible = "[LessThan_int32(GetDataModelSize(Location.GetTownRights), Location.GetPossibleTownRights)]"
+					}
+					edm_free_right = {
+						visible = "[And(LessThan_int32(Add_int32(GetDataModelSize(Location.GetTownRights), '(int32)1'), Location.GetPossibleTownRights), LessThan_int32(Location.GetPossibleTownRights, '(int32)4'))]"
+					}
+					edm_free_right = {
+						visible = "[And(LessThan_int32(Add_int32(GetDataModelSize(Location.GetTownRights), '(int32)2'), Location.GetPossibleTownRights), LessThan_int32(Location.GetPossibleTownRights, '(int32)4'))]"
+					}
+				}
+			}
+		}
+	}
+
+	# With many rights they overlap
+	type edm_town_rights_icons = overlappingitembox {
+		block "edm_town_rights_size" { maximumsize = { 48 22 } }
+		direction = horizontal
+		autoresize = yes
+		spacing = 2
+		datamodel = "[Location.GetTownRights]"
+
+		item = {
+			button = {
+				size = { 22 22 }
+
+				tooltipwidget = {
+					using = TownRights_tooltip
+				}
+
+				background = {
+					texture = "gfx/interface/component_tiles/town_rights_paper_background.dds"
+					spriteType = Corneredstretched
+					texture_density = 2
+				}
+
+				icon = {
+					parentanchor = center
+					size = { 20 20 }
+					alwaystransparent = yes
+					texture = "[TownRights.GetType.GetIcon]"
+					texture_density = 2
+				}
+
+				action_tooltip = {
+					click_type = left
+					click_mode = confirm
+					visible = "[TownRights.HasUpgradePath]"
+					enabled = "[TownRights.CanUpgrade]"
+					# The game builds the title even while this is hidden, and its text needs a right to upgrade to
+					title = "[SelectLocalization(TownRights.HasUpgradePath, 'UPGRADE_LOCATION_TOWN_RIGHT', 'upgrade_town_rights')]"
+					conditions = "[TownRights.GetUpgradeConditions]"
+					cost = "[TownRights.GetUpgradeCost]"
+					on_action = "[TownRights.Upgrade]"
+				}
+
+				action_tooltip = {
+					click_type = right
+					click_mode = confirm
+					enabled = "[TownRights.CanRevoke]"
+					title = "REVOKE_LOCATION_TOWN_RIGHT"
+					conditions = "[TownRights.GetRevokeConditions]"
+					cost = "[TownRights.GetRevokeCost]"
+					on_action = "[TownRights.Revoke]"
+				}
+			}
+		}
+	}
+
+	# The plus is gray while the country cannot grant urban rights. A click goes to the card.
+	type edm_free_right = icon {
+		size = { 22 22 }
+		alwaystransparent = yes
+		using = color_dark_blue_texture
+
+		icon = {
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = tile_frame_squared_texture
+			using = color_new_gold
+			alpha = 0.6
+		}
+
+		icon = {
+			visible = "[ShowGrantLocationTownRights(Location.Self)]"
+			size = { 12 12 }
+			parentanchor = center
+			alwaystransparent = yes
+			texture = "gfx/interface/buttons/estate_privileges/ep_plus.dds"
+			texture_density = 2
+			modify_texture = {
+				using = color_new_gold_texture
+				blend_mode = add
+			}
+		}
+
+		icon = {
 			visible = "[Not(ShowGrantLocationTownRights(Location.Self))]"
+			size = { 12 12 }
+			parentanchor = center
+			alwaystransparent = yes
+			texture = "gfx/interface/buttons/estate_privileges/ep_plus.dds"
+			texture_density = 2
+			alpha = 0.5
 		}
 	}
 
@@ -2093,9 +2241,30 @@ window = {
 								visible = "[GetPlayer.MakeScope.GetVariable('edm_ready').IsSet]"
 
 								text_single = {
-									visible = "[And4(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_megalopolises')), IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_cities')), IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_towns')), IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_free_rights')))]"
+									visible = "[And4(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_megalopolises')), IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_cities')), IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_new_towns')), IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_towns')))]"
 									text = "EDM_NO_TOWNS"
 									default_format = "#low;italic"
+								}
+
+								edm_town_section = {
+									visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_towns')))]"
+									blockoverride "edm_town_title" {
+										text = "TOWN_RIGHTS_TEXT"
+									}
+									blockoverride "edm_town_rows" {
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											flipdirection = yes
+											datamodel_wrap = 2
+											addcolumn = 264
+											addrow = 56
+											datamodel = "[GetPlayer.MakeScope.GetList('edm_towns')]"
+
+											item = {
+												edm_town_rights_card = {}
+											}
+										}
+									}
 								}
 
 								edm_town_section = {
@@ -2106,12 +2275,14 @@ window = {
 									blockoverride "edm_town_rows" {
 										fixedgridbox = {
 											layoutpolicy_horizontal = expanding
-											addcolumn = 524
-											addrow = 44
+											flipdirection = yes
+											datamodel_wrap = 2
+											addcolumn = 264
+											addrow = 56
 											datamodel = "[GetPlayer.MakeScope.GetList('edm_new_megalopolises')]"
 
 											item = {
-												edm_town_upgrade_row = {}
+												edm_town_upgrade_card = {}
 											}
 										}
 									}
@@ -2125,31 +2296,14 @@ window = {
 									blockoverride "edm_town_rows" {
 										fixedgridbox = {
 											layoutpolicy_horizontal = expanding
-											addcolumn = 524
-											addrow = 44
+											flipdirection = yes
+											datamodel_wrap = 2
+											addcolumn = 264
+											addrow = 56
 											datamodel = "[GetPlayer.MakeScope.GetList('edm_new_cities')]"
 
 											item = {
-												edm_town_upgrade_row = {}
-											}
-										}
-									}
-								}
-
-								edm_town_section = {
-									visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('edm_free_rights')))]"
-									blockoverride "edm_town_title" {
-										text = "EDM_FREE_RIGHTS"
-									}
-									blockoverride "edm_town_rows" {
-										fixedgridbox = {
-											layoutpolicy_horizontal = expanding
-											addcolumn = 524
-											addrow = 44
-											datamodel = "[GetPlayer.MakeScope.GetList('edm_free_rights')]"
-
-											item = {
-												edm_town_rights_row = {}
+												edm_town_upgrade_card = {}
 											}
 										}
 									}
@@ -2163,12 +2317,14 @@ window = {
 									blockoverride "edm_town_rows" {
 										fixedgridbox = {
 											layoutpolicy_horizontal = expanding
-											addcolumn = 524
-											addrow = 44
+											flipdirection = yes
+											datamodel_wrap = 2
+											addcolumn = 264
+											addrow = 56
 											datamodel = "[GetPlayer.MakeScope.GetList('edm_new_towns')]"
 
 											item = {
-												edm_town_upgrade_row = {}
+												edm_town_upgrade_card = {}
 											}
 										}
 									}

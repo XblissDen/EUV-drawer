@@ -5,7 +5,7 @@ Missing the EU4 menu that opened with [b]B[/b], also known as the [url=https://e
 [*][b]Army and navy:[/b] every unit you can recruit right now, with its price in gold. Click one and choose where to recruit it.
 [*][b]Buildings:[/b] all categories in one window. Every building shows its price and the monthly income one more level brings your treasury in your best location for it. The most profitable come first.
 [*][b]Raw goods (RGO):[/b] the same for expanding raw goods production.
-[*][b]Towns and cities:[/b] locations that can get a higher rank, and those with room for urban rights.
+[*][b]Towns and cities:[/b] all your towns with their urban rights, and locations that can get a higher rank.
 [*][b]Provinces:[/b] where control, development, recovery, integration, conversion or assimilation is worth it most. Choose a cabinet member and send them there without leaving the menu. A red "!" tells you that a province needs recovery or integration and nobody works on it.
 [*][b]Diplomacy:[/b] work in progress, closed for now.
 [/list]
