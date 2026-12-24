@@ -578,6 +578,24 @@ types edm_types
 		}
 	}
 
+	# Small button at the left edge: opens the menu without the hotkey
+	type edm_launcher_button = edm_tab_button {
+		blockoverride "edm_tab_action" {
+			action_tooltip = {
+				click_type = left
+				click_mode = single
+				title = "EDM_OPEN_TT"
+				on_action = "[GetVariableSystem.Set('edm_open', 'yes')]"
+				on_action = "[GetVariableSystem.Clear('edm_job')]"
+				on_action = "[GetVariableSystem.Clear('edm_market_list')]"
+				on_action = "[GetScriptedGui('edm_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+		}
+		blockoverride "edm_tab_icon" {
+			texture = "gfx/interface/icons/flat_icons/tabicons/production.dds"
+		}
+	}
+
 	# A group of locations on the towns tab
 	type edm_town_section = vbox {
 		layoutpolicy_horizontal = expanding
@@ -2976,32 +2994,31 @@ window = {
 	}
 }
 
-# Small button at the left edge: opens the menu without the hotkey
+# Small button at the left edge: opens the menu without the hotkey. Sits low enough to leave room for the round button
+# that Glorp UI hangs under the top left panel. That button opens a strip with modifiers, 90 high, and moves down with it,
+# so then the second window shows our button lower. The two variables belong to Glorp UI, without it they are never set.
 window = {
 	name = "edm_launcher_window"
 	layer = lateralview
 	parentanchor = left|top
-	position = { 4 140 }
+	position = { 4 172 }
 	size = { 44 44 }
 	movable = no
-	visible = "[And3(GetPlayer.IsValid, Not(GetVariableSystem.Exists('edm_open')), Not(LeftView.IsShown))]"
+	visible = "[And4(GetPlayer.IsValid, Not(GetVariableSystem.Exists('edm_open')), Not(LeftView.IsShown), Not(And(GetPlayer.MakeScope.GetVariable('toggleLeftPanelStatsBar').IsSet, Not(GetPlayer.MakeScope.GetVariable('disableLeftPanelStatsBar').IsSet))))]"
 
-	edm_tab_button = {
-		blockoverride "edm_tab_action" {
-			action_tooltip = {
-				click_type = left
-				click_mode = single
-				title = "EDM_OPEN_TT"
-				on_action = "[GetVariableSystem.Set('edm_open', 'yes')]"
-				on_action = "[GetVariableSystem.Clear('edm_job')]"
-				on_action = "[GetVariableSystem.Clear('edm_market_list')]"
-				on_action = "[GetScriptedGui('edm_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-			}
-		}
-		blockoverride "edm_tab_icon" {
-			texture = "gfx/interface/icons/flat_icons/tabicons/production.dds"
-		}
-	}
+	edm_launcher_button = {}
+}
+
+window = {
+	name = "edm_launcher_low_window"
+	layer = lateralview
+	parentanchor = left|top
+	position = { 4 262 }
+	size = { 44 44 }
+	movable = no
+	visible = "[And4(GetPlayer.IsValid, Not(GetVariableSystem.Exists('edm_open')), Not(LeftView.IsShown), And(GetPlayer.MakeScope.GetVariable('toggleLeftPanelStatsBar').IsSet, Not(GetPlayer.MakeScope.GetVariable('disableLeftPanelStatsBar').IsSet)))]"
+
+	edm_launcher_button = {}
 }
 
 # Hotkey. Reuses the game's own "reorg_units" action (B by default) instead of adding a new one: new actions

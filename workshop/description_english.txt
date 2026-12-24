@@ -1,4 +1,4 @@
-Missing the EU4 menu that opened with [b]B[/b], also known as the macrobuilder? This mod brings it to EU5: one compact window at the left edge with everything you build, recruit and manage.
+Missing the EU4 menu that opened with [b]B[/b], also known as the [url=https://eu4.paradoxwikis.com/Macrobuilder]macrobuilder[/url]? This mod tries to recreate it in EU5: one compact window at the left edge with everything you build, recruit and manage.
 
 [h2]What is inside[/h2]
 [list]
